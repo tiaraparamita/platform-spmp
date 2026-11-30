@@ -10808,7 +10808,7 @@ table.sd-table.preview-table.preview-s5 th:nth-child(6){width:auto}
 .target-nudge-body p{margin:0}
 #target-nudge:not(:empty){margin:0 0 16px}
 /* Kolom target: tanpa warna merah; cincin fokus biru, status salah hanya lewat teks bantu */
-.menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]{border-color:var(--sd-gray-50);background:#fff}
+.menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
 .menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]:focus,.menetapkan-indicator-table .sd-field .sd-input:focus{border-color:var(--sd-blue-50);box-shadow:0 0 0 2px var(--sd-interactive-focused)}
 .menetapkan-indicator-table .sd-field-hint.sd-field-error{color:var(--sd-gray-60)}
 /* Target belum valid dan fokus tidak di kolom itu: cincin merah; saat fokus kembali biru */
@@ -12249,5 +12249,98 @@ ul.eval-proof-list > .eval-proof-item::marker{color:var(--sd-gray-60)}
 .cd-sum-meta{font-size:var(--sd-text-bodysmall-size);color:var(--sd-gray-60)}
 .cd-sum-text{font-size:var(--sd-text-bodysmall-size)}
 .cd-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--sd-modal-footer-border);background:var(--sd-white)}
-.follow-action{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.follow-action .sd-field{width:100%}
+
+/* Judul tautan opsional di atas tautan dan SNP */
+.evidence-link-group{grid-template-areas:"t t" "l s" "le se"}
+.evidence-link-group > .evidence-title{grid-area:t;min-width:0;margin-bottom:12px}
+@media(max-width:640px){.evidence-link-group{grid-template-areas:"t" "l" "le" "s" "se"}}
+.eval-proof-item a{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Step 5: pilihan hasil evaluasi satu kolom dengan deskripsi maksimal 2 baris */
+.eval-choice-desc .sd-radio-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.eval-choice-desc .follow-desc{grid-column:2;margin-top:2px}
+@media(max-width:760px){.eval-choice-desc .sd-radio-list{grid-template-columns:1fr}}
+.eval-choice-desc .sd-radio{align-items:start}
+.eval-choice-desc .follow-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.eval-proof-item a{min-width:7.5em}
+.eval-proof-snp{flex:1 1 0}
+
+/* Kartu pilihan lebih ringkas; deskripsi maksimal 2 baris di Step 5 dan 6 */
+.eval-choice .follow-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:0}
+
+/* Catatan kemajuan di recap: 2 baris, selebihnya lewat Selengkapnya */
+.work-note-text{margin:0}
+.work-note-text.is-clamped{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.work-note-more{margin-top:2px;padding-left:0}
+.work-note-more.sd-btn{padding-left:0;min-height:0;height:auto}
+/* Selengkapnya hitam bergaris bawah, sama seperti di Step 3, juga di luar tabel */
+.sd-btn.btn-link-dark{color:var(--sd-gray-90);text-decoration:underline;text-underline-offset:3px}
+.sd-btn.btn-link-dark:hover{color:var(--sd-gray-90);background:none;text-decoration-thickness:2px}
+
+/* Bukti pelaksanaan: judul tautan sebagai tautan, SNP di bawahnya sebagai keterangan */
+ul.eval-proof-list > .eval-proof-item{margin:0 0 8px}
+ul.eval-proof-list > .eval-proof-item > a{display:inline;min-width:0;overflow:visible;text-overflow:clip;white-space:normal;font-weight:600;overflow-wrap:anywhere}
+ul.eval-proof-list > .eval-proof-item > .eval-proof-snp{display:block;flex:none;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-text-subdued,var(--sd-gray-60))}
+
+/* Satu tautan satu baris; judul panjang dipotong dengan elipsis */
+ul.eval-proof-list > .eval-proof-item > a{display:flex;align-items:baseline;gap:4px;white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.eval-proof-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eval-proof-arrow{flex:none}
+
+/* Footer: tautan menuju yang belum lengkap terlihat bisa diklik */
+.flow-footer-note .sd-btn-quiet{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+/* Keadaan galat isian wajib */
+.field-error{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:var(--sd-text-bodysmall-size,14px);line-height:var(--sd-text-bodysmall-line,20px);color:var(--sd-red-60)}
+.field-error .sd-icon{width:16px;height:16px;flex:none}
+.sd-field.has-error .sd-textarea,.sd-field.has-error select,.sd-field.has-error .sd-input{border-color:var(--sd-critical-border,var(--sd-red-60));background:var(--sd-surface-critical-subdued,var(--sd-red-0))}
+fieldset.has-error .sd-radio{border-color:var(--sd-critical-border,var(--sd-red-60))}
+.plan-card.has-error{border-color:var(--sd-critical-border,var(--sd-red-60));box-shadow:0 0 0 1px var(--sd-critical-border,var(--sd-red-60))}
+.plan-card.has-error > .field-error{margin:0;padding:10px 20px;background:var(--sd-surface-critical-subdued,var(--sd-red-0));border-bottom:1px solid var(--sd-modal-footer-border)}
+.plan-card.menetapkan-table-scroll.has-error{box-shadow:0 0 0 2px var(--sd-critical-border,var(--sd-red-60))}
+p.field-error.sd-field-hint.sd-field-error,p.field-error.sd-field-hint.sd-field-error .sd-icon{color:var(--sd-red-60)}
+
+/* Step 1: kartu daftar indikator bertanda galat bila pilihan belum cukup */
+.step1-card.has-error{box-shadow:0 0 0 2px var(--sd-critical-border,var(--sd-red-60))}
+.step1-card > .field-error{margin:0;padding:10px 16px;background:var(--sd-surface-critical-subdued,var(--sd-red-0));border-bottom:1px solid var(--sd-modal-footer-border)}
+/* Galat pada pilihan radio: lingkaran pilihan berwarna merah, judul tetap netral */
+fieldset.has-error .sd-radio .sd-radio-mark{border-color:var(--sd-critical-border,var(--sd-red-60))}
+fieldset.has-error .sd-radio:hover .sd-radio-mark{border-color:var(--sd-red-70,var(--sd-red-60))}
+/* Aturan galat Seragam: kotak isian = border red-60 + latar red-5. Kartu pilihan mengikuti aturan yang sama. */
+.eval-choice fieldset.has-error .sd-radio,fieldset.has-error.follow-choice .sd-radio{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
+/* Isian di luar .sd-field (mis. target Step 1) mengikuti aturan galat Seragam: border merah dan latar red-5 */
+.sd-input[aria-invalid="true"]{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
+/* Fokus pada isian bergalat: ring ikut merah, bukan biru (mengikuti Seragam TextField Error) */
+.sd-input[aria-invalid="true"]:focus,.sd-field .sd-input[aria-invalid="true"]:focus,.sd-field .sd-textarea[aria-invalid="true"]:focus,.sd-textarea[aria-invalid="true"]:focus,.sd-field select[aria-invalid="true"]:focus,.sd-select select[aria-invalid="true"]:focus{border-color:var(--sd-critical-border);box-shadow:0 0 0 2px var(--sd-critical-border);outline:none}
+/* Pesan galat seragam di semua langkah: helper 12/16, red-60, ikon di kiri, jarak 6 dari isian */
+p.field-error.sd-field-hint.sd-field-error,.work-form .evidence-link-error:not(:empty),.evidence-links .evidence-link-error:not(:empty){display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:var(--sd-text-helper-size,12px);line-height:var(--sd-text-helper-line,16px);color:var(--sd-red-60)}
+.evidence-link-error:not(:empty)::before{content:'';flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* Dropdown bergalat: border merah dan latar red-5 seperti isian teks */
+.sd-select select[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--sd-critical-border);background-color:var(--sd-surface-critical-subdued)}
+/* Kartu pilihan bergalat yang difokus: ring merah, bukan biru */
+.eval-choice fieldset.has-error .sd-radio:has(input:focus-visible),fieldset.has-error.follow-choice .sd-radio:has(input:focus-visible){border-color:var(--sd-critical-border);box-shadow:0 0 0 2px var(--sd-critical-border)}
+
+/* Tombol utama footer saat belum lengkap: tampil nonaktif tetapi tetap bisa difokus (aria-disabled) */
+.flow-footer .sd-btn[aria-disabled="true"]{background:var(--sd-gray-20);border-color:transparent;color:var(--sd-gray-50);cursor:not-allowed}
+.flow-footer .sd-btn[aria-disabled="true"]:hover,.flow-footer .sd-btn[aria-disabled="true"]:active{background:var(--sd-gray-20);border-color:transparent;color:var(--sd-gray-50)}
+
+/* Pesan galat pilihan tabel: baris tepat di bawah header tabel, di atas baris checkbox pertama */
+tr.field-error-row > td{padding:10px 16px;background:var(--sd-surface-critical-subdued);border-bottom:1px solid var(--sd-modal-footer-border)}
+tr.field-error-row p.field-error{margin:0}
+/* Banner galat di dalam tabel: padding vertikal dan horizontal yang cukup, menang atas aturan sel penuh lain */
+table tr.field-error-row > td.sd-full.sd-full{padding:12px 16px}
+table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
+
+/* Galat pilihan tabel: border merah hanya di sekeliling tabel, baris isi berlatar red-5 (aturan galat Seragam) */
+.has-error-table{position:relative;border-radius:var(--sd-radius-md)}
+.has-error-table::after{content:'';position:absolute;inset:0;border:1px solid var(--sd-critical-border);border-radius:var(--sd-radius-md);pointer-events:none;z-index:6}
+.has-error-table tbody tr > td{background:var(--sd-surface-critical-subdued)}
+.has-error-table tbody tr.field-error-row > td{border-bottom:1px solid var(--sd-critical-border)}
+/* Form kegiatan Step 3: isi rata kiri dengan nama kegiatan (teks kolom KEGIATAN = tepi sel + 16px) */
+.plan-table td.sd-full .plan-activity-form{padding-left:88px}
+
+/* Isian dan pilihan bulan di tabel Step 3 yang bergalat: border merah dan latar red-5, ring fokus ikut merah */
+.menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]:focus{border-color:var(--sd-critical-border);box-shadow:0 0 0 2px var(--sd-critical-border)}
+.activity-budget-lines .budget-month-picker .budget-month-trigger.sd-btn.has-error,.activity-budget-lines .budget-month-picker .budget-month-trigger.sd-btn.has-error:hover{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
+.activity-budget-lines .budget-month-picker .budget-month-trigger.sd-btn.has-error:focus-visible{box-shadow:0 0 0 2px var(--sd-critical-border)}
+/* Hover tidak boleh menghapus keadaan galat */
+.sd-field .sd-input[aria-invalid="true"]:hover,.sd-field .sd-textarea[aria-invalid="true"]:hover,.menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]:hover,.sd-input[aria-invalid="true"]:hover{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
