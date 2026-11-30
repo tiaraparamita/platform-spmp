@@ -1,0 +1,16 @@
+<svg width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 74.5C24 73.4 24.9 72.5 26 72.5H68C69.1 72.5 70 73.4 70 74.5C70 75.6 69.1 76.5 68 76.5H26C24.9 76.5 24 75.6 24 74.5Z" fill="#E5E5E5"/>
+<path d="M29 38V27C29 17.6 35.6 12 42 12C48.4 12 55 17.6 55 27V38H49V27C49 21.5 45.8 18 42 18C38.2 18 35 21.5 35 27V38H29Z" fill="#CECECE"/>
+<path d="M49 38V27C49 25 48.6 23.2 48 21.8L53.6 20.6C54.5 22.7 55 24.8 55 27V38H49Z" fill="#A7A8A8"/>
+<path d="M29 27C29 22 30.6 18 33 15.4L37 18.6C35.8 20.2 35 23 35 27H29Z" fill="#EAEAEA"/>
+<rect x="20" y="38" width="44" height="34" rx="6" fill="#071A8C"/>
+<rect x="20" y="36" width="44" height="34" rx="6" fill="#2560E0"/>
+<path d="M64 50V64C64 67.3 61.3 70 58 70H36C52 70 64 58 64 50Z" fill="#0E43C1"/>
+<path d="M26 36H44C32 38 24 50 20 58V42C20 38.7 22.7 36 26 36Z" fill="#458CFF"/>
+<path d="M26 36H32C27 38 23 43 20 48V42C20 38.7 22.7 36 26 36Z" fill="#6BBDF7"/>
+<circle cx="42" cy="50" r="4.8" fill="#020A11"/>
+<rect x="40" y="52" width="4" height="10" rx="2" fill="#020A11"/>
+<rect x="63" y="22" width="10" height="3.4" rx="1.7" transform="rotate(-45 68 23.7)" fill="#FCD222"/>
+<rect x="68" y="32" width="9" height="3.4" rx="1.7" fill="#FCD222"/>
+<rect x="55" y="9" width="3.4" height="9" rx="1.7" transform="rotate(20 56.7 13.5)" fill="#FCD222"/>
+</svg>

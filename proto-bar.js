@@ -19,8 +19,10 @@
 
   var GROUPS = [
     ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
-    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Beranda awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf', 'Beranda: draf rencana'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Beranda: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Beranda: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
+    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Beranda awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Beranda: draf di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Beranda: draf di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Beranda: draf di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Beranda: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Beranda: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
     ['Beranda dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
+    ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
+    ['Log aktivitas', [['beranda-log-lengkap', 'Beranda: log aktivitas lengkap']], true],
     ['Evaluasi diri', [['ed-mulai', 'Evaluasi diri: mulai'], ['ed-tinjau', 'Evaluasi diri: tinjau perbedaan'], ['ed-tersimpan', 'Evaluasi diri: hasil tersimpan']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
@@ -39,9 +41,16 @@
         if (done) return 'ed-tersimpan';
       }
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'review') return 'tinjau';
-      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && data.priorities.length) return 'beranda-draf';
+      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && data.priorities.length) return 'beranda-draf-' + (Math.min(2, Math.max(0, Number.isInteger(data.lastStep) ? data.lastStep : 2)) + 1);
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && !data.priorities.length && !data.activities.length && !(typeof history !== 'undefined' && Array.isArray(history) && history.length)) return 'beranda-awal';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof history !== 'undefined' && Array.isArray(history) && history.length >= 2) return data.status === 'Selesai' ? 'beranda-siklus-selesai' : 'beranda-siklus';
+      if (VER !== 'rapor' && typeof data !== 'undefined' && typeof lockedByOther === 'function' && (page === 'home' || page === 'detail') && lockedByOther()) return 'sesi-terkunci';
+      if (VER !== 'rapor' && typeof data !== 'undefined' && typeof lockExpired === 'function' && page === 'home' && lockExpired()) return 'sesi-kedaluwarsa';
+      if (VER !== 'rapor' && typeof data !== 'undefined' && page === 'flow' && data.idleState === 'warn') return 'sesi-peringatan';
+      if (VER !== 'rapor' && typeof data !== 'undefined' && page === 'flow' && data.idleState === 'ended') return 'sesi-berakhir';
+      if (VER !== 'rapor' && typeof data !== 'undefined' && page === 'flow' && data.lockTakenOver) return 'sesi-diambil-alih';
+      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.demoLog === false && (data.log || []).length >= 15) return 'beranda-log-lengkap';
+      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Sudah ada rencana' && data.evaluationPending && !data.evaluationOpen) return 'beranda-belum-evaluasi';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Sudah ada rencana' && data.evaluationSubmitted) return 'beranda-tindaklanjut';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Sudah ada rencana' && data.evaluationOpen) return 'beranda-evaluasi';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Sudah ada rencana' && !data.evaluationOpen) return 'tersimpan';
@@ -141,7 +150,7 @@
 
   function goHome(state) {
     var target = VER === 'rapor' || state.indexOf('siklus') === 0 ? '20-nov' : VER; /* Contoh banyak siklus hanya ada di versi Di luar rapor */
-    var fn = state === 'draft' ? window.demoDraft : state === 'evaluation-open' ? window.demoOpenEvaluation : state === 'siklus' ? window.demoCycles : state === 'siklus-selesai' ? window.demoCyclesDone : window.simulate;
+    var fn = state.indexOf('draft') === 0 ? window.demoDraft : state === 'evaluation-open' ? window.demoOpenEvaluation : state === 'evaluation-closed' ? window.demoEvaluationClosed : state === 'log-lengkap' ? window.demoFullLog : state === 'locked' ? window.demoLocked : state === 'idle-warn' ? window.demoIdleWarning : state === 'idle-ended' ? window.demoSessionEnded : state === 'lock-expired' ? window.demoLockExpired : state === 'taken-over' ? window.demoTakenOver : state === 'siklus' ? window.demoCycles : state === 'siklus-selesai' ? window.demoCyclesDone : window.simulate;
     if (target === VER && typeof fn === 'function') {
       fn(state);
       sync();
@@ -203,10 +212,17 @@
     if (v === 'reset') { askReset(); return; }
     if (v === 'tinjau') { goReview(); return; }
     if (v === 'tersimpan') { goSaved(); return; }
-    if (v === 'beranda-draf') { goHome('draft'); return; }
+    if (v.indexOf('beranda-draf-') === 0) { goHome('draft-' + v.slice(13)); return; }
     if (v === 'beranda-awal') { goHome('empty'); return; }
     if (v === 'beranda-siklus') { goHome('siklus'); return; }
     if (v === 'beranda-siklus-selesai') { goHome('siklus-selesai'); return; }
+    if (v === 'sesi-terkunci') { goHome('locked'); return; }
+    if (v === 'sesi-peringatan') { goHome('idle-warn'); return; }
+    if (v === 'sesi-berakhir') { goHome('idle-ended'); return; }
+    if (v === 'sesi-kedaluwarsa') { goHome('lock-expired'); return; }
+    if (v === 'sesi-diambil-alih') { goHome('taken-over'); return; }
+    if (v === 'beranda-log-lengkap') { goHome('log-lengkap'); return; }
+    if (v === 'beranda-belum-evaluasi') { goHome('evaluation-closed'); return; }
     if (v === 'beranda-evaluasi') { goHome('evaluation-open'); return; }
     if (v === 'beranda-tindaklanjut') { goHome('followup'); return; }
     if (v === 'ringkasan') { goSummary(); return; }

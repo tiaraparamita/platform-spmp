@@ -12232,14 +12232,19 @@ ul.eval-proof-list > .eval-proof-item::marker{color:var(--sd-gray-60)}
 .work-form-fields,.plan-activity-form{gap:24px}
 .plan-table td.sd-full .plan-activity-form{gap:24px}
 
-/* Dialog konfirmasi */
-.confirm-dialog{width:min(560px,calc(100% - 32px));max-height:min(80vh,640px);padding:0;border:0;border-radius:var(--sd-radius-lg,12px);box-shadow:0 12px 32px rgba(0,0,0,.24);color:var(--sd-gray-90);overflow:hidden}
+/* Modal mengikuti spesifikasi Seragam: ukuran sm 432 / md 660 / lg 888, header abu #F5F5F5, isi 24/20/32, footer bergaris atas, radius 8, bayangan Elevation 06, overlay hitam 70% */
+.confirm-dialog{width:min(660px,calc(100% - 32px));max-width:none;max-height:min(85vh,720px);padding:0;border:0;border-radius:var(--sd-radius-md);box-shadow:var(--sd-elevation-06);background:var(--sd-white);color:var(--sd-gray-90);overflow:hidden}
+.confirm-dialog[data-size="sm"]{width:min(432px,calc(100% - 32px))}
+.confirm-dialog[data-size="lg"]{width:min(888px,calc(100% - 32px))}
 .confirm-dialog[open]{display:flex;flex-direction:column}
-.confirm-dialog::backdrop{background:rgba(31,33,35,.5)}
-.cd-header{padding:20px 24px 0}
-.cd-header h2{margin:0;font-size:var(--sd-text-headingsmall-size,20px);line-height:var(--sd-text-headingsmall-line,28px);font-weight:600}
-.cd-body{padding:12px 24px 20px;overflow:auto}
-.cd-body p{margin:0 0 12px;color:var(--sd-gray-70)}
+.confirm-dialog::backdrop{background:rgba(0,0,0,.7)}
+.cd-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--sd-modal-header);border-bottom:1px solid var(--sd-modal-border)}
+.cd-header h2{margin:0;font-size:var(--sd-text-headingsmall-size);line-height:var(--sd-text-headingsmall-line);font-weight:600;color:var(--sd-gray-90)}
+.cd-header .sd-btn{flex:none;margin:-4px -8px -4px 0}
+.cd-body{padding:24px 20px 32px;overflow:auto;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line);color:var(--sd-gray-90)}
+.cd-body p{margin:0}
+.cd-body p + p,.cd-body p + .cd-list,.cd-body p + .cd-summary{margin-top:12px}
+.cd-body .sub{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-gray-60)}
 .cd-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .cd-summary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .cd-summary li{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--sd-modal-footer-border);border-radius:var(--sd-radius-md);background:var(--sd-gray-0)}
@@ -12248,7 +12253,13 @@ ul.eval-proof-list > .eval-proof-item::marker{color:var(--sd-gray-60)}
 .cd-sum-num{margin-right:8px;color:var(--sd-gray-60);font-weight:500}
 .cd-sum-meta{font-size:var(--sd-text-bodysmall-size);color:var(--sd-gray-60)}
 .cd-sum-text{font-size:var(--sd-text-bodysmall-size)}
-.cd-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--sd-modal-footer-border);background:var(--sd-white)}
+.cd-footer{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;padding:20px 24px;background:var(--sd-white);border-top:1px solid var(--sd-modal-footer-border)}
+/* Di ponsel Modal menjadi lembar bawah: penuh lebar, sudut atas membulat, tombol ditumpuk dengan aksi utama di atas */
+@media (max-width:640px){
+  .confirm-dialog,.confirm-dialog[data-size]{width:100%;max-width:none;margin:auto 0 0;border-radius:16px 16px 0 0}
+  .cd-footer{flex-direction:column-reverse;align-items:stretch}
+  .cd-footer .sd-btn{width:100%}
+}
 
 /* Judul tautan opsional di atas tautan dan SNP */
 .evidence-link-group{grid-template-areas:"t t" "l s" "le se"}
@@ -12344,3 +12355,87 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .activity-budget-lines .budget-month-picker .budget-month-trigger.sd-btn.has-error:focus-visible{box-shadow:0 0 0 2px var(--sd-critical-border)}
 /* Hover tidak boleh menghapus keadaan galat */
 .sd-field .sd-input[aria-invalid="true"]:hover,.sd-field .sd-textarea[aria-invalid="true"]:hover,.menetapkan-indicator-table .sd-field .sd-input[aria-invalid="true"]:hover,.sd-input[aria-invalid="true"]:hover{border-color:var(--sd-critical-border);background:var(--sd-surface-critical-subdued)}
+
+/* Tombol langkah berikutnya di header detail siklus (di atas pita biru) */
+.page-title-actions{flex:none}
+.page-title-actions .sd-btn{background:#fff;border-color:#fff;color:var(--sd-gray-90)}
+.page-title-actions .sd-btn:hover{background:var(--sd-gray-5);border-color:var(--sd-gray-5);color:var(--sd-gray-90)}
+
+/* Log aktivitas di Beranda */
+.activity-log{margin-top:32px}
+.activity-log-table td{vertical-align:top}
+.log-time{white-space:nowrap;color:var(--sd-gray-90)}
+.log-user{display:flex;flex-direction:column;gap:2px}
+.log-user-name{font-weight:600;color:var(--sd-gray-90)}
+.activity-log-table .log-user .sub{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-gray-60)}
+/* Footer langkah: kolom kiri selebar isinya supaya Kembali dan Simpan dan keluar tetap satu baris */
+@media(min-width:761px){.flow-footer{grid-template-columns:auto minmax(0,1fr) auto}.flow-footer .flow-footer-left{flex-wrap:nowrap}}
+/* Stepper: jarak antar langkah dirapatkan supaya muat di lebar kartu terbesar; di bawah itu label langkah tidak aktif disembunyikan */
+.preview-band.is-compact .flow-stepper .flow-step-btn{padding:0 2px;gap:6px}
+@media (max-width: 1247px){.preview-band.is-compact .flow-step:not(.is-active) .flow-step-btn{font-size:0;gap:0}}
+/* Footer langkah di layar sempit: tombol kiri satu baris, status simpan disembunyikan; di ponsel ditumpuk penuh lebar */
+@media (max-width: 760px){
+  .flow-footer .flow-footer-left{flex-wrap:nowrap;gap:8px}
+  .flow-footer .flow-footer-right .sd-status{display:none}
+}
+@media (max-width: 640px){
+  .flow-footer{grid-template-columns:1fr;row-gap:8px}
+  .flow-footer .flow-footer-note{grid-column:1;grid-row:1}
+  .flow-footer .flow-footer-left{grid-column:1;grid-row:3;justify-self:stretch;width:100%}
+  .flow-footer .flow-footer-left .sd-btn{flex:1 1 0;min-width:0;padding-left:8px;padding-right:8px}
+  .flow-footer .flow-footer-right{grid-column:1;grid-row:2;justify-self:stretch;width:100%}
+  .flow-footer .flow-footer-right .sd-btn{width:100%}
+}
+/* Stepper di layar sempit: hanya nomor langkah, nama langkah aktif sudah ada di breadcrumb dan judul */
+@media (max-width: 860px){.preview-band.is-compact .flow-step .flow-step-btn{font-size:0;gap:0}}
+/* Panel Prioritas Anda di layar sempit: satu kolom, tautan aksi turun ke baris sendiri bila tidak muat */
+@media (max-width: 800px){.priority-inline .priority-slots,.priority-float .priority-slots{grid-template-columns:1fr}}
+@media (max-width: 560px){.rail-row{flex-wrap:wrap}.rail-row .rail-link{flex:1 1 100%}.rail-row .rail-pick{margin-left:0}}
+/* Navigasi atas di layar sempit: aturan 850px menimpa margin 0 dari aturan 720px sehingga halaman bisa digulir ke samping */
+@media (max-width: 720px){.platform-navbar nav{margin:0}}
+
+/* Kartu stepper di ponsel: tombol Detail turun ke baris sendiri supaya nomor langkah tidak terpotong */
+@media (max-width: 640px){
+  .preview-band.is-compact .preview-card.compact-bar{flex-wrap:wrap;row-gap:8px}
+  .compact-bar-rail{flex:1 1 100%;align-self:auto;padding:8px 0 0;border-left:0;border-top:1px solid var(--sd-modal-footer-border)}
+  .compact-bar-rail > .sd-btn,.compact-bar-rail > button{width:100%}
+}
+/* Footer langkah dikelompokkan: kiri = Sebelumnya, Simpan dan keluar, status simpan; kanan = penghitung kelengkapan dan tombol utama */
+.flow-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+.flow-footer .flow-footer-left{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;justify-self:auto}
+.flow-footer .flow-footer-left .sd-status{white-space:nowrap}
+.flow-footer .flow-footer-right{display:flex;align-items:center;flex-wrap:nowrap;gap:16px;margin-left:auto;justify-self:auto}
+.flow-footer .flow-footer-right .flow-footer-note{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 12px;text-align:right}
+@media (max-width:1100px){.flow-footer .flow-footer-right{flex-wrap:wrap;justify-content:flex-end}}
+@media (max-width:760px){.flow-footer .flow-footer-left .sd-status{display:none}.flow-footer .flow-footer-right .sd-status{display:none}}
+@media (max-width:640px){
+  .flow-footer{flex-direction:column;align-items:stretch;gap:8px}
+  .flow-footer .flow-footer-right{order:1;flex-direction:column;align-items:stretch;gap:8px;margin-left:0}
+  .flow-footer .flow-footer-right .flow-footer-note{justify-content:center;text-align:center}
+  .flow-footer .flow-footer-right .sd-btn{width:100%}
+  .flow-footer .flow-footer-left{order:2;width:100%}
+  .flow-footer .flow-footer-left .sd-btn{flex:1 1 0;min-width:0}
+}
+/* Panel Prioritas Anda di lebar tablet: tautan aksi turun ke baris sendiri supaya tidak menimpa nama kegiatan */
+@media (max-width: 1100px){.rail-row{flex-wrap:wrap}.rail-row .rail-link{flex:1 1 100%}.rail-row .rail-pick{margin-left:0}}
+
+/* Mode lihat saja di header detail siklus */
+.page-title-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.lock-chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);white-space:nowrap}
+
+/* Ikon pendukung di badan modal: lingkaran 48px bernada sesuai pesan, di sisi kiri teks */
+.cd-lead{display:flex;align-items:flex-start;gap:16px}
+.cd-copy{min-width:0;flex:1}
+.cd-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%}
+.cd-icon .sd-icon{width:24px;height:24px}
+.cd-icon-info{background:var(--sd-surface-informational-subdued);color:var(--sd-blue-70)}
+.cd-icon-warning{background:var(--sd-warning-surface);color:var(--sd-text-warning)}
+.cd-icon-success{background:var(--sd-surface-success-subdued);color:var(--sd-text-success)}
+.cd-icon-neutral{background:var(--sd-surface-subdued);color:var(--sd-gray-70)}
+.cd-lead + .cd-summary{margin-top:16px}
+@media (max-width:640px){.cd-icon{width:40px;height:40px}.cd-icon .sd-icon{width:20px;height:20px}.cd-lead{gap:12px}}
+
+/* Ilustrasi Spot 60 Seragam di atas teks modal (menggantikan ikon lingkaran) */
+.cd-lead{flex-direction:column;align-items:flex-start;gap:12px}
+.cd-illus{display:block;width:60px;height:60px;flex:none}
+@media (max-width:640px){.cd-lead{gap:12px}}
