@@ -12439,3 +12439,18 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .cd-lead{flex-direction:column;align-items:flex-start;gap:12px}
 .cd-illus{display:block;width:60px;height:60px;flex:none}
 @media (max-width:640px){.cd-lead{gap:12px}}
+
+/* Footer modal: tombol selalu satu baris, tidak patah */
+.cd-footer .sd-btn{white-space:nowrap}
+.cd-footer{flex-wrap:nowrap}
+@media (max-width:640px){.cd-footer{flex-direction:column-reverse}}
+
+/* Modal tinjau siklus: lebar 888, tabel ringkasan, tanpa ilustrasi */
+.cd-review .cd-count{margin:16px 0 8px;font-weight:600;color:var(--sd-gray-90)}
+.cd-review .sd-table-wrap{max-height:min(46vh,380px);overflow:auto;border:1px solid var(--sd-modal-footer-border);border-radius:var(--sd-radius-md)}
+.cd-review-table td,.cd-review-table th{vertical-align:top}
+.cd-review-table td:first-child{font-weight:600;min-width:220px}
+.cd-review-table td:last-child{min-width:200px}
+.cd-review-table td:nth-child(5){min-width:130px}
+.cd-carry{color:var(--sd-gray-60)}
+.cd-carry-yes{color:var(--sd-text-success);font-weight:600}
