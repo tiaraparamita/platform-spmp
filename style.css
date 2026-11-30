@@ -10938,6 +10938,9 @@ table.sd-table.preview-table.preview-s5 th:nth-child(6){width:auto}
 .proto-bar-label{color:var(--sd-gray-30);font-size:var(--sd-text-bodysmall-size)}
 .proto-bar .sd-select{width:300px}
 /* Titik masuk ke platform */
+.rapor-navbar nav > button.rapor-nav-spmp{padding:0 16px;color:#fff;background:var(--sd-blue-70)}
+.rapor-navbar nav > button.rapor-nav-spmp:hover{background:var(--sd-blue-80);color:#fff}
+.rapor-navbar nav > button.rapor-nav-spmp:active{background:var(--sd-blue-90)}
 .rapor-navbar .rapor-nav-spmp .sd-icon{width:16px;height:16px;margin-left:4px;vertical-align:-2px}
 .rapor-cta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;margin:32px 0;padding:24px;background:var(--sd-white);border:1px solid var(--sd-gray-20);border-radius:var(--sd-radius-lg)}
 .rapor-cta h2{margin:0 0 4px;font-size:var(--sd-text-headingmedium-size);line-height:var(--sd-text-headingmedium-line);font-weight:600}
@@ -11579,7 +11582,7 @@ table.sd-table.review-doc-table td{vertical-align:top;padding-top:14px;padding-b
 
 /* Step 4-6: nomor child sejajar dengan teks parent (indikator, akar masalah, kegiatan) */
 .plan-card:has(.work-root-head){--work-ind-text:56px;--work-root-text:calc(var(--work-ind-text) + 44px + 12px)}
-.work-root-head{display:flex;align-items:center;gap:12px;padding:12px 20px 12px var(--work-ind-text,56px);background:var(--sd-gray-0);border-bottom:1px solid var(--sd-modal-footer-border)}
+.work-root-head{display:flex;align-items:center;gap:12px;padding:12px 20px 12px var(--work-ind-text,56px);background:var(--sd-white);border-bottom:1px solid var(--sd-modal-footer-border)}
 .work-root-head h4{margin:0;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line);font-weight:600;color:var(--sd-gray-90)}
 .work-root-head .plan-card-num{flex:none;min-width:44px;justify-content:center}
 .work-act + .work-root-head{border-top:1px solid var(--sd-modal-footer-border)}
@@ -12072,7 +12075,7 @@ body.act-animating .work-nest-sticky .sd-table thead th{position:relative;top:0}
 
 /* Step 2 (akar masalah): audit UI/UX */
 .root-intro{margin:0}
-.root-shared-note{display:flex;align-items:center;gap:4px;color:var(--sd-blue-70)}
+.root-shared-note{display:flex;align-items:center;gap:4px;color:var(--sd-text-subdued,var(--sd-gray-60,#5f6368))}
 .root-shared-note .sd-icon{width:14px;height:14px;flex:none}
 .root-filters{padding:12px 16px;border-bottom:1px solid var(--sd-modal-footer-border)}
 .root-many:not(:empty){padding:12px 16px}
@@ -12142,3 +12145,109 @@ body.act-animating .work-nest-sticky .sd-table thead th{position:relative;top:0}
 .priority-panel-head .rail-all { margin-left: 16px; }
 .priority-panel-head h2 + .rail-all, .priority-panel-head .step1-selected-count + .rail-all { margin-left: auto; }
 .priority-panel-head .rail-all + .rail-hide { margin-left: 16px; }
+
+.root-show-all{display:flex;justify-content:center;padding:12px 0}
+/* Step 4: jarak di bawah isi tiap kegiatan agar kegiatan berikutnya terasa sebagai form yang berbeda */
+.plan-card .work-act:is([id^="act-exec-"],[id^="act-eval-"],[id^="act-ctl-"]) .work-form{padding-bottom:56px}
+
+/* Step 4-6: header indikator dan akar masalah menempel di bawah stepper saat menggulir */
+.plan-card.work-sticky{overflow:visible}
+.plan-card.work-sticky > .plan-card-head{background:var(--sd-white);border-radius:var(--sd-radius-md) var(--sd-radius-md) 0 0}
+.plan-card.work-sticky:has(.work-root-head) > .work-root-head{position:sticky;top:var(--band-bottom,124px);z-index:4;box-sizing:border-box}
+
+/* Step 4-6: judul kegiatan menempel di bawah header akar masalah selama isinya digulir */
+.plan-card.work-sticky .work-act > .work-act-head{position:sticky;top:calc(var(--band-bottom,124px) + var(--root-head-h,0px));z-index:3;background:var(--sd-white);box-sizing:border-box}
+
+/* Tautan dan SNP yang dirujuk tampil sebagai satu grup */
+.evidence-links .evidence-link-group,.evidence-links .evidence-link-group:first-of-type{padding:16px;border:1px solid var(--sd-modal-footer-border);border-radius:var(--sd-radius-md);background:var(--sd-gray-0)}
+.evidence-links .evidence-link-group + .evidence-link-group{margin-top:12px}
+.evidence-links .evidence-link-group{margin-top:8px}
+.evidence-links .evidence-link-group + .evidence-link-group{margin-top:12px}
+.evidence-links .evidence-link-group .evidence-link-error:empty{display:none}
+
+/* Garis pohon tetap terlihat di balik judul kegiatan yang sticky (latar putihnya menutupi garis dari .work-act) */
+.plan-card.work-sticky .work-act:not(:is(:last-child,:has(+ .work-root-head))) > .work-act-head{background-image:linear-gradient(var(--work-line),var(--work-line));background-repeat:no-repeat;background-size:.75px 100%;background-position:var(--work-x2) 0}
+.plan-card.work-sticky .work-act:has(~ .work-root-head) > .work-act-head{background-image:linear-gradient(var(--work-line),var(--work-line));background-repeat:no-repeat;background-size:.75px 100%;background-position:var(--work-x1) 0}
+.plan-card.work-sticky .work-act:has(~ .work-root-head):not(:is(:last-child,:has(+ .work-root-head))) > .work-act-head{background-image:linear-gradient(var(--work-line),var(--work-line)),linear-gradient(var(--work-line),var(--work-line));background-repeat:no-repeat;background-size:.75px 100%,.75px 100%;background-position:var(--work-x1) 0,var(--work-x2) 0}
+
+/* Garis horizontal pohon: tebal dan posisi dibulatkan ke piksel perangkat supaya sama jelas dengan garis vertikal */
+.plan-card.work-sticky .work-act-head::before,.plan-card.work-sticky .work-root-head::after{height:1px;top:calc(50% - .5px)}
+
+/* Step 5: pilihan hasil evaluasi sebagai kartu */
+.eval-choice .sd-radio-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.eval-choice .sd-radio{align-items:center;padding:14px 16px;border:1px solid var(--sd-gray-30);border-radius:var(--sd-radius-md);background:var(--sd-white);cursor:pointer;transition:border-color .15s,background-color .15s}
+.eval-choice .sd-radio:hover{border-color:var(--sd-blue-70);background:var(--sd-blue-0)}
+.eval-choice .sd-radio:has(input:checked){border-color:var(--sd-blue-70);background:var(--sd-blue-0);box-shadow:inset 0 0 0 1px var(--sd-blue-70)}
+.eval-choice .sd-radio:has(input:focus-visible){box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sd-interactive-focused,var(--sd-blue-70))}
+@media(max-width:760px){.eval-choice .sd-radio-list{grid-template-columns:1fr}}
+
+/* Step 5-6: daftar bukti pelaksanaan dengan badge SNP */
+.eval-proof-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.eval-proof-item{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0}
+.eval-proof-item a{font-weight:600}
+.eval-proof-snp{flex:none;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-text-subdued,var(--sd-gray-60,#5f6368))}
+.eval-proof-item a{margin-left:auto}
+.eval-proof-snp{font-size:inherit;line-height:inherit;color:var(--sd-gray-90)}
+.eval-choice .sd-fieldgroup > legend{font-size:var(--sd-text-body-size,16px);line-height:var(--sd-text-body-line,24px);font-weight:600;color:var(--sd-gray-90)}
+
+/* Step 6: jenis tindak lanjut sebagai kartu dengan tooltip */
+.follow-choice .sd-radio-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sd-fieldgroup.follow-choice > legend{font-size:var(--sd-text-body-size,16px);line-height:var(--sd-text-body-line,24px);font-weight:600;color:var(--sd-gray-90)}
+@media(max-width:760px){.follow-choice .sd-radio-list{grid-template-columns:1fr}}
+
+/* Panel Prioritas Anda: jarak indikator ke akar masalah disamakan dengan akar masalah ke kegiatan */
+.priority-inline .priority-slot:has(.rail-tree) .slot-head,.priority-float .priority-slot:has(.rail-tree) .slot-head{margin-bottom:0}
+.priority-slot.is-filled > .rail-tree{margin-top:4px}
+
+/* Breadcrumb indikator di header akar masalah saat menempel */
+.work-root-crumb{display:none;margin-left:auto;min-width:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--sd-text-bodysmall-size);color:var(--sd-text-subdued,var(--sd-gray-60))}
+.work-root-head.is-stuck .work-root-crumb{display:block}
+/* Ringkasan satu baris di judul kegiatan yang terlipat */
+.work-act-summary{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--sd-text-bodysmall-size);color:var(--sd-text-subdued,var(--sd-gray-60))}
+.work-act-summary:empty,.work-act-toggle[aria-expanded="true"] .work-act-summary{display:none}
+/* Jenis tindak lanjut: deskripsi langsung terlihat di kartu */
+.follow-choice .sd-radio{align-items:start}
+.follow-desc{grid-column:2;margin-top:2px;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);font-weight:400;color:var(--sd-text-subdued,var(--sd-gray-60))}
+/* Nama SNP boleh terbungkus, tautan tetap satu baris */
+.eval-proof-snp{flex:1 1 auto;min-width:0}
+.eval-proof-item a{flex:none;white-space:nowrap}
+/* Input hasil indikator di blok ringkasan */
+.work-outcome-input{display:inline-flex;align-items:center;gap:8px}
+.work-outcome-input .sd-field{width:110px;margin:0}
+.work-outcome-unit{color:var(--sd-text-subdued,var(--sd-gray-60))}
+.flow-footer .flow-footer-note{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+
+/* Bukti pelaksanaan sebagai daftar berpoin */
+ul.eval-proof-list{display:block;list-style:disc;margin:4px 0 0;padding-left:18px}
+ul.eval-proof-list > .eval-proof-item{display:list-item;padding:0;margin:0 0 6px}
+ul.eval-proof-list > .eval-proof-item::marker{color:var(--sd-gray-60)}
+.eval-proof-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* Panel Prioritas Anda: jarak antar kegiatan disamakan dengan jarak antar tingkat lain */
+.rail-tree .rail-tree{gap:4px}
+.rail-row .rail-pick{margin:0;padding:0;line-height:20px;height:20px}
+.sd-fieldgroup.follow-choice > legend,.eval-choice .sd-fieldgroup > legend{margin-bottom:4px}
+
+/* Jarak antar field di form kegiatan (Step 3 sampai 6) */
+.work-form-fields,.plan-activity-form{gap:24px}
+.plan-table td.sd-full .plan-activity-form{gap:24px}
+
+/* Dialog konfirmasi */
+.confirm-dialog{width:min(560px,calc(100% - 32px));max-height:min(80vh,640px);padding:0;border:0;border-radius:var(--sd-radius-lg,12px);box-shadow:0 12px 32px rgba(0,0,0,.24);color:var(--sd-gray-90);overflow:hidden}
+.confirm-dialog[open]{display:flex;flex-direction:column}
+.confirm-dialog::backdrop{background:rgba(31,33,35,.5)}
+.cd-header{padding:20px 24px 0}
+.cd-header h2{margin:0;font-size:var(--sd-text-headingsmall-size,20px);line-height:var(--sd-text-headingsmall-line,28px);font-weight:600}
+.cd-body{padding:12px 24px 20px;overflow:auto}
+.cd-body p{margin:0 0 12px;color:var(--sd-gray-70)}
+.cd-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.cd-summary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cd-summary li{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--sd-modal-footer-border);border-radius:var(--sd-radius-md);background:var(--sd-gray-0)}
+.cd-summary li.is-open{border-color:var(--sd-warning-surface,#f2c94c)}
+.cd-sum-title{font-weight:600}
+.cd-sum-num{margin-right:8px;color:var(--sd-gray-60);font-weight:500}
+.cd-sum-meta{font-size:var(--sd-text-bodysmall-size);color:var(--sd-gray-60)}
+.cd-sum-text{font-size:var(--sd-text-bodysmall-size)}
+.cd-footer{display:flex;justify-content:flex-end;gap:12px;padding:16px 24px;border-top:1px solid var(--sd-modal-footer-border);background:var(--sd-white)}
+.follow-action{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.follow-action .sd-field{width:100%}
