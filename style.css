@@ -12455,3 +12455,16 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .cd-review-table td:nth-child(5){min-width:130px}
 .cd-carry{color:var(--sd-gray-60)}
 .cd-carry-yes{color:var(--sd-text-success);font-weight:600}
+
+/* Ringkasan siklus: tab sungguhan, kartu hasil, tabel target */
+.doc-section[hidden]{display:none}
+.doc-stats{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.doc-stats dd.doc-stat-note{margin:2px 0 0;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);font-weight:400;color:var(--sd-gray-60)}
+.doc-targets-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:wrap}
+.doc-targets-lead{margin:0;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line)}
+.doc-targets-lead .sd-link-btn{background:none;border:0;padding:0;margin-left:8px;font:inherit;font-weight:600;color:var(--sd-blue-70);text-decoration:underline;cursor:pointer}
+.doc-na{color:var(--sd-gray-60)}
+.doc-is-target{font-weight:600;color:var(--sd-blue-70)}
+.doc-target-table td .sd-badge{display:inline-block}
+.review-doc-table .sd-group-row th{font-weight:600}
+.review-doc-table th{white-space:normal}
