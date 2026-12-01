@@ -12473,3 +12473,6 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .doc-target-table td .sd-badge{display:inline-block}
 .review-doc-table .sd-group-row th{font-weight:600}
 .review-doc-table th{white-space:normal}
+
+.idd-body .tka-dist { flex: none; margin-top: 16px; }
+.idd-body .tka-dist-note { margin-top: 12px; flex: none; }
