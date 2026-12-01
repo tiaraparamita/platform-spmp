@@ -12464,7 +12464,9 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .doc-targets-lead{margin:0;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line)}
 .doc-targets-lead .sd-link-btn{background:none;border:0;padding:0;margin-left:8px;font:inherit;font-weight:600;color:var(--sd-blue-70);text-decoration:underline;cursor:pointer}
 .doc-na{color:var(--sd-gray-60)}
-.doc-is-target{font-weight:600;color:var(--sd-blue-70)}
+.doc-result{font-weight:600}
+.doc-result.is-ok{color:var(--sd-text-success)}
+.doc-result.is-under{color:var(--sd-text-critical)}
 .doc-target-table td .sd-badge{display:inline-block}
 .review-doc-table .sd-group-row th{font-weight:600}
 .review-doc-table th{white-space:normal}
