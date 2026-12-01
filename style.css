@@ -12473,14 +12473,3 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .doc-target-table td .sd-badge{display:inline-block}
 .review-doc-table .sd-group-row th{font-weight:600}
 .review-doc-table th{white-space:normal}
-
-/* Ringkasan hasil akreditasi di atas daftar Step 1 */
-.akreditasi-ringkasan { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 16px; padding: 16px 24px; background: var(--sd-blue-5, #eaf1fd); border-radius: 8px; }
-.akreditasi-ringkasan h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); font-weight: 600; color: var(--sd-text-default); }
-.akreditasi-ringkasan .table-meta { margin: 4px 0 0; }
-.akreditasi-ringkasan-score { text-align: right; flex: none; }
-.akreditasi-ringkasan-score p { margin: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.akreditasi-ringkasan-score strong { font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); font-weight: 600; }
-.akreditasi-ringkasan-score .table-secondary { margin-top: 4px; display: block; }
-@media (max-width: 700px) { .akreditasi-ringkasan { flex-direction: column; } .akreditasi-ringkasan-score, .akreditasi-ringkasan-score p { text-align: left; justify-content: flex-start; } }
-.akreditasi-ringkasan .meta-dot { margin: 0 6px; }
