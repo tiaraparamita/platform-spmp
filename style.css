@@ -12465,7 +12465,7 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .doc-targets-top .review-doc-actions{flex:0 0 auto;margin-left:auto}
 @media(max-width:700px){.doc-targets-top{flex-wrap:wrap}.doc-targets-top .doc-targets-head{flex-basis:100%}}
 .doc-targets-lead{margin:0;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line)}
-.doc-targets-head .sd-link-btn{background:none;border:0;padding:0;margin-left:8px;font:inherit;font-weight:600;color:var(--sd-blue-70);text-decoration:underline;cursor:pointer}
+.doc-targets-head .sd-link-btn{display:block;background:none;border:0;padding:0;margin:4px 0 0;text-align:left;font:inherit;font-weight:600;color:var(--sd-blue-70);text-decoration:underline;cursor:pointer}
 .doc-na{color:var(--sd-gray-60)}
 .doc-result{font-weight:600}
 .doc-result.is-ok{color:var(--sd-text-success)}
