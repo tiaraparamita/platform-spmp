@@ -12473,3 +12473,16 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .doc-target-table td .sd-badge{display:inline-block}
 .review-doc-table .sd-group-row th{font-weight:600}
 .review-doc-table th{white-space:normal}
+
+/* Sticky satu tingkat di atas bagian yang sedang diisi (langkah 3–6) */
+/* Langkah 3, memilih kegiatan: yang menempel judul akar masalah dan header tabel; judul indikator tidak */
+.work-nest-plan > .plan-card-head{position:static}
+.work-nest-plan .work-root-group > .work-root-head{top:var(--band-bottom,124px)}
+.work-nest-plan .sd-table thead th{top:calc(var(--band-bottom,124px) + var(--root-head-h,0px))}
+/* Langkah 3, mengisi anggaran: hanya baris kegiatan yang menempel */
+.work-nest-plan .work-root-group:has(.menetapkan-expand-row) > .work-root-head{position:relative;top:auto}
+.work-nest-plan .work-root-group:has(.menetapkan-expand-row) .sd-table thead th{position:static}
+.work-nest-plan .work-root-group:has(.menetapkan-expand-row) .sd-table tbody tr.sd-row-selected:not(.menetapkan-expand-row){top:var(--band-bottom,124px)}
+/* Langkah 4–6, mengisi kegiatan: hanya judul kegiatan yang menempel; judul akar masalah dan indikator tidak */
+.plan-card.work-sticky:has(.work-root-head) > .work-root-head{position:relative;top:auto}
+.plan-card.work-sticky .work-act > .work-act-head{top:var(--band-bottom,124px)}
