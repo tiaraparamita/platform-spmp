@@ -72,7 +72,7 @@
     '.spmp-ctl button.spmp-ctl-danger{background:#c9332c;border-color:#c9332c}' +
     '@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
 
-  var bar, select, badge, entrySelect;
+  var bar, select, badge, entrySelect, akreSelect;
 
   /* Halaman Rapor punya pilihan titik masuk ke Platform SPMP (ENTRY_OPTIONS di app.js). */
   function hasEntry() {
@@ -82,6 +82,16 @@
     if (!hasEntry()) return '';
     return '<span class="spmp-ctl-note">Titik masuk ke Platform SPMP</span><select class="spmp-ctl-entry" aria-label="Titik masuk ke Platform SPMP">' +
       ENTRY_OPTIONS.map(function (o, i) { return '<option value="' + esc(o[0]) + '">' + (i + 1) + '. ' + esc(o[1]) + '</option>'; }).join('') + '</select>';
+  }
+
+  /* Pilihan tampilan Akreditasi di Step 1 (AKREDITASI_MODE di app.js): satu indikator atau empat komponen. */
+  function hasAkre() {
+    try { return typeof AKREDITASI_MODE !== 'undefined' && typeof setAkreditasiMode === 'function'; } catch (e) { return false; }
+  }
+  function akreHtml() {
+    if (!hasAkre()) return '';
+    return '<span class="spmp-ctl-note">Akreditasi di Step 1</span><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
+      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option></select>';
   }
 
   function optionsHtml() {
@@ -98,14 +108,16 @@
 
   function renderBar() {
     bar.innerHTML =
-      '<div class="spmp-ctl-inner' + (hasEntry() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
+      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
       '<span class="spmp-ctl-note spmp-ctl-lead">Jelajahi tampilan dan skenario. Data contoh, tidak ada yang dikirim.</span>' +
       '<select class="spmp-ctl-main" aria-label="Pilih tampilan atau skenario">' + optionsHtml() + '</select>' +
-      entryHtml() +
+      entryHtml() + akreHtml() +
       '<span class="spmp-ctl-ver" aria-live="polite"></span></div>';
     select = bar.querySelector('.spmp-ctl-main');
     entrySelect = bar.querySelector('.spmp-ctl-entry');
     if (entrySelect) entrySelect.addEventListener('change', function () { setEntryOption(entrySelect.value); });
+    akreSelect = bar.querySelector('.spmp-ctl-akre');
+    if (akreSelect) akreSelect.addEventListener('change', function () { setAkreditasiMode(akreSelect.value); });
     badge = bar.querySelector('.spmp-ctl-ver');
     select.addEventListener('change', onChange);
     sync();
@@ -115,6 +127,7 @@
     if (!select) return;
     select.value = currentValue();
     if (entrySelect && typeof entryOption !== 'undefined') entrySelect.value = entryOption;
+    if (akreSelect && typeof AKREDITASI_MODE !== 'undefined') akreSelect.value = AKREDITASI_MODE;
     badge.textContent = 'Versi: ' + VER_LABEL[VER];
   }
 

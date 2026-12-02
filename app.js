@@ -370,7 +370,21 @@ const AKREDITASI_KOMPONEN=[
 const AKREDITASI_HASIL={skor:763,maks:1000,peringkat:'B',lembaga:'BSANP',keterangan:'Skor akhir visitasi'};
 const AKREDITASI_KOMPONEN_SKOR={1:82,2:65,3:78,4:80.2};
 const AKREDITASI_NAMA={1:'Kinerja Pendidik dalam Proses Pembelajaran',2:'Kepemimpinan Kepala Satuan Pendidikan',3:'Iklim Lingkungan Belajar',4:'Kompetensi Hasil Pembelajaran Peserta Didik'};
+/* Tampilan Akreditasi di Step 1: 'satu' (bawaan) = satu indikator Akreditasi satuan pendidikan; 'empat' = empat komponen kinerja sebagai indikator.
+   Dipilih lewat Kontrol Prototipe dan disimpan di localStorage. */
+const AKREDITASI_MODE=(()=>{try{return localStorage.getItem('spmp-akreditasi')==='empat'?'empat':'satu'}catch{return 'satu'}})();
+function setAkreditasiMode(v){if(v!=='satu'&&v!=='empat')return;if(v===AKREDITASI_MODE)return;try{localStorage.setItem('spmp-akreditasi',v)}catch{}
+const isAk=id=>id==='AK'||/^AK\./.test(id||'');data.priorities=(data.priorities||[]).filter(id=>!isAk(id));
+['targets','roots','planSaved'].forEach(k=>{if(data[k])data[k]=Object.fromEntries(Object.entries(data[k]).filter(([id])=>!isAk(id)))});
+data.activities=(data.activities||[]).filter(a=>!isAk(a.indicator));localStorage.setItem('spmp-rkt-spreadsheet-v3',JSON.stringify(data));location.reload()}
 (function(){for(let k=indicators.length-1;k>=0;k--)if(indicators[k].id==='akre')indicators.splice(k,1);
+if(AKREDITASI_MODE==='satu'){const code='AK',h=AKREDITASI_HASIL,aspek=AKREDITASI_KOMPONEN.flatMap(k=>k.aspek);
+indicators.push({id:code,code,name:'Akreditasi satuan pendidikan',source:'Akreditasi',origin:h.lembaga,score:h.skor,unit:'/ '+h.maks,max:h.maks,level:'',color:'green',badge:'Peringkat '+h.peringkat,badgeTone:'green',caption:h.keterangan,desc:'Mutu Manajemen',period:'Periode tidak dicantumkan',
+definition:'Hasil akreditasi keseluruhan satuan pendidikan dari '+AKREDITASI_SUMBER+', dinilai dari empat komponen kinerja: '+AKREDITASI_KOMPONEN.map(k=>k.name.toLowerCase()).join(', ')+'.',
+achievementDefinition:'Skor akhir visitasi dan peringkat akreditasi satuan pendidikan. Bobot tiap komponen mengikuti instrumen resmi BAN-PDM dan belum tersedia di prototipe.',
+children:aspek.map(([c,name,definition])=>({code:c,name,score:null,previous:null,unit:'',level:'',definition,achievementDefinition:'',unavailableReason:'Skor per aspek belum tersedia di prototipe',rankProvince:'',rankNational:'',source:AKREDITASI_SUMBER})),
+roots:aspek.map(([c,name])=>c+' · '+name),rootReference:null});
+activityRecommendations[code]=Object.fromEntries(aspek.map(([c,,,rec])=>[c,[rec]]));return}
 AKREDITASI_KOMPONEN.forEach(k=>{const code='AK.'+k.no,h=AKREDITASI_HASIL;
 indicators.push({id:code,code,name:AKREDITASI_NAMA[k.no],source:'Akreditasi',origin:h.lembaga,score:AKREDITASI_KOMPONEN_SKOR[k.no],unit:'%',max:100,level:'Nilai contoh',color:'blue',desc:'Mutu Manajemen',period:'Periode tidak dicantumkan',
 definition:k.name+'. Komponen kinerja dalam instrumen akreditasi BAN-PDM 2024, dinilai bersama tiga komponen lain untuk menetapkan peringkat akreditasi satuan pendidikan.',
