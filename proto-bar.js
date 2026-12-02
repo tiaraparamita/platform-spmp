@@ -91,7 +91,7 @@
   function akreHtml() {
     if (!hasAkre()) return '';
     return '<span class="spmp-ctl-akre-wrap" style="display:none"><span class="spmp-ctl-note">Akreditasi di Step 1</span><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
-      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option></select></span>';
+      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option><option value="belum">Belum terakreditasi</option></select></span>';
   }
 
   function optionsHtml() {
