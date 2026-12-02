@@ -90,8 +90,8 @@
   }
   function akreHtml() {
     if (!hasAkre()) return '';
-    return '<span class="spmp-ctl-note">Akreditasi di Step 1</span><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
-      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option></select>';
+    return '<span class="spmp-ctl-akre-wrap" style="display:none"><span class="spmp-ctl-note">Akreditasi di Step 1</span><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
+      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option></select></span>';
   }
 
   function optionsHtml() {
@@ -127,6 +127,11 @@
     if (!select) return;
     select.value = currentValue();
     if (entrySelect && typeof entryOption !== 'undefined') entrySelect.value = entryOption;
+    if (akreSelect) {
+      var onStep1 = false;
+      try { onStep1 = page === 'flow' && stage === 0; } catch (e) { /* belum ada */ }
+      akreSelect.parentNode.style.display = onStep1 ? 'contents' : 'none';
+    }
     if (akreSelect && typeof AKREDITASI_MODE !== 'undefined') akreSelect.value = AKREDITASI_MODE;
     badge.textContent = 'Versi: ' + VER_LABEL[VER];
   }
