@@ -12490,3 +12490,7 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 /* Banner Pusat Bantuan di detail indikator: di bawah isi, tombol rata kiri di bawah teks agar tidak menumpuk dengan tombol footer di kanan */
 .idd-help-banner .idd-help-text p{margin:0}
 .idd-help-banner .sd-banner-actions{margin-top:12px;justify-content:flex-start}
+
+/* Bukti pelaksanaan di rekap kiri: nama tautan panjang dipotong satu baris, tidak melebar keluar kolom */
+.work-recap > div,.work-recap dd{min-width:0}
+.work-recap .eval-proof-list{min-width:0}
