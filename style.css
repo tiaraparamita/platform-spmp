@@ -12487,8 +12487,6 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 .plan-card.work-sticky:has(.work-root-head) > .work-root-head{position:relative;top:auto}
 .plan-card.work-sticky .work-act > .work-act-head{top:var(--band-bottom,124px)}
 
-/* Banner Pusat Bantuan di detail indikator: tombol sejajar dengan teks, di kanan */
-.idd-help-banner{align-items:center}
-.idd-help-banner .sd-banner-body{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.idd-help-banner .idd-help-text{flex:1 1 320px;min-width:0}.idd-help-banner .idd-help-text p{margin:0}
-.idd-help-banner .sd-banner-actions{margin-top:0;flex:none}
+/* Banner Pusat Bantuan di detail indikator: di bawah isi, tombol rata kiri di bawah teks agar tidak menumpuk dengan tombol footer di kanan */
+.idd-help-banner .idd-help-text p{margin:0}
+.idd-help-banner .sd-banner-actions{margin-top:12px;justify-content:flex-start}
