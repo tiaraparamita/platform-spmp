@@ -376,7 +376,7 @@ const AKREDITASI_MODE=(()=>{try{return ['empat','belum'].includes(localStorage.g
 function setAkreditasiMode(v){if(!['satu','empat','belum'].includes(v))return;if(v===AKREDITASI_MODE)return;try{localStorage.setItem('spmp-akreditasi',v)}catch{}
 const isAk=id=>id==='AK'||/^AK\./.test(id||'');data.priorities=(data.priorities||[]).filter(id=>!isAk(id));
 ['targets','roots','planSaved'].forEach(k=>{if(data[k])data[k]=Object.fromEntries(Object.entries(data[k]).filter(([id])=>!isAk(id)))});
-data.activities=(data.activities||[]).filter(a=>!isAk(a.indicator));localStorage.setItem('spmp-rkt-spreadsheet-v3',JSON.stringify(data));location.reload()}
+data.activities=(data.activities||[]).filter(a=>!isAk(a.indicator));localStorage.setItem('spmp-rkt-spreadsheet-v3',JSON.stringify(data));location.assign(location.pathname+'?step=1')}
 (function(){for(let k=indicators.length-1;k>=0;k--)if(indicators[k].id==='akre')indicators.splice(k,1);
 if(AKREDITASI_MODE==='belum'){indicators.push({id:'AK',code:'AK',name:'Akreditasi Satuan Pendidikan',source:'Akreditasi',origin:'BSANP',score:null,unit:'',level:'',color:'gray',noData:'Satuan pendidikan belum terakreditasi',belumAkreditasi:true,desc:'Mutu Manajemen',period:'Periode tidak dicantumkan',
 definition:'Hasil akreditasi keseluruhan satuan pendidikan dari '+AKREDITASI_SUMBER+'. Satuan pendidikan ini belum terakreditasi, sehingga skor dan peringkat belum tersedia.',achievementDefinition:'',children:[],roots:[],rootReference:null});return}
