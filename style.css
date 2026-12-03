@@ -12494,3 +12494,13 @@ table tr.field-error-row > td.sd-full.sd-full p.field-error{margin:0}
 /* Bukti pelaksanaan di rekap kiri: nama tautan panjang dipotong satu baris, tidak melebar keluar kolom */
 .work-recap > div,.work-recap dd{min-width:0}
 .work-recap .eval-proof-list{min-width:0}
+.root-own-form .root-apply-btn{background:#fff;border-color:var(--sd-gray-90);color:var(--sd-gray-90);font-weight:600}
+.root-own-form .root-apply-btn:hover{background:var(--sd-gray-10)}
+
+/* Kontrol Prototipe: tampilan card Detail Perencanaan agar lebih disadari pengguna */
+html[data-rail-style="warna"] .preview-band.is-compact .priority-panel.priority-inline:not([hidden]){background:var(--sd-blue-5);border:1px solid var(--sd-blue-30);border-top:0;box-shadow:0 12px 32px #0954d933}
+html[data-rail-style="warna"] .priority-inline .priority-slot{background:var(--sd-white)}
+html[data-rail-style="overlay"] body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))::after{content:'';position:fixed;inset:0;z-index:44;background:rgba(31,33,35,.56);animation:rail-scrim-in .15s ease-out}
+html[data-rail-style="overlay"] .preview-band.is-compact .priority-panel.priority-inline:not([hidden]){box-shadow:0 16px 40px #00000040}
+@keyframes rail-scrim-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html[data-rail-style="overlay"] body::after{animation:none}}
