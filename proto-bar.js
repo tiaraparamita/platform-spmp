@@ -90,7 +90,7 @@
   }
   function akreHtml() {
     if (!hasAkre()) return '';
-    return '<span class="spmp-ctl-akre-wrap" style="display:none"><span class="spmp-ctl-note">Akreditasi di Step 1</span><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
+    return '<span class="spmp-ctl-akre-wrap" style="display:none"><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
       '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option><option value="belum">Belum terakreditasi</option></select></span>';
   }
 
@@ -100,7 +100,7 @@
   }
   function railHtml() {
     if (!hasRail()) return '';
-    return '<span class="spmp-ctl-rail-wrap" style="display:none"><span class="spmp-ctl-note">Card Detail (semua step)</span><select class="spmp-ctl-rail" aria-label="Tampilan card Detail di semua step">' +
+    return '<span class="spmp-ctl-rail-wrap" style="display:none"><select class="spmp-ctl-rail" aria-label="Tampilan card Detail di semua step">' +
       '<option value="standar">Standar (putih)</option><option value="warna">Opsi 1: card berwarna</option><option value="overlay">Opsi 2: overlay abu di belakang</option></select></span>';
   }
 
