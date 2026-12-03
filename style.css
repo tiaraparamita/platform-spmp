@@ -12504,3 +12504,10 @@ html[data-rail-style="overlay"] body:has(.preview-band.is-compact .priority-pane
 html[data-rail-style="overlay"] .preview-band.is-compact .priority-panel.priority-inline:not([hidden]){box-shadow:0 16px 40px #00000040}
 @keyframes rail-scrim-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html[data-rail-style="overlay"] body::after{animation:none}}
+
+/* Detail akreditasi (1 indikator): tabel nilai per butir */
+.akre-butir-table td:first-child,.akre-butir-table th:first-child{width:48px;text-align:center}
+.akre-butir-table td:nth-child(n+3),.akre-butir-table th:nth-child(n+3){white-space:nowrap}
+.akre-nilai.is-low strong{color:var(--sd-red-70,#b3261e)}
+.akre-butir-table th,.akre-butir-table td{padding:10px 12px;font-size:14px;line-height:20px}
+.akre-butir-table td:nth-child(2){min-width:240px}
