@@ -12512,9 +12512,10 @@ body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))
 
 /* Detail akreditasi (1 indikator): tabel nilai per butir */
 .akre-butir-table td:first-child,.akre-butir-table th:first-child{width:48px;text-align:center}
-.akre-butir-table td:nth-child(n+3),.akre-butir-table th:nth-child(n+3){white-space:nowrap}
+.akre-butir-table td:nth-child(n+3){white-space:nowrap}
 .akre-nilai.is-low strong{color:var(--sd-red-70,#b3261e)}
-.akre-butir-table th,.akre-butir-table td{padding:10px 12px;font-size:14px;line-height:20px}
+.akre-butir-table th,.akre-butir-table td{padding:10px 12px;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line)}
+.akre-butir-table th:nth-child(n+3){white-space:normal}
 .akre-butir-table td:nth-child(2){min-width:240px}
 
 /* Step 1: header tabel indikator menempel di bawah band saat tabel digulir */
@@ -12547,3 +12548,32 @@ body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))
 /* Header modal rincian: judul dengan badge Dipilih */
 .idd-title-block { min-width: 0; }
 .idd-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+
+/* Modal rincian: kartu kiri selalu selebar sama untuk Rapor, TKA, dan Akreditasi; judul panjang membungkus */
+.idd-body .rc-main-card { flex: 0 0 38%; min-width: 0; }
+.idd-body .rc-main-card .rc-rule span { white-space: normal; }
+
+/* Tabel butir akreditasi: dasar urutan dan persentase capaian */
+.akre-sort-note { margin: 0 0 12px; color: var(--sd-text-subdued); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.akre-nilai { display: inline-flex; flex-direction: column; }
+.akre-pct { color: var(--sd-text-subdued); font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); }
+.akre-nilai.is-low .akre-pct { color: var(--sd-red-70, #b3261e); }
+
+/* Tabel butir akreditasi di modal: header menempel di atas area gulir modal (overflow clip tidak membuat wadah gulir, jadi sticky tetap bekerja) */
+.idd-body .rc-main { overflow: clip; }
+.idd-body .rc-list-panel, .idd-body .rc-list-content, .idd-body .rc-list-panel .sd-table-wrap { overflow: visible; }
+.akre-butir-table { border-collapse: separate; border-spacing: 0; }
+.akre-butir-table thead th { position: sticky; top: -25px; z-index: 2; box-shadow: 0 1px 0 var(--sd-modal-footer-border); }
+@media (max-width: 700px) { .akre-butir-table thead th { top: -17px; } }
+
+/* Kartu capaian di kiri menempel saat tabel/daftar di kanan digulir. Bila penjelasan dibuka kartu jadi tinggi, jadi dilepas agar seluruh teks bisa dibaca. */
+@media (min-width: 701px) {
+  .idd-body .rc-main { align-items: flex-start; }
+  .idd-body .rc-main-card { position: sticky; top: 0; }
+  .idd-body .rc-main-card:has(.rc-trigger[aria-expanded="true"]) { position: static; }
+}
+
+/* Garis pemisah kiri-kanan dipindah ke panel kanan agar selalu setinggi isi, walau kartu kiri menempel dan lebih pendek */
+.idd-body .rc-main-card { border-right: 0; }
+.idd-body .rc-list-panel { border-left: 1px solid var(--sd-border-disabled); align-self: stretch; }
+@media (max-width: 700px) { .idd-body .rc-list-panel { border-left: 0; } }
