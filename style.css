@@ -12635,3 +12635,8 @@ body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))
 table.sd-table.reflection-comparison-table td{vertical-align:top}
 table.sd-table.reflection-comparison-table td:nth-child(-n+2) > .sd-cell-title:first-child{display:block;padding-top:8px}
 .reflection-match-badge{display:block}
+/* Header tabel perbandingan Evaluasi Diri tetap terlihat saat scroll (di bawah navbar). */
+.reflection-summary .sd-table-wrap{overflow:visible}
+table.sd-table.reflection-comparison-table{border-collapse:separate;border-spacing:0;min-width:0;width:100%}
+table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-index:4;box-shadow:0 1px 0 var(--sd-badge-neutral)}
+@media(max-width:900px){.reflection-summary .sd-table-wrap{overflow-x:auto}table.sd-table.reflection-comparison-table{min-width:720px}table.sd-table.reflection-comparison-table thead th{position:static}}
