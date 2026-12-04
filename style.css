@@ -11631,7 +11631,7 @@ table.sd-table.review-doc-table td{vertical-align:top;padding-top:14px;padding-b
 .page-flow .work-act-head .plan-card-num{background:var(--sd-badge-neutral);color:var(--sd-gray-90)}
 
 /* Step 1: baris Dimensi sejajar dengan baris Sumber data */
-.step1-filters-label{min-width:96px}
+.step1-filters-label{min-width:144px;white-space:nowrap}
 .step1-filters.step1-dims{border-bottom:0;padding-bottom:0}
 #step1-filterbar:empty{display:none}
 
@@ -12075,9 +12075,10 @@ body.act-animating .work-nest-sticky .sd-table thead th{position:relative;top:0}
 .rc-progress .report-status.blue{background:var(--sd-blue-70);color:var(--sd-white)}
 
 /* Sebaran siswa pada rincian TKA */
-.tka-legend{list-style:none;margin:8px 0 0;padding:0}
+.tka-legend{list-style:none;margin:0;padding:0}
 .tka-legend li{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:var(--sd-text-bodymedium-size);line-height:var(--sd-text-bodymedium-line)}
 .tka-legend li+li{border-top:1px solid var(--sd-gray-10)}
+.tka-legend li:first-child{padding-top:0}
 .tka-legend-label{flex:1}
 .tka-legend b{font-weight:600}
 
