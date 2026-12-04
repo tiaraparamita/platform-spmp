@@ -72,7 +72,7 @@
     '.spmp-ctl button.spmp-ctl-danger{background:#c9332c;border-color:#c9332c}' +
     '@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
 
-  var bar, select, badge, entrySelect, akreSelect, railSelect;
+  var bar, select, badge, entrySelect, akreSelect;
 
   /* Halaman Rapor punya pilihan titik masuk ke Platform SPMP (ENTRY_OPTIONS di app.js). */
   function hasEntry() {
@@ -84,24 +84,14 @@
       ENTRY_OPTIONS.map(function (o, i) { return '<option value="' + esc(o[0]) + '">' + (i + 1) + '. ' + esc(o[1]) + '</option>'; }).join('') + '</select>';
   }
 
-  /* Pilihan tampilan Akreditasi di Step 1 (AKREDITASI_MODE di app.js): satu indikator atau empat komponen. */
+  /* Pilihan tampilan Akreditasi di Step 1 (AKREDITASI_MODE di app.js): satu indikator atau belum terakreditasi. */
   function hasAkre() {
     try { return typeof AKREDITASI_MODE !== 'undefined' && typeof setAkreditasiMode === 'function'; } catch (e) { return false; }
   }
   function akreHtml() {
     if (!hasAkre()) return '';
     return '<span class="spmp-ctl-akre-wrap" style="display:none"><select class="spmp-ctl-akre" aria-label="Tampilan Akreditasi di Step 1">' +
-      '<option value="satu">1 indikator Akreditasi</option><option value="empat">4 indikator (per komponen)</option><option value="belum">Belum terakreditasi</option></select></span>';
-  }
-
-  /* Pilihan tampilan card Detail Perencanaan (RAIL_STYLE di app.js): standar, card berwarna, atau overlay abu. */
-  function hasRail() {
-    try { return typeof RAIL_STYLE !== 'undefined' && typeof setRailStyle === 'function'; } catch (e) { return false; }
-  }
-  function railHtml() {
-    if (!hasRail()) return '';
-    return '<span class="spmp-ctl-rail-wrap" style="display:none"><select class="spmp-ctl-rail" aria-label="Tampilan card Detail di semua step">' +
-      '<option value="standar">Standar (putih)</option><option value="warna">Opsi 1: card berwarna</option><option value="overlay">Opsi 2: overlay abu di belakang</option></select></span>';
+      '<option value="satu">1 indikator Akreditasi</option><option value="belum">Belum terakreditasi</option></select></span>';
   }
 
   function optionsHtml() {
@@ -118,18 +108,16 @@
 
   function renderBar() {
     bar.innerHTML =
-      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() || hasRail() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
+      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
       '<span class="spmp-ctl-note spmp-ctl-lead">Jelajahi tampilan dan skenario. Data contoh, tidak ada yang dikirim.</span>' +
       '<select class="spmp-ctl-main" aria-label="Pilih tampilan atau skenario">' + optionsHtml() + '</select>' +
-      entryHtml() + akreHtml() + railHtml() +
+      entryHtml() + akreHtml() +
       '<span class="spmp-ctl-ver" aria-live="polite"></span></div>';
     select = bar.querySelector('.spmp-ctl-main');
     entrySelect = bar.querySelector('.spmp-ctl-entry');
     if (entrySelect) entrySelect.addEventListener('change', function () { setEntryOption(entrySelect.value); });
     akreSelect = bar.querySelector('.spmp-ctl-akre');
     if (akreSelect) akreSelect.addEventListener('change', function () { setAkreditasiMode(akreSelect.value); });
-    railSelect = bar.querySelector('.spmp-ctl-rail');
-    if (railSelect) railSelect.addEventListener('change', function () { setRailStyle(railSelect.value); });
     badge = bar.querySelector('.spmp-ctl-ver');
     select.addEventListener('change', onChange);
     sync();
@@ -143,12 +131,6 @@
       var onStep1 = false;
       try { onStep1 = page === 'flow' && stage === 0; } catch (e) { /* belum ada */ }
       akreSelect.parentNode.style.display = onStep1 ? 'contents' : 'none';
-    }
-    if (railSelect) {
-      var onPlan = false;
-      try { onPlan = !!document.getElementById('priority-rail'); } catch (e) { /* belum ada */ }
-      railSelect.parentNode.style.display = onPlan ? 'contents' : 'none';
-      if (typeof RAIL_STYLE !== 'undefined') railSelect.value = document.documentElement.dataset.railStyle || RAIL_STYLE;
     }
     if (akreSelect && typeof AKREDITASI_MODE !== 'undefined') akreSelect.value = AKREDITASI_MODE;
     badge.textContent = 'Versi: ' + VER_LABEL[VER];
