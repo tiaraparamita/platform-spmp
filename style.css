@@ -4705,8 +4705,7 @@ article.guided-plan > header.guided-header > * {
 /* Temporarily hide page-level status/autosave indicators throughout the prototype. */
 .document-status,
 .save,
-.reflection-progress-heading > .sub,
-#reflection-review-save-status {
+.reflection-progress-heading > .sub {
   display: none !important;
 }
 .page-flow > .flow-heading,
@@ -11911,7 +11910,7 @@ body.act-animating .work-nest-sticky .sd-table thead th{position:relative;top:0}
 .reflection-evidence-needed{margin-top:16px;padding:0;border:1px solid var(--sd-modal-footer-border);border-radius:var(--sd-radius-md);background:var(--sd-white)}
 .reflection-evidence-needed summary{padding:12px 16px;cursor:pointer;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);font-weight:600;color:var(--sd-gray-90)}
 .reflection-evidence-needed p{margin:0;padding:0 16px 12px;max-width:72ch;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-gray-60)}
-.reflection-question .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.reflection-question .actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid var(--sd-modal-footer-border)}
 /* Hasil dan peninjauan */
 .page-self-evaluation .reflection-summary > .sd-badge{margin-bottom:8px}
 .page-self-evaluation .reflection-summary > h2{margin:0 0 16px;font-size:var(--sd-text-headingmedium-size);line-height:var(--sd-text-headingmedium-line);font-weight:600;color:var(--sd-gray-90)}
@@ -12588,9 +12587,7 @@ body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))
 .reflection-evidence-side .reflection-accordion-text{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line)}
 .reflection-evidence-side .reflection-evidence-list{margin:8px 0 0;padding-left:20px;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line)}
 @media(max-width:1024px){.reflection-question-body{grid-template-columns:minmax(0,1fr);gap:16px}.reflection-side{position:static}}
-.reflection-system-side{background:var(--sd-blue-0)}
-.reflection-system-level{margin:0 0 8px}
-.reflection-system-note{margin:12px 0 0;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-text-subdued)}
+.reflection-question .sd-radio-label .sd-badge{margin-left:8px;vertical-align:middle}
 /* Tinjau Evaluasi Diri: kematangan budaya mutu sebagai bar skor (bukan kotak yang terlihat bisa diklik), tabel dengan switch Penilaian Anda / Berdasarkan bukti. */
 .maturity-main{align-items:baseline}
 .maturity-index b{font-size:var(--sd-text-headingmedium-size);line-height:var(--sd-text-headingmedium-line);font-weight:600}
@@ -12625,9 +12622,9 @@ body:has(.preview-band.is-compact .priority-panel.priority-inline:not([hidden]))
 .reflection-comparison-table .reflection-reasons{margin-top:8px}
 .reflection-comparison-table .sd-textarea{min-width:220px}
 .reflection-comparison-table{table-layout:fixed;min-width:720px}
-.reflection-comparison-table th:nth-child(1){width:14%}
-.reflection-comparison-table th:nth-child(2){width:42%}
-.reflection-comparison-table th:nth-child(3){width:44%}
+.reflection-comparison-table th:nth-child(1){width:18%}
+.reflection-comparison-table th:nth-child(2){width:40%}
+.reflection-comparison-table th:nth-child(3){width:42%}
 .reflection-comparison-table .sd-select,.reflection-comparison-table select{min-width:0;width:100%}
 .reflection-comparison-table .sd-textarea{min-width:0;width:100%}
 .reflection-own-cell{display:flex;flex-direction:column;gap:8px}
@@ -12640,3 +12637,28 @@ table.sd-table.reflection-comparison-table td:nth-child(-n+2) > .sd-cell-title:f
 table.sd-table.reflection-comparison-table{border-collapse:separate;border-spacing:0;min-width:0;width:100%}
 table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-index:4;box-shadow:0 1px 0 var(--sd-badge-neutral)}
 @media(max-width:900px){.reflection-summary .sd-table-wrap{overflow-x:auto}table.sd-table.reflection-comparison-table{min-width:720px}table.sd-table.reflection-comparison-table thead th{position:static}}
+
+/* Tinjau perbedaan penilaian: penanda arah, alasan sistem dilipat, bilah aksi sticky */
+.reflection-diff{margin-top:8px}
+.reflection-comparison-table tr.reflection-row-diff > td:first-child{box-shadow:inset 4px 0 0 var(--sd-warning-border)}
+.reflection-comparison-table tr.reflection-row-diff > td{background:var(--sd-warning-surface)}
+.reflection-reasons-toggle{margin-top:8px}
+.reflection-reasons-toggle>summary{cursor:pointer;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);font-weight:600;color:var(--sd-gray-90);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 12px;border:1px solid var(--sd-gray-90);border-radius:var(--sd-radius-md);background:var(--sd-white);user-select:none;transition:background .15s}
+.reflection-reasons-toggle>summary:hover{background:var(--sd-gray-5)}
+.reflection-reasons-toggle>summary::-webkit-details-marker{display:none}
+.reflection-reasons-toggle>summary::after{content:"";width:7px;height:7px;margin:-3px 4px 0 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.reflection-reasons-toggle[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.reflection-reasons-toggle>summary:focus-visible{outline:2px solid var(--sd-interactive-focused);outline-offset:2px}
+.reflection-reasons-toggle .reflection-reasons{margin-top:8px}
+.reflection-own-why{animation:reflection-why-in .2s ease-out}
+@keyframes reflection-why-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reflection-own-why{animation:none}}
+.reflection-focus-review .sd-banner .sd-banner-actions{margin-top:8px}
+.reflection-focus-review .actions{position:sticky;bottom:0;z-index:5;background:var(--sd-white);margin:24px -24px -24px;padding:16px 24px;border-radius:0 0 var(--sd-radius-md) var(--sd-radius-md);box-shadow:0 -1px 0 var(--sd-modal-footer-border)}
+.reflection-focus-review .actions .sd-status{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+@media(max-width:640px){.reflection-focus-review .actions{margin:24px -16px -16px;padding:12px 16px}}
+.reflection-focus-review .actions .sd-status:has(#reflection-review-save-status:empty){display:none}
+.reflection-focus-review .actions .sd-status .sd-icon{color:var(--sd-warning-border)}
+
+.reflection-comparison-table td:first-child{padding-right:24px}
+.reflection-comparison-table td:nth-child(2){padding-right:24px}

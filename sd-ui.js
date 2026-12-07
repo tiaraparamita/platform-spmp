@@ -62,7 +62,7 @@
     return `<fieldset class="sd-fieldgroup"><legend>${e(legend)}</legend><div class="sd-radio-list">${options
       .map(
         (o) =>
-          `<label class="sd-radio"><input type="radio" name="${e(name)}" value="${e(o.value)}"${String(o.value) === String(value) ? ' checked' : ''}${disabled ? ' disabled' : ''}${onchange ? ` onchange="${onchange}"` : ''}><span class="sd-radio-mark" aria-hidden="true"></span><span class="sd-radio-label">${e(o.label)}</span>${o.help ? `<span class="sd-radio-help">${e(o.help)}</span>` : ''}</label>`,
+          `<label class="sd-radio"><input type="radio" name="${e(name)}" value="${e(o.value)}"${String(o.value) === String(value) ? ' checked' : ''}${disabled ? ' disabled' : ''}${onchange ? ` onchange="${onchange}"` : ''}><span class="sd-radio-mark" aria-hidden="true"></span><span class="sd-radio-label">${e(o.label)}${o.tag ? ` ${o.tag}` : ''}</span>${o.help ? `<span class="sd-radio-help">${e(o.help)}</span>` : ''}</label>`,
       )
       .join('')}</div></fieldset>`;
   }
