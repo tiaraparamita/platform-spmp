@@ -15,16 +15,10 @@
     awal: ROOT + 'versi/awal/index.html',
     '20-nov': ROOT + 'spmp.html'
   };
-  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor' };
+  var VER_LABEL = { rapor: 'Entry Point dari Rapor', awal: 'Di dalam rapor', '20-nov': 'Entry Point dari Rapor' };
 
   var GROUPS = [
-    ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
-    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Beranda awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Beranda: draf di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Beranda: draf di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Beranda: draf di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Beranda: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Beranda: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
-    ['Beranda dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
-    ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
-    ['Log aktivitas', [['beranda-log-lengkap', 'Beranda: log aktivitas lengkap']], true],
-    ['Evaluasi diri', [['ed-mulai', 'Evaluasi diri: mulai'], ['ed-tinjau', 'Evaluasi diri: tinjau perbedaan'], ['ed-tersimpan', 'Evaluasi diri: hasil tersimpan']], true],
-    ['Atur ulang', [['reset', 'Reset seluruh data']], true]
+    [null, [['rapor', 'Entry Point dari Rapor'], ['beranda-awal', 'Beranda Awal'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['step-4', 'Step 4'], ['step-5', 'Step 5'], ['step-6', 'Step 6'], ['ed-mulai', 'Evaluasi Diri: Mulai']], true]
   ];
 
   function esc(s) {
@@ -103,7 +97,7 @@
         return '<option value="' + o[0] + '">' + n + '. ' + esc(o[1]) + '</option>';
       }).join('');
       return g[0] ? '<optgroup label="' + esc(g[0]) + '">' + opts + '</optgroup>' : opts;
-    }).join('');
+    }).join('') + '<option value="" disabled hidden>Tampilan lain</option>';
   }
 
   function renderBar() {
@@ -126,6 +120,7 @@
   function sync() {
     if (!select) return;
     select.value = currentValue();
+    if (select.selectedIndex < 0) select.value = '';
     if (entrySelect && typeof entryOption !== 'undefined') entrySelect.value = entryOption;
     if (akreSelect) {
       var onStep1 = false;
