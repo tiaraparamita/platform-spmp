@@ -139,7 +139,7 @@
   }
 
   function goStep(n) {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = '20-nov'; /* Step 1 sampai 6 selalu memakai versi terbaru; versi Di dalam rapor adalah salinan beku Opsi Awal */
     if (target === VER && typeof window.jump === 'function') {
       window.jump(n - 1);
       sync();
