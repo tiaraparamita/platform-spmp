@@ -12876,3 +12876,7 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .evidence-link-group > .evidence-remove.sd-btn-quiet:hover { background: var(--sd-red-5); color: var(--sd-red-60); }
 .evidence-link-group > .evidence-remove.sd-btn-quiet:active { background: var(--sd-red-10); color: var(--sd-red-60); }
 @media (max-width: 640px) { .evidence-link-group { grid-template-columns: 1fr; grid-template-areas: "t" "l" "le"; } .evidence-link-group > .evidence-title { margin-bottom: 12px; } }
+
+/* Profil Mutu: tab Rekomendasi dari Siklus Terakhir */
+.page-profil-mutu .pm-tabbar:empty { display: none; }
+.page-profil-mutu .pm-tabbar { margin-bottom: 16px; }
