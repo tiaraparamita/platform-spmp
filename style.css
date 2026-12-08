@@ -12712,7 +12712,75 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 @media (max-width: 1100px) { .bn-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .bn-shortcuts, .bn-stats { grid-template-columns: 1fr; } .bn-focus-list li, .bn-log li { flex-wrap: wrap; gap: 8px 16px; } .bn-section-head { flex-direction: column; align-items: flex-start; } }
 
-/* Beranda: panel ringkasan memakai gaya hero Rapor Pendidikan */
+/* Beranda: identitas sekolah dan panel biru memakai gaya hero Rapor Pendidikan */
+.page-beranda .diagnosis-school-summary {
+  position: relative;
+  gap: 30px;
+  margin: 0 0 40px;
+  padding: 0;
+  min-height: 172px;
+}
+.page-beranda .diagnosis-school-summary:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -30px;
+  /* 40px jarak ke kartu + setengah baris judul kartu (34px padding + 12px) */
+  bottom: -86px;
+  left: calc((100% - 100vw) / 2);
+  right: calc((100% - 100vw) / 2);
+  background: white;
+  border-bottom: 1px solid var(--sd-gray-10);
+}
+.page-beranda .diagnosis-summary-label {
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: var(--sd-text-body-weight);
+  color: var(--sd-gray-60);
+  margin: 0;
+}
+.page-beranda .diagnosis-school-summary h2 {
+  font-size: var(--sd-text-headinglarge-size);
+  line-height: var(--sd-text-headinglarge-line);
+  font-weight: var(--sd-text-headinglarge-weight);
+  text-transform: none;
+  margin: 0 0 32px;
+  color: var(--sd-gray-90);
+}
+.page-beranda .diagnosis-school-summary dl {
+  grid-template-columns: 120px minmax(0, 1fr);
+  font-size: var(--sd-text-body-size);
+  gap: 4px 16px;
+  line-height: var(--sd-text-body-line);
+}
+.page-beranda .diagnosis-school-summary dt {
+  color: var(--sd-gray-60);
+  font-weight: var(--sd-text-body-weight);
+}
+.page-beranda .diagnosis-school-summary dd {
+  color: var(--sd-gray-90);
+  font-weight: var(--sd-text-action-weight);
+}
+.page-beranda .diagnosis-school-side {
+  min-width: 350px;
+}
+.page-beranda .diagnosis-year-picker {
+  justify-content: flex-end;
+  gap: 16px;
+}
+.page-beranda .diagnosis-accreditation {
+  margin-top: 18px;
+  gap: 8px;
+}
+.page-beranda .diagnosis-accreditation > b {
+  font-size: var(--sd-text-headingsmall-size);
+}
+.page-beranda .diagnosis-accreditation > span {
+  height: 64px;
+  width: 64px;
+  font-size: var(--sd-text-displaylarge-size);
+  border-color: var(--sd-gray-10);
+}
 .page-beranda .diagnosis-overview-banner {
   position: relative;
   background: var(--sd-blue-90);
@@ -12724,40 +12792,6 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
   font-size: var(--sd-text-headingmedium-size);
   line-height: var(--sd-text-headingmedium-line);
   margin: 0 0 24px;
-}
-.page-beranda .diagnosis-highlight-grid {
-  gap: 12px;
-}
-.page-beranda .diagnosis-highlight-grid article {
-  min-height: 118px;
-  padding: 20px 18px;
-  gap: 16px;
-  border: 1px solid var(--sd-gray-20);
-  border-radius: var(--sd-radius-md);
-}
-.page-beranda .diagnosis-highlight-grid p {
-  font-size: var(--sd-text-headingsmall-size);
-  line-height: var(--sd-text-headingsmall-line);
-  font-weight: var(--sd-text-headingsmall-weight);
-  margin-bottom: 4px;
-  color: var(--sd-gray-60);
-}
-.page-beranda .diagnosis-highlight-grid h3 {
-  font-size: var(--sd-text-headingmedium-size);
-  line-height: var(--sd-text-headingmedium-line);
-  font-weight: var(--sd-text-headingmedium-weight);
-  color: var(--sd-gray-90);
-}
-.page-beranda .diagnosis-improvement-tip {
-  background: var(--sd-cyan-5);
-  margin-top: 16px;
-  padding: 18px 20px;
-  font-size: var(--sd-text-body-size);
-  line-height: 1.5;
-  gap: 14px;
-}
-.page-beranda .diagnosis-improvement-tip p {
-  margin: 0 0 2px;
 }
 .page-beranda .diagnosis-overview-actions {
   margin-top: 24px;
@@ -12774,4 +12808,30 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .page-beranda .diagnosis-overview-actions .diagnosis-guide-link {
   line-height: 1.5;
 }
+.page-beranda .diagnosis-accreditation > b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--sd-text-action-size);
+  line-height: var(--sd-text-action-line);
+  font-weight: var(--sd-text-action-weight);
+  color: var(--sd-text-default);
+}
+.page-beranda .diagnosis-accreditation > .accreditation-badge {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--sd-border-disabled);
+  border-radius: 50%;
+  background: var(--sd-white);
+  color: var(--sd-text-default);
+  font-size: var(--sd-text-displaysmall-size);
+  line-height: var(--sd-text-displaysmall-line);
+  font-weight: var(--sd-text-displaysmall-weight);
+}
+.page-beranda .diagnosis-school-summary { display: flex; justify-content: space-between; align-items: flex-start; }
+.page-beranda .diagnosis-school-summary:before { top: -32px; }
+.page-beranda .diagnosis-year-picker { display: flex; align-items: center; }
 .page-beranda .bn-overview { margin-bottom: 32px; }
+.page-beranda .bn-overview .bn-work.sx-next { margin: 0 0 12px; }
+.page-beranda .bn-overview .bn-work.sx-next:last-of-type { margin-bottom: 0; }
+.page-beranda .bn-overview .bn-work h3 { color: var(--sd-gray-90); }
