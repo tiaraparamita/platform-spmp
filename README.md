@@ -1,6 +1,6 @@
 # SPMP · Siklus 6M
 
-Prototipe Sistem Penjaminan Mutu Pendidikan dengan Diagnosis, Siklus 6M, dan Evaluasi Diri.
+Prototipe Sistem Penjaminan Mutu Pendidikan dengan Diagnosis, Siklus 6M, dan Budaya Mutu.
 
 ## Menjalankan secara lokal
 
@@ -14,7 +14,7 @@ Buka http://127.0.0.1:4173/ di peramban.
 
 ## Demo
 
-Gunakan **Menu demo** untuk menjelajahi enam tahap, status persetujuan, dan Evaluasi Diri. Isian disimpan di localStorage peramban. Data isian sesi pengguna tidak disertakan dalam repository.
+Gunakan **Menu demo** untuk menjelajahi enam tahap, status persetujuan, dan Budaya Mutu. Isian disimpan di localStorage peramban. Data isian sesi pengguna tidak disertakan dalam repository.
 
 Persetujuan, periode evaluasi, dan pengiriman ke Dinas atau ARKAS merupakan simulasi. Prototipe tidak mengirim data ke sistem tersebut.
 

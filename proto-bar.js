@@ -23,7 +23,7 @@
     ['Beranda dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Beranda: log aktivitas lengkap']], true],
-    ['Evaluasi diri', [['ed-mulai', 'Evaluasi diri: mulai'], ['ed-tinjau', 'Evaluasi diri: tinjau perbedaan'], ['ed-tersimpan', 'Evaluasi diri: hasil tersimpan']], true],
+    ['Budaya Mutu', [['ed-mulai', 'Budaya Mutu: mulai'], ['ed-tinjau', 'Budaya Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Budaya Mutu: hasil tersimpan']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
@@ -204,7 +204,7 @@
   function askReset() {
     bar.innerHTML =
       '<div class="spmp-ctl-inner" role="alertdialog" aria-label="Konfirmasi reset"><b>Reset seluruh data?</b>' +
-      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan evaluasi diri demo di semua versi akan dihapus dari peramban ini.</span>' +
+      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan Budaya Mutu demo di semua versi akan dihapus dari peramban ini.</span>' +
       '<button type="button" class="spmp-ctl-danger" data-act="ok">Ya, hapus</button>' +
       '<button type="button" data-act="cancel">Batal</button></div>';
     bar.querySelector('[data-act=ok]').focus();

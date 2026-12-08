@@ -12837,8 +12837,8 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .page-beranda .bn-overview .bn-work h3 { color: var(--sd-gray-90); }
 
 /* Beranda: informasi pekerjaan terakhir langsung di atas biru (tanpa kartu putih), dan panel naik lebih dekat ke identitas */
-.page-beranda .diagnosis-school-summary { min-height: 0; margin-bottom: -20px; }
-.page-beranda .diagnosis-school-summary:before { bottom: -82px; }
+.page-beranda .diagnosis-school-summary { min-height: 0; margin-bottom: 0; }
+.page-beranda .diagnosis-school-summary:before { bottom: -78px; }
 .bn-work-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .bn-work-row + .bn-work-row { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--sd-blue-70); }
 .bn-work-copy { flex: 1; min-width: 0; }
