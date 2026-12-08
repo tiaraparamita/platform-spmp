@@ -12678,3 +12678,5 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .root-mentor-form .mentor-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .root-mentor-form .mentor-chip .sd-icon { width: 16px; height: 16px; }
 .root-mentor-form .sd-field { max-width: 480px; }
+.root-mentor-form .mentor-shared { display: flex; align-items: center; gap: 4px; }
+.root-mentor-form .mentor-shared .sd-icon { width: 16px; height: 16px; }
