@@ -12853,3 +12853,12 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .bn-work-row > .sd-btn:active { background: var(--sd-gray-10); border-color: var(--sd-gray-10); }
 .bn-work-art { display: block; flex-shrink: 0; width: 96px; height: 96px; }
 @media (max-width: 720px) { .bn-work-art { width: 64px; height: 64px; } }
+
+/* Tahap Melaksanakan: Pendamping yang terlibat (opsional) */
+.exec-mentor { display: flex; flex-direction: column; gap: 12px; }
+.exec-mentor .mentor-head .sd-field-label { display: block; margin: 0; }
+.exec-mentor .mentor-optional { font-weight: 400; color: var(--sd-text-subdued); }
+.exec-mentor .mentor-hint { margin: 2px 0 0; color: var(--sd-text-subdued); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.exec-mentor .mentor-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.exec-mentor .mentor-chip .sd-icon { width: 16px; height: 16px; }
+.exec-mentor .sd-field { max-width: 480px; }
