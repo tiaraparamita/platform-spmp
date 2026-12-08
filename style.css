@@ -12862,3 +12862,8 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .exec-mentor .mentor-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .exec-mentor .mentor-chip .sd-icon { width: 16px; height: 16px; }
 .exec-mentor .sd-field { max-width: 480px; }
+
+/* Tahap Melaksanakan: judul tautan dan tautan dalam satu baris, tanpa pilihan SNP */
+.evidence-link-group { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "t l" ". le"; }
+.evidence-link-group > .evidence-title { margin-bottom: 0; }
+@media (max-width: 640px) { .evidence-link-group { grid-template-columns: 1fr; grid-template-areas: "t" "l" "le"; } .evidence-link-group > .evidence-title { margin-bottom: 12px; } }
