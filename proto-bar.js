@@ -23,6 +23,7 @@
     ['Beranda dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Beranda: log aktivitas lengkap']], true],
+    ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
     ['Budaya Mutu', [['ed-mulai', 'Budaya Mutu: mulai'], ['ed-tinjau', 'Budaya Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Budaya Mutu: hasil tersimpan']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
@@ -40,6 +41,7 @@
         var done = typeof reflections !== 'undefined' && Object.keys(reflections).some(function (k) { return reflections[k] && reflections[k].completed; });
         if (done) return 'ed-tersimpan';
       }
+      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'profil-mutu') return typeof pmTab !== 'undefined' && pmTab === 'rec' ? 'pm-rekomendasi' : 'pm-awal';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'review') return 'tinjau';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && data.priorities.length) return 'beranda-draf-' + (Math.min(2, Math.max(0, Number.isInteger(data.lastStep) ? data.lastStep : 2)) + 1);
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && !data.priorities.length && !data.activities.length && !(typeof history !== 'undefined' && Array.isArray(history) && history.length)) return 'beranda-awal';
@@ -228,6 +230,7 @@
   function onChange() {
     var v = select.value;
     if (v === 'reset') { askReset(); return; }
+    if (v === 'pm-awal' || v === 'pm-rekomendasi') { if (typeof window.demoProfilMutu === 'function') { window.demoProfilMutu(v === 'pm-rekomendasi'); sync(); } return; }
     if (v === 'tinjau') { goReview(); return; }
     if (v === 'tersimpan') { goSaved(); return; }
     if (v.indexOf('beranda-draf-') === 0) { goHome('draft-' + v.slice(13)); return; }

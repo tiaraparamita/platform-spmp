@@ -12880,3 +12880,9 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 /* Profil Mutu: tab Rekomendasi dari Siklus Terakhir */
 .page-profil-mutu .pm-tabbar:empty { display: none; }
 .page-profil-mutu .pm-tabbar { margin-bottom: 16px; }
+
+/* Profil Mutu: tab lebih rapi, sejajar dengan isi kartu */
+.page-profil-mutu .pm-tabbar { margin: 0; padding: 0 16px; border-bottom: 1px solid var(--sd-gray-30, #dcdfe3); }
+.page-profil-mutu .pm-tabbar .sd-tabs { border-bottom: 0; margin: 0; }
+.page-profil-mutu .pm-tabbar .sd-tab { white-space: nowrap; }
+.page-profil-mutu .pm-tabbar:empty { display: none; }
