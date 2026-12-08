@@ -146,9 +146,9 @@
   /**
    * Checkbox. Wajib punya label terlihat atau ariaLabel. onchange: string JavaScript, boleh memakai this.checked.
    */
-  function sdCheckbox({ label = '', ariaLabel = '', checked = false, onchange = '', id = '', disabled = false, value = '' }) {
+  function sdCheckbox({ label = '', ariaLabel = '', checked = false, onchange = '', id = '', disabled = false, value = '', attrs = '' }) {
     const aria = ariaLabel ? ` aria-label="${e(ariaLabel)}"` : '';
-    return `<label class="sd-check"><input type="checkbox"${id ? ` id="${e(id)}"` : ''}${value !== '' ? ` value="${e(value)}"` : ''}${aria}${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}${onchange ? ` onchange="${onchange}"` : ''}><span class="sd-check-box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-6.5"/></svg></span>${label ? `<span class="sd-check-label">${e(label)}</span>` : ''}</label>`;
+    return `<label class="sd-check"><input type="checkbox"${id ? ` id="${e(id)}"` : ''}${value !== '' ? ` value="${e(value)}"` : ''}${aria}${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}${attrs ? ' ' + attrs : ''}${onchange ? ` onchange="${onchange}"` : ''}><span class="sd-check-box" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 9.5l3 3 6-6.5"/></svg></span>${label ? `<span class="sd-check-label">${e(label)}</span>` : ''}</label>`;
   }
 
   /**
@@ -181,5 +181,20 @@
     return `<div class="sd-progress${inverse ? ' sd-progress-inverse' : ''}${v >= 100 ? ' is-full' : ''}" role="progressbar" aria-label="${e(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><span style="width:${v}%"></span></div>`;
   }
 
-  Object.assign(window, { sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
+  /** Chip pilihan (aria-pressed). count opsional ditampilkan di kanan label; leading berupa markup ikon. */
+  function sdChip({ label, pressed = false, onclick = '', className = '', attrs = '', ariaLabel = '', leading = '', count = null }) {
+    return `<button type="button" class="step1-chip ${className}" ${attrs} aria-pressed="${pressed}"${ariaLabel ? ` aria-label="${e(ariaLabel)}"` : ''} onclick="${onclick}">${leading}${e(label)}${count === null ? '' : `<span class="step1-chip-count">${count}</span>`}</button>`;
+  }
+
+  /** Kartu angka yang bisa ditekan. pressed undefined berarti tombol biasa; true atau false berarti pilihan saring. */
+  function sdStatTile({ value, badge = '', pressed, onclick = '', ariaLabel = '' }) {
+    return `<button type="button" class="bn-stat bn-stat-btn"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}${ariaLabel ? ` aria-label="${e(ariaLabel)}"` : ''} onclick="${onclick}"><b>${value}</b><span>${badge}</span></button>`;
+  }
+
+  /** Item navigasi utama. active menandai halaman aktif; current menambah aria-current. */
+  function sdNavItem({ label, active = false, current = active, onclick = '', ariaLabel = '' }) {
+    return `<button type="button" class="${active ? 'active' : ''}"${current ? ' aria-current="page"' : ''}${ariaLabel ? ` aria-label="${e(ariaLabel)}"` : ''} onclick="${onclick}">${e(label)}</button>`;
+  }
+
+  Object.assign(window, { sdStatTile, sdChip, sdNavItem, sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
 })();
