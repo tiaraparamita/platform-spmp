@@ -12851,3 +12851,5 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .bn-work-row > .sd-btn { background: var(--sd-white); border-color: var(--sd-white); color: var(--sd-gray-90); }
 .bn-work-row > .sd-btn:hover { background: var(--sd-gray-5); border-color: var(--sd-gray-5); color: var(--sd-gray-90); }
 .bn-work-row > .sd-btn:active { background: var(--sd-gray-10); border-color: var(--sd-gray-10); }
+.bn-work-art { display: block; flex-shrink: 0; width: 96px; height: 96px; }
+@media (max-width: 720px) { .bn-work-art { width: 64px; height: 64px; } }
