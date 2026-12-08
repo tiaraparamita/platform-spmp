@@ -12696,7 +12696,7 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .bn-card-copy h3 { margin: 0 0 4px; font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); font-weight: 600; }
 .bn-card-copy p { margin: 0; color: var(--sd-text-subdued); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
 .bn-card-status { margin-top: 12px; }
-.bn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; }
+.bn-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0 0 16px; }
 .bn-stat { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-radius: var(--sd-radius-md); }
 .bn-stat b { font-size: var(--sd-text-displaysmall-size); line-height: var(--sd-text-displaysmall-line); font-weight: 600; }
 .bn-focus-list, .bn-log { list-style: none; margin: 0; padding: 0; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-radius: var(--sd-radius-md); }
@@ -12709,7 +12709,7 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .bn-log li { display: flex; gap: 24px; padding: 14px 20px; }
 .bn-log .log-time { flex: 0 0 168px; color: var(--sd-text-subdued); }
 .bn-empty { margin: 0; padding: 16px 20px; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-radius: var(--sd-radius-md); color: var(--sd-text-subdued); }
-@media (max-width: 1100px) { .bn-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .bn-shortcuts, .bn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .bn-shortcuts, .bn-stats { grid-template-columns: 1fr; } .bn-focus-list li, .bn-log li { flex-wrap: wrap; gap: 8px 16px; } .bn-section-head { flex-direction: column; align-items: flex-start; } }
 
 /* Beranda: identitas sekolah dan panel biru memakai gaya hero Rapor Pendidikan */
