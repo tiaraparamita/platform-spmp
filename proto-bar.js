@@ -24,7 +24,7 @@
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
     ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
-    ['Budaya Mutu', [['ed-mulai', 'Budaya Mutu: mulai'], ['ed-tinjau', 'Budaya Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Budaya Mutu: hasil tersimpan']], true],
+    ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
@@ -206,7 +206,7 @@
   function askReset() {
     bar.innerHTML =
       '<div class="spmp-ctl-inner" role="alertdialog" aria-label="Konfirmasi reset"><b>Reset seluruh data?</b>' +
-      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan Budaya Mutu demo di semua versi akan dihapus dari peramban ini.</span>' +
+      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan Refleksi Mutu demo di semua versi akan dihapus dari peramban ini.</span>' +
       '<button type="button" class="spmp-ctl-danger" data-act="ok">Ya, hapus</button>' +
       '<button type="button" data-act="cancel">Batal</button></div>';
     bar.querySelector('[data-act=ok]').focus();
