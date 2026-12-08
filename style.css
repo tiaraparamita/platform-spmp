@@ -12835,3 +12835,19 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .page-beranda .bn-overview .bn-work.sx-next { margin: 0 0 12px; }
 .page-beranda .bn-overview .bn-work.sx-next:last-of-type { margin-bottom: 0; }
 .page-beranda .bn-overview .bn-work h3 { color: var(--sd-gray-90); }
+
+/* Beranda: informasi pekerjaan terakhir langsung di atas biru (tanpa kartu putih), dan panel naik lebih dekat ke identitas */
+.page-beranda .diagnosis-school-summary { min-height: 0; margin-bottom: -20px; }
+.page-beranda .diagnosis-school-summary:before { bottom: -82px; }
+.bn-work-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.bn-work-row + .bn-work-row { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--sd-blue-70); }
+.bn-work-copy { flex: 1; min-width: 0; }
+.bn-work-eyebrow { display: block; margin-bottom: 4px; color: var(--sd-blue-5); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; }
+.bn-work-copy h3 { margin: 0 0 4px; color: var(--sd-white); font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; }
+.bn-work-copy p { margin: 0; max-width: 720px; color: var(--sd-blue-5); font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); }
+.bn-work-copy .bn-work-progress { margin-top: 10px; color: var(--sd-white); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; }
+.bn-work-row > .sd-btn { flex-shrink: 0; }
+@media (max-width: 720px) { .bn-work-row { flex-direction: column; align-items: flex-start; } }
+.bn-work-row > .sd-btn { background: var(--sd-white); border-color: var(--sd-white); color: var(--sd-gray-90); }
+.bn-work-row > .sd-btn:hover { background: var(--sd-gray-5); border-color: var(--sd-gray-5); color: var(--sd-gray-90); }
+.bn-work-row > .sd-btn:active { background: var(--sd-gray-10); border-color: var(--sd-gray-10); }
