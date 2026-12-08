@@ -12665,3 +12665,7 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .menetapkan-indicator-table.step1-table.pm-table thead th:nth-child(2) { width: 300px !important; }
 .menetapkan-indicator-table.step1-table.pm-table thead th:nth-child(3) { width: 160px !important; padding-right: 20px; }
 .menetapkan-indicator-table.step1-table.pm-table tbody td:nth-child(3) { padding-right: 20px; text-align: right; }
+/* Profil Mutu: pencarian selebar kartu, header tabel menempel tepat di bawah navbar (64px) */
+.page-profil-mutu .step1-card .step1-controls { padding: 12px 16px; border-bottom: 1px solid var(--sd-modal-footer-border); }
+.page-profil-mutu .step1-card .step1-controls .step1-search { width: 100%; margin-left: 0; }
+.page-profil-mutu .step1-table thead th { top: 64px; }
