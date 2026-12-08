@@ -12669,3 +12669,12 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .page-profil-mutu .step1-card .step1-controls { padding: 12px 16px; border-bottom: 1px solid var(--sd-modal-footer-border); }
 .page-profil-mutu .step1-card .step1-controls .step1-search { width: 100%; margin-left: 0; }
 .page-profil-mutu .step1-table thead th { top: 64px; }
+
+/* Langkah 2: Pendamping (opsional) di bawah akar masalah yang dipilih */
+.roots-table .root-mentor-form { display: flex; flex-direction: column; gap: 12px; }
+.root-mentor-form .mentor-head .sd-field-label { display: block; margin: 0; }
+.root-mentor-form .mentor-optional { font-weight: 400; color: var(--sd-text-subdued); }
+.root-mentor-form .mentor-hint { margin: 2px 0 0; color: var(--sd-text-subdued); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.root-mentor-form .mentor-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.root-mentor-form .mentor-chip .sd-icon { width: 16px; height: 16px; }
+.root-mentor-form .sd-field { max-width: 480px; }
