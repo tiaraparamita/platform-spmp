@@ -12872,3 +12872,6 @@ table.sd-table.reflection-comparison-table thead th{position:sticky;top:64px;z-i
 .evidence-link-group { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 40px; grid-template-areas: "t l x" ". le ."; column-gap: 12px; }
 .evidence-link-group > .evidence-remove { grid-area: x; align-self: end; justify-self: end; }
 @media (max-width: 640px) { .evidence-link-group { grid-template-columns: 1fr; grid-template-areas: "t" "l" "le"; } .evidence-link-group.has-remove { grid-template-areas: "t" "l" "le" "x"; } .evidence-link-group > .evidence-remove { margin-top: 8px; } .evidence-link-group > .evidence-title { margin-bottom: 12px; } }
+.evidence-link-group > .evidence-remove.sd-btn-quiet { color: var(--sd-red-60); }
+.evidence-link-group > .evidence-remove.sd-btn-quiet:hover { background: var(--sd-red-5); color: var(--sd-red-60); }
+.evidence-link-group > .evidence-remove.sd-btn-quiet:active { background: var(--sd-red-10); color: var(--sd-red-60); }
