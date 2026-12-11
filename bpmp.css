@@ -165,7 +165,7 @@
 .bpmp-barcell {
   display: grid;
   gap: 6px;
-  min-width: 200px;
+  min-width: 160px;
 }
 .bpmp-barcell-text {
   font-size: var(--sd-text-bodysmall-size);
@@ -517,4 +517,8 @@
   .bpmp-filters {
     position: static;
   }
+}
+
+.bpmp-glossary {
+  margin-top: 24px;
 }

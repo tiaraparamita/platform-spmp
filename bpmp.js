@@ -47,7 +47,7 @@
     ['Waktu guru untuk berefleksi terbatas', 'Pelatihan belum sesuai kebutuhan', 'Komunitas belajar belum berjalan'],
     ['Perencanaan belum berbasis data', 'Keterlibatan orang tua rendah', 'Anggaran belum diarahkan ke prioritas', 'Pembagian tugas belum jelas']
   ];
-  var FREE_ROOTS = ['Jarak rumah peserta didik jauh dari satdik', 'Jaringan internet sering terputus', 'Pergantian guru cukup sering', 'Akses jalan ke satdik sempit'];
+  var FREE_ROOTS = ['Jarak rumah peserta didik jauh dari sekolah', 'Jaringan internet sering terputus', 'Pergantian guru cukup sering', 'Akses jalan ke satdik sempit'];
   /* Porsi satdik berkategori Kurang di Rapor Pendidikan, dan capaian rerata wilayah [2024, 2025, 2026, target rerata satdik yang memilih]. Data contoh. */
   var KP = { lit: 0.38, num: 0.46, 'A.3': 0.21, 'D.19': 0.25, ajar: 0.34, 'D.4': 0.29, 'D.10': 0.27, 'D.2': 0.18, 'C.3': 0.26, 'D.3': 0.22, 'E.1': 0.24, 'E.7': 0.33, 'S.L1': 0.36, 'S.L2': 0.3 };
   var CAP = {
@@ -387,7 +387,7 @@
     if (S.kab === 'all') {
       var bs = SCHOOLS.filter(function (x) { return S.jenjang === 'all' || x.jenjang === S.jenjang; }), low = null;
       KAB.forEach(function (k) { var st = stats(S.year, bs.filter(function (x) { return x.kab === k; })); if (st.N && (!low || st.stage[0] / st.N < low.r)) low = { k: k, r: st.stage[0] / st.N, n: st.stage[0], N: st.N }; });
-      if (low) items.push(attnItem(esc(low.k), 'wilayah dengan prioritas paling sedikit', P(low.n, low.N) + ' dari ' + low.N + ' satdik sudah menetapkan prioritas', "B.go('daftar',{listTab:'progres',inact:false,gap:'',sort:'butuh',kab:'" + low.k + "'})", 'satdik di ' + low.k));
+      if (low && cur.N && low.r < cur.stage[0] / cur.N - 0.1) items.push(attnItem(esc(low.k), 'wilayah tertinggal dalam menetapkan prioritas', P(low.n, low.N) + ' dari ' + low.N + ' satdik sudah menetapkan prioritas', "B.go('daftar',{listTab:'progres',inact:false,gap:'',sort:'butuh',kab:'" + low.k + "'})", 'satdik di ' + low.k));
     }
     var body = items.length ? '<div class="bpmp-attn">' + items.join('') + '</div>' : sdBanner({ tone: 'info', title: 'Tidak ada yang perlu perhatian khusus', children: '<p>Pada saringan ini semua satdik sudah memulai dan tidak ada yang berhenti.</p>' });
     return panel('Perlu perhatian', 'Titik awal untuk menentukan satdik yang didampingi. Datanya untuk pembinaan, bukan untuk menilai satuan pendidikan.', body);
@@ -396,7 +396,7 @@
     var rows = [['Satdik', 'Satuan pendidikan, yaitu sekolah yang dipantau.'], ['Prioritas', 'Indikator yang dipilih satdik untuk dibenahi pada satu siklus.'], ['Kurang', 'Kategori capaian terendah sebuah indikator di Rapor Pendidikan.'],
       ['Tanpa aktivitas', 'Tidak ada isian atau perubahan selama ' + INACTIVE_DAYS + ' hari terakhir, pada satdik yang sudah memulai dan belum selesai.'], ['Refleksi mutu', 'Tahap akhir siklus: satdik menilai tiap tahapan budaya mutu, lalu mengirimnya.'],
       ['Skor kematangan', 'Jumlah tingkat (1 sampai 5) dari 6 tahapan, sehingga berkisar 6 sampai 30. Batas kategori: 6, 12, 18, 24, 30.'], ['Jenis tindak lanjut', 'Korektif, Preventif, Pemeliharaan, dan Peningkatan.']];
-    return panel('Istilah di dashboard ini', '', sdTable({ caption: 'Daftar istilah', columns: [{ label: 'Istilah' }, { label: 'Artinya' }], rows: rows.map(function (r) { return ['<b>' + esc(r[0]) + '</b>', esc(r[1])]; }), className: 'bpmp-table' }));
+    return '<div class="bpmp-glossary">' + sdAccordion({ id: 'istilah', title: 'Istilah di dashboard ini', body: sdTable({ caption: 'Daftar istilah', columns: [{ label: 'Istilah' }, { label: 'Artinya' }], rows: rows.map(function (r) { return ['<b>' + esc(r[0]) + '</b>', esc(r[1])]; }), className: 'bpmp-table' }) }) + '</div>';
   }
   function ringkasan() {
     var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null;
@@ -574,7 +574,7 @@
   function matangPanel(cur, ys, set) {
     var legend = '<ul class="bpmp-legend" aria-label="Keterangan warna">' + LEVELS.map(function (l, k) { return '<li><span class="bpmp-swatch ' + SEG[k] + '"></span>' + esc(l) + '</li>'; }).join('') + '<li><span class="bpmp-swatch none"></span>Belum mengirim refleksi</li></ul>';
     var stack = '<div class="bpmp-stacks">' + YEARS.filter(function (y) { return S.trend || y === S.year; }).map(function (y) { return stackRow(y, ys[y]); }).join('') + '</div>' + legend;
-    var p1 = panel('Sebaran kategori kematangan antar tahun', 'Persentase satdik di tiap kategori akhir penilaian refleksi mutu. Satdik yang belum mengirim refleksi ditampilkan terpisah.', stack);
+    var p1 = panel(S.trend ? 'Sebaran kategori kematangan antar tahun' : 'Sebaran kategori kematangan, ' + S.year, 'Persentase satdik di tiap kategori akhir penilaian refleksi mutu. Satdik yang belum mengirim refleksi ditampilkan terpisah.', stack);
     var p2;
     if (!cur.mats) {
       p2 = sdBanner({ tone: 'info', title: 'Belum ada refleksi mutu untuk ' + S.year, children: '<p>Refleksi mutu diisi setelah satdik menyelesaikan evaluasi di akhir siklus. Pilih tahun ajaran sebelumnya untuk melihat penilaian per tahapan.</p>' });
