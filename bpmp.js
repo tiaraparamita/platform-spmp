@@ -15,7 +15,7 @@
   var STATUS = ['Belum memulai siklus', 'M1 Menetapkan', 'M2 Memetakan', 'M3 Merencanakan', 'M4 Melaksanakan', 'M5 Mengevaluasi', 'M6 Mengendalikan', 'Refleksi mutu', 'Selesai siklus'];
   var INACTIVE_DAYS = 60;
   var LEVELS = ['Belum berkembang', 'Mulai berkembang', 'Berkembang', 'Berkembang optimal', 'Membudaya dan berkelanjutan'];
-  var BANDS = [0, 20, 40, 60, 80];
+  var BANDS = [6, 12, 18, 24, 30];
   var LEVEL_TONE = ['gray', 'amber', 'blue', 'green', 'green'];
   var DIMS = ['Mutu Lulusan', 'Mutu Pembelajaran', 'Mutu Pendidik & Tenaga Kependidikan', 'Mutu Manajemen'];
   var KAB = ['Kota Bandung', 'Kab. Bogor', 'Kab. Garut', 'Kota Cirebon', 'Kab. Sukabumi'];
@@ -194,7 +194,7 @@
             var sf = clamp(ev + (x2 < 0.4 ? 0 : x2 < 0.78 ? 1 : x2 < 0.93 ? -1 : 2), 0, 4);
             selfs.push(sf); evids.push(ev); scores.push(Math.round((sf + ev) / 2)); sum += (sf + ev) / 2;
           }
-          var index = Math.round(sum / 6 / 4 * 1000) / 10;
+          var index = Math.round((sum + 6) * 10) / 10;
           var reasons = selfs.map(function (sf2, k2) {
             if (sf2 === evids[k2]) return '';
             var hi = REASON_HI[Math.floor(hash(i + 31, k2 + 3, yi + 9) * REASON_HI.length)], lo = REASON_LO[Math.floor(hash(i + 37, k2 + 5, yi + 11) * REASON_LO.length)];
@@ -378,7 +378,7 @@
       tile('Sekolah dipantau', cur.N, '', 'Sesuai saringan di atas') +
       tile('Sudah menetapkan prioritas', P(cur.stage[0], cur.N), '', cur.stage[0] + ' dari ' + cur.N + ' sekolah' + (prev && !isCur ? ', ' + deltaText(pct(cur.stage[0], cur.N), pct(prev.stage[0], prev.N)) + ' dari ' + py : '')) +
       tile('Menyelesaikan satu siklus', P(cur.stage[6], cur.N), '', cur.stage[6] + ' sekolah mengirim refleksi mutu' + (isCur ? ', siklus masih berjalan' : '')) +
-      tile('Skor kematangan rerata', cur.avg === null ? 'Belum ada' : nf(cur.avg), cur.avg === null ? '' : 'dari 100', cur.avg === null ? 'Belum ada sekolah yang mengirim refleksi' : (prev && prev.avg !== null ? deltaText(cur.avg, prev.avg) + ' dari ' + py : 'Tahun pertama data')) +
+      tile('Skor kematangan rerata', cur.avg === null ? 'Belum ada' : nf(cur.avg), cur.avg === null ? '' : 'dari 30', cur.avg === null ? 'Belum ada sekolah yang mengirim refleksi' : (prev && prev.avg !== null ? deltaText(cur.avg, prev.avg) + ' dari ' + py : 'Tahun pertama data')) +
       (isCur ? tile('Tanpa aktivitas 2 bulan atau lebih', cur.inactN, 'satdik', P(cur.inactN, cur.running) + ' dari ' + cur.running + ' satdik yang masih berjalan') : '') +
       '</div>';
     var tabs = sdTabs({ label: 'Bagian dashboard', value: S.tab, idPrefix: 'tab', panelId: 'bpmp-tabpanel', onselect: function (v) { return "B.set('tab','" + v + "')"; }, items: [{ value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }, { value: 'profil', label: 'Profil mutu' }] });
@@ -396,7 +396,7 @@
         barCell(st.stage[0], st.N, 'Satdik di ' + k + ' yang sudah menetapkan prioritas', 'satdik'),
         barCell(st.stage[6], st.N, 'Satdik di ' + k + ' yang menyelesaikan siklus', 'satdik')];
       if (isCur) cells.push(st.inactN ? sdBadge(st.inactN + ' satdik', 'amber') : '<span class="bpmp-sub">0 satdik</span>');
-      cells.push(st.avg === null ? '<span class="bpmp-sub">Belum ada skor</span>' : '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 100</span>');
+      cells.push(st.avg === null ? '<span class="bpmp-sub">Belum ada skor</span>' : '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 30</span>');
       cells.push(sdBtn('Lihat satdik', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{kab:'" + k + "'})", attrs: 'aria-label="Lihat satdik di ' + esc(k) + '"' }));
       return sel ? { cells: cells, selected: true } : cells;
     });
@@ -517,13 +517,13 @@
         set.forEach(function (sc) {
           var m1 = sc.years[pr[0]].mat, m2 = sc.years[pr[1]].mat;
           if (!m1 || !m2) return;
-          n2++; sa += m1.scores[k] * 25; sb += m2.scores[k] * 25;
+          n2++; sa += m1.scores[k] + 1; sb += m2.scores[k] + 1;
           if (m2.scores[k] > m1.scores[k]) u2++; else if (m2.scores[k] < m1.scores[k]) d2++; else e2++;
         });
         var df = Math.round((sb - sa) / n2 * 10) / 10;
         return ['<b>' + (k + 1) + '. ' + esc(nm) + '</b>', nf(Math.round(sa / n2 * 10) / 10), nf(Math.round(sb / n2 * 10) / 10), '<b>' + (df >= 0 ? '+' : '') + nf(df) + '</b>', u2 + ' naik, ' + e2 + ' tetap, ' + d2 + ' turun'];
       });
-      perTbl = '<div class="bpmp-gap"></div>' + sdTable({ caption: 'Perubahan skor per tahapan, ' + pr[0] + ' ke ' + pr[1], columns: [{ label: 'Tahapan' }, { label: 'Skor rerata ' + pr[0] }, { label: 'Skor rerata ' + pr[1] }, { label: 'Perubahan' }, { label: 'Sekolah naik, tetap, turun kategori' }], rows: trows, className: 'bpmp-table' });
+      perTbl = '<div class="bpmp-gap"></div>' + sdTable({ caption: 'Perubahan tingkat per tahapan, ' + pr[0] + ' ke ' + pr[1], columns: [{ label: 'Tahapan' }, { label: 'Tingkat rerata ' + pr[0] }, { label: 'Tingkat rerata ' + pr[1] }, { label: 'Perubahan' }, { label: 'Sekolah naik, tetap, turun kategori' }], rows: trows, className: 'bpmp-table' });
     }
     return panel('Perubahan kategori antar siklus', 'Hanya sekolah yang mengirim refleksi di kedua tahun yang dibandingkan, supaya perubahan tidak bercampur dengan sekolah yang baru masuk atau berhenti. Sekolah yang turun kategori adalah bahan pendampingan, bukan kesalahan.',
       sdTable({ caption: 'Perubahan kategori kematangan antar siklus', columns: [{ label: 'Siklus' }, { label: 'Naik kategori' }, { label: 'Tetap' }, { label: 'Turun kategori' }, { label: 'Perubahan skor rerata' }], rows: rows, className: 'bpmp-table' }) + perTbl);
@@ -535,7 +535,7 @@
       for (var q = 0; q < 5; q++) { var pp = pct(st.dist[q], st.mats); if (pp > 0) segs += '<span class="bpmp-seg ' + SEG[q] + '" style="flex:' + pp + '">' + (pp >= 12 ? Math.round(pp) + '%' : '') + '</span>'; parts.push(LEVELS[q] + ' ' + Math.round(pp) + ' persen'); }
       var cells = ['<b>' + esc(k) + '</b>', st.mats + ' dari ' + st.N + ' satdik',
         st.mats ? '<div class="bpmp-stack" role="img" aria-label="' + esc(k + ': ' + parts.join(', ')) + '">' + segs + '</div>' : '<span class="bpmp-sub">Belum ada refleksi</span>',
-        st.mats ? '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 100</span>' : '<span class="bpmp-sub">Belum ada skor</span>',
+        st.mats ? '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 30</span>' : '<span class="bpmp-sub">Belum ada skor</span>',
         st.mats ? P(st.dist[0] + st.dist[1], st.mats) + '<span class="bpmp-sub">' + (st.dist[0] + st.dist[1]) + ' satdik</span>' : '<span class="bpmp-sub">Belum ada data</span>'];
       return sel ? { cells: cells, selected: true } : cells;
     });
@@ -746,7 +746,7 @@
     YEARS.forEach(function (y) { if (s.years[y].mat) last = { y: y, m: s.years[y].mat }; });
     var facts = '<div class="bpmp-tiles bpmp-tiles-3">' +
       tile('Tahap SPMI saat ini', esc(now.label), '', 'Tahun ajaran ' + CURRENT + ', ' + rc.d + ' dari 7 tahap selesai') +
-      tile('Kematangan terakhir', last ? esc(LEVELS[last.m.level]) : 'Belum ada', '', last ? 'Skor ' + nf(last.m.index) + ' dari 100, ' + esc(last.y) : 'Belum pernah mengirim refleksi mutu') +
+      tile('Kematangan terakhir', last ? esc(LEVELS[last.m.level]) : 'Belum ada', '', last ? 'Skor ' + nf(last.m.index) + ' dari 30, ' + esc(last.y) : 'Belum pernah mengirim refleksi mutu') +
       tile('Prioritas ' + CURRENT, rc.inds.length, 'indikator', rc.inds.length ? esc(rc.inds.map(function (i) { return i.name; }).join(', ')) : 'Belum menetapkan prioritas') + '</div>';
     var tabs = sdTabs({ label: 'Bagian detail sekolah', value: S.dtab, idPrefix: 'dtab', panelId: 'bpmp-dpanel', onselect: function (v) { return "B.set('dtab','" + v + "')"; }, items: [{ value: 'profil', label: 'Profil mutu' }, { value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }] });
     var body = S.dtab === 'profil' ? dProfil(s) : S.dtab === 'status' ? dStatus(s) : S.dtab === 'kegiatan' ? dKegiatan(s) : dMatang(s);
@@ -848,7 +848,7 @@
     });
     rows.push(['<b>Penilaian akhir</b>'].concat(YEARS.map(function (y) {
       var m = s.years[y].mat;
-      return { html: m ? levelBadge(m.level) + '<span class="bpmp-sub">Skor ' + nf(m.index) + ' dari 100</span>' : '<span class="bpmp-sub">Belum mengirim</span>', className: 'bpmp-yearcol' };
+      return { html: m ? levelBadge(m.level) + '<span class="bpmp-sub">Skor ' + nf(m.index) + ' dari 30</span>' : '<span class="bpmp-sub">Belum mengirim</span>', className: 'bpmp-yearcol' };
     })));
     var ms = YEARS.filter(function (y) { return s.years[y].mat; });
     var trend = '';
@@ -881,7 +881,7 @@
   }
   function downloadList() {
     var y = S.year, cur = y === CURRENT;
-    var rows = [['Sekolah', 'NPSN', 'Jenjang', 'Kabupaten/kota', 'Tahun ajaran', 'Tahap saat ini', 'Tahap selesai (dari 7)'].concat(cur ? ['Aktivitas terakhir (hari lalu)', 'Tanpa aktivitas 2 bulan atau lebih'] : []).concat(['Kategori kematangan', 'Skor kematangan (0 sampai 100)', 'Indikator Kurang', 'Indikator dipilih jadi prioritas', 'Kurang, tidak dipilih'])];
+    var rows = [['Sekolah', 'NPSN', 'Jenjang', 'Kabupaten/kota', 'Tahun ajaran', 'Tahap saat ini', 'Tahap selesai (dari 7)'].concat(cur ? ['Aktivitas terakhir (hari lalu)', 'Tanpa aktivitas 2 bulan atau lebih'] : []).concat(['Kategori kematangan', 'Skor kematangan (6 sampai 30)', 'Indikator Kurang', 'Indikator dipilih jadi prioritas', 'Kurang, tidak dipilih'])];
     listSet().forEach(function (sc) {
       var r = sc.years[y], now = stageNow(r), pickedIds = r.inds.map(function (i) { return i.id; });
       rows.push([sc.name, sc.npsn, sc.jenjang, sc.kab, y, now.label, r.d].concat(cur ? [r.days == null ? '' : r.days, r.days != null && r.days >= INACTIVE_DAYS ? 'Ya' : 'Tidak'] : []).concat([
