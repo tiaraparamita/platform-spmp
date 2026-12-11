@@ -140,7 +140,8 @@
     const to = k === 'first' ? 0 : k === 'last' ? tabs.length - 1 : (at + k + tabs.length) % tabs.length;
     ev.preventDefault();
     tabs[to].click();
-    document.querySelector('.sd-tabs [role=tab][aria-selected=true]')?.focus();
+    const id = tabs[to].id;
+    (id && document.getElementById(id) || document.querySelector('.sd-tabs [role=tab][aria-selected=true]'))?.focus();
   }
 
   /**

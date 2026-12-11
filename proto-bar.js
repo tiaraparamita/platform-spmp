@@ -28,7 +28,7 @@
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
     ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
     ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
-    ['Dashboard BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar sekolah'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
+    ['Dashboard BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 

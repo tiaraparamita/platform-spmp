@@ -9,6 +9,10 @@
 
 /* Saringan */
 .bpmp-filters {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--sd-elevation-01);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -461,4 +465,56 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 16px;
+}
+
+/* Perlu perhatian, tab dengan kontrol tren, sub-tab */
+.bpmp-attn {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.bpmp-attn-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+  background: var(--sd-white);
+}
+.bpmp-attn-value {
+  font-size: var(--sd-text-headinglarge-size);
+  line-height: var(--sd-text-headinglarge-line);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-attn-label {
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-attn-hint {
+  flex: 1;
+  margin-bottom: 8px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.bpmp-tabs .sd-tabs {
+  flex: 1 1 auto;
+}
+.bpmp-subtabs {
+  margin-bottom: 16px;
+}
+@media (max-width: 1023px) {
+  .bpmp-filters {
+    position: static;
+  }
 }
