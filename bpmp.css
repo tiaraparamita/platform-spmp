@@ -402,3 +402,56 @@
 .bpmp-gap {
   height: 24px;
 }
+
+/* Status siklus: sembilan status yang saling lepas */
+.st0 { background: var(--sd-gray-20); color: var(--sd-gray-90); }
+.st1 { background: var(--sd-blue-10); color: var(--sd-gray-90); }
+.st2 { background: var(--sd-blue-20); color: var(--sd-gray-90); }
+.st3 { background: var(--sd-blue-30); color: var(--sd-gray-90); }
+.st4 { background: var(--sd-blue-40); color: var(--sd-gray-90); }
+.st5 { background: var(--sd-blue-60); color: var(--sd-white); }
+.st6 { background: var(--sd-blue-80); color: var(--sd-white); }
+.st7 { background: var(--sd-blue-100); color: var(--sd-white); }
+.st8 { background: var(--sd-green-60); color: var(--sd-white); }
+.bpmp-stack-status {
+  height: 20px;
+}
+.bpmp-statuscell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.bpmp-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: var(--sd-radius-sm);
+}
+.bpmp-gap-sm {
+  height: 16px;
+}
+.bpmp-note-after {
+  margin-top: 16px;
+}
+.bpmp-tiles-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.bpmp-tools .step1-chip {
+  align-self: flex-end;
+}
+
+.bpmp-status-table th:first-child {
+  width: 26%;
+}
+.bpmp-status-table td:first-child {
+  min-width: 220px;
+}
+
+.bpmp-status-table th:nth-child(2) {
+  width: 14%;
+}
+.bpmp-status-table td:nth-child(2) {
+  min-width: 120px;
+  white-space: nowrap;
+}
