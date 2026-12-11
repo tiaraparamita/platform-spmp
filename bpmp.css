@@ -455,3 +455,10 @@
   min-width: 120px;
   white-space: nowrap;
 }
+
+.bpmp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
