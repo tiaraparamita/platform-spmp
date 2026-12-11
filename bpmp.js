@@ -39,6 +39,9 @@
     ['Perencanaan belum berbasis data', 'Keterlibatan orang tua rendah', 'Anggaran belum diarahkan ke prioritas', 'Pembagian tugas belum jelas']
   ];
   var FREE_ROOTS = ['Jarak rumah peserta didik jauh dari sekolah', 'Jaringan internet sering terputus', 'Pergantian guru cukup sering', 'Akses jalan ke sekolah sempit'];
+  var ACT_POOL = [['Pelatihan guru asesmen diagnostik', 8], ['Penyediaan buku bacaan kelas', 7], ['Pendampingan sebaya numerasi', 7], ['Supervisi kelas rutin', 6], ['Sosialisasi tata tertib bersama orang tua', 5], ['Perbaikan sarana ruang kelas', 4], ['Komunitas belajar guru mingguan', 7], ['Penguatan program kebiasaan baik', 5], ['Rapat evaluasi mutu bulanan', 4], ['Pelatihan penggunaan platform digital', 4], ['Klinik remedial literasi dan numerasi', 6], ['Pemantauan kehadiran peserta didik', 3]];
+  var RESULTS = ['Efektif', 'Perlu penyesuaian', 'Tidak efektif'];
+  var FOLLOW = [['Korektif', 'Memperbaiki masalah atau kekurangan yang ditemukan'], ['Preventif', 'Mencegah masalah yang sama terulang'], ['Pemeliharaan', 'Mempertahankan dan menguatkan praktik baik'], ['Peningkatan', 'Meningkatkan capaian kegiatan yang sudah berjalan baik']];
   var VILLAGES = ['Sukamaju', 'Cibeureum', 'Mekarsari', 'Harapan Jaya', 'Tanjungsari', 'Cikoneng', 'Sindangsari', 'Karyamukti', 'Pasirjati', 'Ciawi Indah', 'Sukaraja', 'Margahayu', 'Cimanggu', 'Bojongsari', 'Rancamaya', 'Sumberjaya', 'Citra Asri', 'Panyileukan', 'Girimukti', 'Warungkondang'];
 
   /* ---------- Pembangkit data contoh ---------- */
@@ -91,6 +94,25 @@
     }
     return out;
   }
+  /* Kegiatan dibuat setelah rencana disetujui (d >= 3); bukti, hasil evaluasi, dan tindak lanjut menyusul sesuai tahap. */
+  function makeActivities(rec) {
+    var n = ri(3, 7), out = [], used = {}, d = rec.d, tries = 0;
+    while (out.length < n && tries < 40) {
+      tries++;
+      var name = wpick(ACT_POOL, function (a) { return a[1]; })[0];
+      if (used[name]) continue;
+      used[name] = 1;
+      var ind = pick(rec.inds), root = pick(ind.roots);
+      var a = { name: name, indName: ind.name, root: root.name, budget: R() < 0.7, evidence: d >= 4 ? R() < 0.9 : R() < 0.5, result: null, follow: null };
+      if (d >= 5) { var x = R(); a.result = x < 0.55 ? RESULTS[0] : x < 0.85 ? RESULTS[1] : RESULTS[2]; }
+      if (d >= 6) {
+        var y = R();
+        a.follow = a.result === RESULTS[0] ? (y < 0.5 ? 'Pemeliharaan' : 'Peningkatan') : a.result === RESULTS[1] ? (y < 0.8 ? 'Korektif' : 'Preventif') : (y < 0.6 ? 'Korektif' : 'Preventif');
+      }
+      out.push(a);
+    }
+    return out;
+  }
   function levelOf(index) {
     var lv = 0;
     BANDS.forEach(function (b, k) { if (index >= b) lv = k; });
@@ -122,16 +144,21 @@
           var x = e * 0.55 + R() * 0.45;
           d = x < 0.16 ? 0 : x < 0.25 ? 1 : x < 0.4 ? 2 : x < 0.65 ? 3 : x < 0.85 ? 4 : x < 0.96 ? 5 : 6;
         }
-        var rec = { d: d, inds: [], mat: null };
+        var rec = { d: d, inds: [], acts: [], mat: null };
         if (d >= 1) {
           rec.inds = prevInds && R() < 0.5 ? prevInds : makeIndicators();
           prevInds = rec.inds;
         }
+        if (d >= 3) rec.acts = makeActivities(rec);
         if (d === 7) {
-          var base = q + yi * 0.35, scores = [], sum = 0;
-          for (var s = 0; s < 6; s++) { var v = clamp(Math.round(base + gauss() * 0.6), 0, 4); scores.push(v); sum += v; }
+          var base = q + yi * 0.35, scores = [], selfs = [], evids = [], sum = 0;
+          for (var s = 0; s < 6; s++) {
+            var ev = clamp(Math.round(base + gauss() * 0.6), 0, 4), x2 = R();
+            var sf = clamp(ev + (x2 < 0.4 ? 0 : x2 < 0.78 ? 1 : x2 < 0.93 ? -1 : 2), 0, 4);
+            selfs.push(sf); evids.push(ev); scores.push(Math.round((sf + ev) / 2)); sum += (sf + ev) / 2;
+          }
           var index = Math.round(sum / 6 / 4 * 1000) / 10;
-          rec.mat = { scores: scores, index: index, level: levelOf(index) };
+          rec.mat = { scores: scores, self: selfs, evid: evids, index: index, level: levelOf(index) };
         }
         sc.years[y] = rec;
       });
@@ -140,7 +167,7 @@
   })();
 
   /* ---------- Agregasi ---------- */
-  var S = { view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', tab: 'status', listTab: 'progres', q: '', sort: 'nama', pg: 1, id: null, dtab: 'profil' };
+  var S = { view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', tab: 'status', listTab: 'progres', q: '', sort: 'nama', pg: 1, id: null, dtab: 'profil' };
 
   function filtered() {
     return SCHOOLS.filter(function (s) { return (S.kab === 'all' || s.kab === S.kab) && (S.jenjang === 'all' || s.jenjang === S.jenjang); });
@@ -148,24 +175,47 @@
   function stats(year, set) {
     var N = set.length, st = { N: N, stage: [0, 0, 0, 0, 0, 0, 0], started: 0, notStarted: 0 };
     var mats = [], dist = [0, 0, 0, 0, 0], per = TAHAPAN.map(function () { return [0, 0, 0, 0, 0]; });
-    var indMap = {}, picks = 0, dimSchools = {}, free = { ind: 0, indAll: 0, root: 0, rootAll: 0 };
+    var indMap = {}, rootMap = {}, picks = 0, dimSchools = {}, free = { ind: 0, indAll: 0, root: 0, rootAll: 0 };
+    var cmp = TAHAPAN.map(function () { return [0, 0, 0]; });
+    var act = { withActs: 0, acts: 0, budget: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {} };
+    RESULTS.forEach(function (r) { act.evalC[r] = 0; });
+    FOLLOW.forEach(function (f) { act.followC[f[0]] = 0; });
     DIMS.forEach(function (d) { dimSchools[d] = 0; });
     set.forEach(function (s) {
       var r = s.years[year];
       for (var k = 0; k < 7; k++) if (r.d > k) st.stage[k]++;
       if (r.d >= 1) st.started++; else st.notStarted++;
-      if (r.mat) { mats.push(r.mat); dist[r.mat.level]++; r.mat.scores.forEach(function (v, k2) { per[k2][v]++; }); }
+      if (r.mat) {
+        mats.push(r.mat); dist[r.mat.level]++;
+        r.mat.scores.forEach(function (v, k2) { per[k2][v]++; cmp[k2][r.mat.self[k2] < r.mat.evid[k2] ? 0 : r.mat.self[k2] === r.mat.evid[k2] ? 1 : 2]++; });
+      }
+      if (r.acts.length) {
+        act.withActs++;
+        var allEv = true, seenN = {};
+        r.acts.forEach(function (a) {
+          act.acts++; if (a.budget) act.budget++; if (!a.evidence) allEv = false;
+          if (a.result) { act.evaluated++; act.evalC[a.result]++; }
+          if (a.follow) { act.followed++; act.followC[a.follow]++; }
+          if (!seenN[a.name]) { seenN[a.name] = 1; act.byName[a.name] = (act.byName[a.name] || 0) + 1; }
+        });
+        if (allEv) act.evComplete++;
+      }
       var seenDim = {};
       r.inds.forEach(function (ind) {
-        var m = indMap[ind.id] || (indMap[ind.id] = { id: ind.id, code: ind.code, name: ind.free ? 'Indikator tulis sendiri' : ind.name, dim: ind.free ? 'Beragam' : ind.dim, n: 0, free: ind.free });
+        var m = indMap[ind.id] || (indMap[ind.id] = { id: ind.id, code: ind.code, name: ind.name, dim: ind.dim, n: 0, free: ind.free });
         m.n++; picks++;
         free.indAll++; if (ind.free) free.ind++;
         if (!seenDim[ind.dim]) { seenDim[ind.dim] = 1; dimSchools[ind.dim]++; }
-        ind.roots.forEach(function (rt) { free.rootAll++; if (rt.free) free.root++; });
+        ind.roots.forEach(function (rt) {
+          free.rootAll++; if (rt.free) free.root++;
+          var key = ind.id + '|' + rt.name, rm = rootMap[key] || (rootMap[key] = { key: key, indId: ind.id, ind: ind.name, name: rt.name, free: rt.free, n: 0 });
+          rm.n++;
+        });
       });
     });
     st.mats = mats.length; st.dist = dist; st.per = per;
     st.avg = mats.length ? Math.round(mats.reduce(function (a, m) { return a + m.index; }, 0) / mats.length * 10) / 10 : null;
+    st.cmp = cmp; st.act = act; st.roots = rootMap;
     st.ind = indMap; st.picks = picks; st.dim = dimSchools; st.free = free;
     return st;
   }
@@ -216,13 +266,19 @@
   function panel(title, intro, body, actions) {
     return '<section class="bpmp-panel"><div class="bpmp-panel-head"><div><h2>' + esc(title) + '</h2>' + (intro ? '<p>' + intro + '</p>' : '') + '</div>' + (actions || '') + '</div>' + body + '</section>';
   }
-  function barCell(n, total, label) {
+  function barCell(n, total, label, unit) {
+    if (!total) return '<div class="bpmp-barcell">' + sdProgress({ value: 0, label: label }) + '<span class="bpmp-barcell-text">Belum ada data</span></div>';
     var p = pct(n, total);
-    return '<div class="bpmp-barcell">' + sdProgress({ value: p, label: label }) + '<span class="bpmp-barcell-text"><b>' + Math.round(p) + '%</b> ' + n + ' dari ' + total + '</span></div>';
+    return '<div class="bpmp-barcell">' + sdProgress({ value: p, label: label }) + '<span class="bpmp-barcell-text"><b>' + Math.round(p) + '%</b> ' + n + ' dari ' + total + (unit ? ' ' + unit : '') + '</span></div>';
+  }
+  function hmCell(n, d) {
+    var v = Math.round(pct(n, d));
+    return { html: '<span class="bpmp-hm" style="--v:' + v + '">' + v + '%</span>', className: 'bpmp-hmcell' };
   }
   function yearCells(fn) {
     return YEARS.map(function (y) { return { html: fn(y), className: 'bpmp-yearcol' + (y === S.year ? ' is-sel' : '') }; });
   }
+  function yearPct(ys, fn) { return yearCells(function (y) { var t = fn(ys[y]); return t[1] ? P(t[0], t[1]) : 'Belum ada'; }); }
   function yearCols() {
     return YEARS.map(function (y) { return { label: y === CURRENT ? y + ' (berjalan)' : y, align: 'right' }; });
   }
@@ -244,8 +300,8 @@
       tile('Menyelesaikan satu siklus', P(cur.stage[6], cur.N), '', cur.stage[6] + ' sekolah mengirim refleksi mutu' + (isCur ? ', siklus masih berjalan' : '')) +
       tile('Skor kematangan rerata', cur.avg === null ? 'Belum ada' : nf(cur.avg), cur.avg === null ? '' : 'dari 100', cur.avg === null ? 'Belum ada sekolah yang mengirim refleksi' : (prev && prev.avg !== null ? deltaText(cur.avg, prev.avg) + ' dari ' + py : 'Tahun pertama data')) +
       '</div>';
-    var tabs = sdTabs({ label: 'Bagian dashboard', value: S.tab, idPrefix: 'tab', panelId: 'bpmp-tabpanel', onselect: function (v) { return "B.set('tab','" + v + "')"; }, items: [{ value: 'status', label: 'Status SPMI' }, { value: 'matang', label: 'Kematangan budaya mutu' }, { value: 'profil', label: 'Profil mutu' }] });
-    var body = S.tab === 'status' ? statusPanel(cur, yearStats, set) : S.tab === 'matang' ? matangPanel(cur, yearStats, set) : profilPanel(cur, yearStats);
+    var tabs = sdTabs({ label: 'Bagian dashboard', value: S.tab, idPrefix: 'tab', panelId: 'bpmp-tabpanel', onselect: function (v) { return "B.set('tab','" + v + "')"; }, items: [{ value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }, { value: 'profil', label: 'Profil mutu' }] });
+    var body = S.tab === 'status' ? statusPanel(cur, yearStats, set) : S.tab === 'kegiatan' ? kegiatanPanel(cur, yearStats) : S.tab === 'matang' ? matangPanel(cur, yearStats, set) : profilPanel(cur, yearStats);
     return titleBanner('Dashboard BPMP', 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu sekolah di wilayah Anda, dan lihat perubahannya antar tahun ajaran.', 'BPMP Provinsi Jawa Barat, hanya baca. Data contoh, bukan data sebenarnya.') +
       '<main class="wrap page-bpmp">' + filters(true) + tiles + '<div class="bpmp-tabs">' + tabs + '</div><div id="bpmp-tabpanel" role="tabpanel" aria-labelledby="tab-' + S.tab + '">' + body + '</div></main>';
   }
@@ -263,6 +319,32 @@
       banner = sdBanner({ tone: 'warning', title: cur.notStarted + ' sekolah belum memulai siklus ' + CURRENT, children: '<p>Sekolah-sekolah ini belum menetapkan prioritas. Urutkan daftar berdasarkan progres untuk melihatnya.</p>', action: sdBtn('Lihat daftar sekolah', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{sort:'progres-asc'})" }) });
     }
     return banner + panel('Status aktivitas SPMI', 'Persentase sekolah yang sudah melewati tiap tahap. Sebuah tahap dihitung selesai setelah sekolah memilih lanjut. Mengubah tahap yang sudah dilewati tidak memengaruhi persentase.', tbl);
+  }
+
+  function metricTable(caption, unit, items, cur, ys) {
+    var rows = items.map(function (it) {
+      var c = it[2](cur);
+      return ['<b>' + esc(it[0]) + '</b>' + (it[1] ? '<span class="bpmp-sub">' + esc(it[1]) + '</span>' : ''), barCell(c[0], c[1], it[0], unit)].concat(yearPct(ys, it[2]));
+    });
+    return sdTable({ caption: caption + ', ' + S.year, columns: [{ label: 'Ukuran' }, { label: 'Persentase, ' + S.year }].concat(yearCols()), rows: rows, className: 'bpmp-table' });
+  }
+  function kegiatanPanel(cur, ys) {
+    var a = cur.act;
+    if (!a.withActs) return sdBanner({ tone: 'info', title: 'Belum ada kegiatan untuk ' + S.year, children: '<p>Kegiatan muncul setelah sekolah menyelesaikan tahap Merencanakan dan rencananya disetujui.</p>' });
+    var names = Object.keys(a.byName).sort(function (x, y) { return a.byName[y] - a.byName[x]; }).slice(0, 8);
+    var nameRows = names.map(function (n) {
+      return ['<b>' + esc(n) + '</b>', barCell(a.byName[n], a.withActs, 'Sekolah yang memilih ' + n, 'sekolah')].concat(yearPct(ys, function (st) { return [st.act.byName[n] || 0, st.act.withActs]; }));
+    });
+    var nameTbl = sdTable({ caption: 'Kegiatan yang paling banyak dipilih sekolah, ' + S.year, columns: [{ label: 'Kegiatan' }, { label: 'Sekolah yang memilih, ' + S.year }].concat(yearCols()), rows: nameRows, className: 'bpmp-table' });
+    var p1 = panel('Merencanakan', 'Kegiatan yang direncanakan sekolah setelah rencana disetujui. Persentase sekolah dihitung dari ' + a.withActs + ' sekolah yang sudah punya rencana.',
+      metricTable('Anggaran kegiatan', 'kegiatan', [['Kegiatan yang dianggarkan', 'Dari semua kegiatan yang direncanakan', function (s) { return [s.act.budget, s.act.acts]; }]], cur, ys) + '<div class="bpmp-gap"></div>' + nameTbl);
+    var p2 = panel('Melaksanakan', 'Sekolah dihitung lengkap hanya bila bukti sudah diisi di semua kegiatannya. Sekolah dengan 10 kegiatan yang baru mengisi bukti satu kegiatan belum dihitung.',
+      metricTable('Kelengkapan bukti', 'sekolah', [['Sekolah dengan bukti lengkap di semua kegiatan', 'Dari sekolah yang sudah punya rencana', function (s) { return [s.act.evComplete, s.act.withActs]; }]], cur, ys));
+    var p3 = panel('Mengevaluasi', 'Hasil evaluasi tiap kegiatan, dihitung dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi.',
+      metricTable('Hasil evaluasi kegiatan', 'kegiatan', RESULTS.map(function (r) { return [r, '', function (s) { return [s.act.evalC[r], s.act.evaluated]; }]; }), cur, ys));
+    var p4 = panel('Mengendalikan', 'Jenis tindak lanjut yang direncanakan sekolah, dihitung dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut.',
+      metricTable('Jenis tindak lanjut kegiatan', 'kegiatan', FOLLOW.map(function (f) { return [f[0], f[1], function (s) { return [s.act.followC[f[0]], s.act.followed]; }]; }), cur, ys));
+    return p1 + p2 + p3 + p4;
   }
 
   var SEG = ['lv0', 'lv1', 'lv2', 'lv3', 'lv4'];
@@ -289,12 +371,18 @@
     } else {
       var rows = TAHAPAN.map(function (n, k) {
         return ['<b>' + (k + 1) + '. ' + esc(n) + '</b>'].concat(LEVELS.map(function (l, lv) {
-          var v = Math.round(pct(cur.per[k][lv], cur.mats));
-          return { html: '<span class="bpmp-hm' + (v >= 45 ? ' dark' : '') + '" style="--v:' + v + '">' + v + '%</span>', className: 'bpmp-hmcell' };
+          return hmCell(cur.per[k][lv], cur.mats);
         }));
       });
       var tbl = sdTable({ caption: 'Persentase sekolah di tiap kategori penilaian per tahapan, ' + S.year, columns: [{ label: 'Tahapan' }].concat(LEVELS.map(function (l) { return { label: l, align: 'right' }; })), rows: rows, className: 'bpmp-table bpmp-hm-table' });
       p2 = panel('Penilaian per tahapan, ' + S.year, 'Persentase dari ' + cur.mats + ' sekolah yang sudah mengirim refleksi. Makin pekat warnanya, makin banyak sekolah di kategori itu.', tbl);
+      var crow = TAHAPAN.map(function (n, k) {
+        return ['<b>' + (k + 1) + '. ' + esc(n) + '</b>', hmCell(cur.cmp[k][0], cur.mats), hmCell(cur.cmp[k][1], cur.mats), hmCell(cur.cmp[k][2], cur.mats)].concat(YEARS.map(function (y) {
+          return { html: ys[y].mats ? P(ys[y].cmp[k][1], ys[y].mats) : 'Belum ada', className: 'bpmp-yearcol' + (y === S.year ? ' is-sel' : '') };
+        }));
+      });
+      var ccols = [{ label: 'Tahapan' }, { label: 'Penilaian diri di bawah bukti', align: 'right' }, { label: 'Seimbang', align: 'right' }, { label: 'Penilaian diri di atas bukti', align: 'right' }].concat(YEARS.map(function (y) { return { label: 'Seimbang ' + y, align: 'right' }; }));
+      p2 += panel('Penilaian diri dibanding bukti, ' + S.year, 'Sekolah menilai dirinya sendiri, lalu sistem menilai dari bukti kegiatan. Tabel ini menunjukkan di tahapan mana sekolah menilai dirinya di bawah, seimbang, atau di atas bukti. Persentase dari ' + cur.mats + ' sekolah yang sudah mengirim refleksi.', sdTable({ caption: 'Penilaian diri dibanding bukti per tahapan, ' + S.year, columns: ccols, rows: crow, className: 'bpmp-table bpmp-hm-table' }));
     }
     return p1 + p2;
   }
@@ -306,17 +394,34 @@
     return sdTable({ caption: 'Dimensi mutu yang dipilih sekolah, ' + S.year, columns: [{ label: 'Dimensi' }, { label: 'Sekolah yang memilih, ' + S.year }].concat(yearCols()), rows: rows, className: 'bpmp-table' });
   }
   function indTable(cur, ys) {
-    var list = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (a, b) { return b.n - a.n; });
-    var rows = list.map(function (m) {
+    var list = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 12);
+    var rows = list.map(function (m, i) {
       var share = pct(m.n, cur.picks);
-      return [
-        '<b>' + esc(m.name) + '</b>' + (m.code ? '<span class="bpmp-sub">' + esc(m.code) + '</span>' : ''),
+      var cells = [
+        '<b>' + esc(m.name) + '</b>' + (i === 0 ? ' ' + sdBadge('Terbanyak', 'blue') : '') + '<span class="bpmp-sub">' + (m.free ? 'Tulis sendiri' : esc(m.code)) + '</span>',
         esc(m.dim),
-        barCell(m.n, cur.started, 'Sekolah yang memilih ' + m.name),
+        barCell(m.n, cur.started, 'Sekolah yang memilih ' + m.name, 'sekolah'),
         '<span class="bpmp-num">' + nf(share) + '%</span>'
       ].concat(yearCells(function (y) { var t = ys[y].ind[m.id]; return t ? P(t.n, ys[y].started) : '0%'; }));
+      return i === 0 ? { cells: cells, selected: true } : cells;
     });
     return sdTable({ caption: 'Indikator yang dipilih sekolah, ' + S.year, columns: [{ label: 'Indikator' }, { label: 'Dimensi' }, { label: 'Sekolah yang memilih, ' + S.year }, { label: 'Porsi pilihan', align: 'right' }].concat(yearCols()), rows: rows, className: 'bpmp-table bpmp-ind-table' });
+  }
+  function rootTable(cur, ys) {
+    var inds = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (a, b) { return b.n - a.n; });
+    if (S.rootInd !== 'all' && !cur.ind[S.rootInd]) S.rootInd = 'all';
+    var list = Object.keys(cur.roots).map(function (k) { return cur.roots[k]; }).filter(function (m) { return S.rootInd === 'all' || m.indId === S.rootInd; }).sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name, 'id'); }).slice(0, 12);
+    var rows = list.map(function (m) {
+      return [
+        '<b>' + esc(m.name) + '</b>' + (m.free ? ' ' + sdBadge('Tulis sendiri', 'gray') : ''),
+        esc(m.ind),
+        barCell(m.n, cur.started, 'Sekolah dengan akar masalah ' + m.name + ' untuk ' + m.ind, 'sekolah'),
+        '<span class="bpmp-num">' + P(m.n, cur.ind[m.indId].n) + '</span>'
+      ].concat(yearCells(function (y) { var t = ys[y].roots[m.key]; return t ? P(t.n, ys[y].started) : '0%'; }));
+    });
+    var pick = sdSelect({ label: 'Indikator', id: 'f-rootind', options: [{ value: 'all', label: 'Semua indikator' }].concat(inds.map(function (m) { return { value: m.id, label: m.name }; })), value: S.rootInd, onchange: "B.set('rootInd',this.value)" });
+    var tbl = sdTable({ caption: 'Akar masalah yang dipilih sekolah, ' + S.year, columns: [{ label: 'Akar masalah' }, { label: 'Indikator' }, { label: 'Sekolah dengan akar masalah ini, ' + S.year }, { label: 'Porsi di indikator', align: 'right' }].concat(yearCols()), rows: rows, className: 'bpmp-table bpmp-ind-table' });
+    return panel('Akar masalah', 'Akar masalah yang paling banyak dipilih untuk tiap indikator. Porsi di indikator adalah bagian sekolah yang memilih akar masalah itu dari sekolah yang memilih indikatornya. Menampilkan paling banyak 12 akar masalah.', tbl, pick);
   }
   function profilPanel(cur, ys) {
     if (!cur.started) return sdBanner({ tone: 'info', title: 'Belum ada sekolah yang menetapkan prioritas', children: '<p>Ubah saringan atau pilih tahun ajaran lain.</p>' });
@@ -327,7 +432,8 @@
     var dl = sdBtn('Unduh isian tulis sendiri', { variant: 'secondary', leadingIcon: 'download', onclick: 'B.download()' });
     return '<div class="bpmp-note">Persentase dihitung dari ' + cur.started + ' sekolah yang sudah menetapkan prioritas pada ' + esc(S.year) + '. Satu sekolah bisa memilih beberapa indikator, jadi jumlah persentase bisa lebih dari 100.</div>' +
       panel('Dimensi mutu', 'Dimensi diurutkan dari yang paling banyak dipilih sekolah.', dimTable(cur, ys)) +
-      panel('Indikator prioritas', 'Indikator diurutkan dari yang paling banyak dipilih sekolah. Porsi pilihan adalah bagian indikator itu dari seluruh pilihan sekolah.', indTable(cur, ys)) +
+      panel('Indikator prioritas', 'Indikator diurutkan dari yang paling banyak dipilih sekolah. Porsi pilihan adalah bagian indikator itu dari seluruh pilihan sekolah. Menampilkan paling banyak 12 indikator.', indTable(cur, ys)) +
+      rootTable(cur, ys) +
       panel('Isian tulis sendiri', 'Indikator dan akar masalah yang ditulis sekolah di luar daftar. Unduh isiannya untuk dibaca langsung.', tiles, dl);
   }
 
@@ -405,8 +511,8 @@
       tile('Tahap SPMI saat ini', esc(now.label), '', 'Tahun ajaran ' + CURRENT + ', ' + rc.d + ' dari 7 tahap selesai') +
       tile('Kematangan terakhir', last ? esc(LEVELS[last.m.level]) : 'Belum ada', '', last ? 'Skor ' + nf(last.m.index) + ' dari 100, ' + esc(last.y) : 'Belum pernah mengirim refleksi mutu') +
       tile('Prioritas ' + CURRENT, rc.inds.length, 'indikator', rc.inds.length ? esc(rc.inds.map(function (i) { return i.name; }).join(', ')) : 'Belum menetapkan prioritas') + '</div>';
-    var tabs = sdTabs({ label: 'Bagian detail sekolah', value: S.dtab, idPrefix: 'dtab', panelId: 'bpmp-dpanel', onselect: function (v) { return "B.set('dtab','" + v + "')"; }, items: [{ value: 'profil', label: 'Profil mutu' }, { value: 'status', label: 'Status SPMI' }, { value: 'matang', label: 'Kematangan budaya mutu' }] });
-    var body = S.dtab === 'profil' ? dProfil(s) : S.dtab === 'status' ? dStatus(s) : dMatang(s);
+    var tabs = sdTabs({ label: 'Bagian detail sekolah', value: S.dtab, idPrefix: 'dtab', panelId: 'bpmp-dpanel', onselect: function (v) { return "B.set('dtab','" + v + "')"; }, items: [{ value: 'profil', label: 'Profil mutu' }, { value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }] });
+    var body = S.dtab === 'profil' ? dProfil(s) : S.dtab === 'status' ? dStatus(s) : S.dtab === 'kegiatan' ? dKegiatan(s) : dMatang(s);
     return titleBanner(s.name, 'Perkembangan profil mutu, progres SPMI, dan kematangan budaya mutu sekolah ini dari tahun ke tahun.', 'NPSN ' + s.npsn + ', ' + s.jenjang + ', ' + s.kab + '. Data contoh.', crumbs) +
       '<main class="wrap page-bpmp">' + facts + '<div class="bpmp-tabs">' + tabs + '</div><div id="bpmp-dpanel" role="tabpanel" aria-labelledby="dtab-' + S.dtab + '">' + body + '</div></main>';
   }
@@ -449,13 +555,34 @@
     rows.push(['<b>Tahap saat ini</b>'].concat(YEARS.map(function (y) { var t = stageNow(s.years[y]); return { html: sdBadge(t.label, t.tone), className: 'bpmp-yearcol' }; })));
     return panel('Progres SPMI antar tahun', 'Status tiap tahap di tiap tahun ajaran. Tahap yang tidak selesai berarti sekolah berhenti sebelum tahap itu sampai akhir tahun ajaran.', sdTable({ caption: 'Status tahap SPMI ' + s.name + ' antar tahun ajaran', columns: [{ label: 'Tahap' }].concat(YEARS.map(function (y) { return { label: y === CURRENT ? y + ' (berjalan)' : y }; })), rows: rows, className: 'bpmp-table' }));
   }
+  function dKegiatan(s) {
+    var rows = [], any = false;
+    YEARS.slice().reverse().forEach(function (y) {
+      s.years[y].acts.forEach(function (a, k) {
+        any = true;
+        var tone = { 'Efektif': 'green', 'Perlu penyesuaian': 'amber', 'Tidak efektif': 'red' };
+        rows.push([
+          k === 0 ? '<b>' + esc(y) + '</b>' : '',
+          '<b>' + esc(a.name) + '</b><span class="bpmp-sub">' + esc(a.indName) + '</span>',
+          esc(a.root),
+          sdBadge(a.budget ? 'Dianggarkan' : 'Tanpa anggaran', a.budget ? 'blue' : 'gray'),
+          sdBadge(a.evidence ? 'Bukti lengkap' : 'Bukti belum lengkap', a.evidence ? 'green' : 'amber'),
+          a.result ? sdBadge(a.result, tone[a.result]) : '<span class="bpmp-sub">Belum dievaluasi</span>',
+          a.follow ? esc(a.follow) : '<span class="bpmp-sub">Belum ada</span>'
+        ]);
+      });
+    });
+    if (!any) return sdBanner({ tone: 'info', title: 'Belum ada kegiatan', children: '<p>Sekolah ini belum punya rencana yang disetujui, jadi belum ada kegiatan untuk ditampilkan.</p>' });
+    return panel('Kegiatan antar tahun', 'Kegiatan yang direncanakan sekolah di tiap tahun ajaran, beserta kelengkapan bukti, hasil evaluasi, dan jenis tindak lanjutnya.', sdTable({ caption: 'Kegiatan ' + s.name + ' per tahun ajaran', columns: [{ label: 'Tahun ajaran' }, { label: 'Kegiatan' }, { label: 'Akar masalah' }, { label: 'Anggaran' }, { label: 'Bukti' }, { label: 'Hasil evaluasi' }, { label: 'Tindak lanjut' }], rows: rows, className: 'bpmp-table' }));
+  }
   function dMatang(s) {
     var any = YEARS.some(function (y) { return s.years[y].mat; });
     if (!any) return sdBanner({ tone: 'info', title: 'Belum ada refleksi mutu', children: '<p>Sekolah ini belum pernah mengirim refleksi mutu. Kematangan budaya mutu muncul setelah sekolah menyelesaikan siklus.</p>' });
     var rows = TAHAPAN.map(function (n, k) {
       return ['<b>' + (k + 1) + '. ' + esc(n) + '</b>'].concat(YEARS.map(function (y) {
         var m = s.years[y].mat;
-        return { html: m ? levelBadge(m.scores[k]) : '<span class="bpmp-sub">Belum mengirim</span>', className: 'bpmp-yearcol' };
+        var cmpTxt = m ? (m.self[k] === m.evid[k] ? 'Penilaian diri seimbang dengan bukti' : m.self[k] > m.evid[k] ? 'Penilaian diri di atas bukti' : 'Penilaian diri di bawah bukti') : '';
+        return { html: m ? levelBadge(m.scores[k]) + '<span class="bpmp-sub">' + cmpTxt + '</span>' : '<span class="bpmp-sub">Belum mengirim</span>', className: 'bpmp-yearcol' };
       }));
     });
     rows.push(['<b>Penilaian akhir</b>'].concat(YEARS.map(function (y) {
