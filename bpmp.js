@@ -563,9 +563,9 @@
 
   function isItem() { return S.denom === 'item'; }
   function denomBar() {
-    var chips = [['satdik', 'Total satdik'], ['item', 'Semesta item']].map(function (c) { return sdChip({ label: c[1], pressed: S.denom === c[0], onclick: "B.set('denom','" + c[0] + "')" }); }).join('');
+    var chips = [['satdik', 'Total satdik'], ['item', 'Semua pilihan']].map(function (c) { return sdChip({ label: c[1], pressed: S.denom === c[0], onclick: "B.set('denom','" + c[0] + "')" }); }).join('');
     return '<div class="bpmp-denom"><span id="denom-label" class="bpmp-denom-label">Hitung persentase terhadap</span><div class="bpmp-chips bpmp-chips-flush" role="group" aria-labelledby="denom-label">' + chips + '</div>' +
-      '<p class="bpmp-note bpmp-note-flush">' + (isItem() ? 'Semesta item: dibagi jumlah semua pilihan (indikator, akar masalah, atau kegiatan), jadi totalnya 100 persen.' : 'Total satdik: dibagi jumlah satdik yang sudah melewati tahap itu, sama dengan tabel status. Satu satdik bisa memilih beberapa item, jadi totalnya bisa lebih dari 100 persen.') + ' Berlaku untuk tabel dimensi, indikator, akar masalah, dan jenis kegiatan.</p></div>';
+      '<p class="bpmp-note bpmp-note-flush">' + (isItem() ? 'Semua pilihan: dibagi jumlah semua pilihan (indikator, akar masalah, atau kegiatan), jadi totalnya 100 persen.' : 'Total satdik: dibagi jumlah satdik yang sudah melewati tahap itu, sama dengan tabel status. Satu satdik bisa memilih beberapa item, jadi totalnya bisa lebih dari 100 persen.') + ' Berlaku untuk tabel dimensi, indikator, akar masalah, dan jenis kegiatan.</p></div>';
   }
   function rootTotal(st, indId) { return Object.keys(st.roots).reduce(function (a, k) { var r = st.roots[k]; return a + (indId === 'all' || r.indId === indId ? r.n : 0); }, 0); }
   function dimTable(cur, ys) {
