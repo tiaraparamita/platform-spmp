@@ -53,7 +53,7 @@
   var CAP = {
     lit: [53.9, 55.2, 57.8, 63.4, '%'], num: [50.1, 48.9, 46.1, 54, '%'], 'A.3': [53.2, 54.1, 55.3, 58, ''], 'D.19': [51.0, 52.0, 53.4, 58, ''],
     ajar: [56.6, 57.4, 58.9, 62.5, ''], 'D.4': [68.5, 67.9, 66.8, 70, ''], 'D.10': [57.9, 56.8, 56, 60, ''], 'D.2': [59.1, 60.2, 61, 64, ''],
-    'C.3': [58.6, 61, 63.5, 70, '%'], 'D.3': [52.4, 53.6, 55, 59, ''], 'E.1': [62.3, 61.4, 60.2, 64, ''], 'E.7': [49.8, 51, 52.3, 56, ''], 'S.L1': [47.9, 50.6, 52.4, 56, ''], 'S.L2': [38, 41, 44, 50, '%'],
+    'C.3': [58.6, 61, 63.5, 70, '%'], 'D.3': [52.4, 53.6, 55, 59, ''], 'E.1': [62.3, 61.4, 60.2, 64, ''], 'E.7': [49.8, 51, 52.3, 56, ''], 'S.L1': [null, 50.6, 52.4, 56, ''], 'S.L2': [null, 41, 44, 50, '%'],
     'S.P1': [90, 92, 94, 97, '%'], 'S.B1': [51, 54.2, 56.2, 62, ''], 'S.B2': [57, 61, 64, 72, '%'], 'S.B6': [60, 63, 66, 72, ''], 'S.M2': [40, 46, 52, 60, '%']
   };
   var ACT_STATE = ['Selesai', 'Berjalan', 'Belum dimulai'];
@@ -96,10 +96,10 @@
     }
     return out;
   }
-  function makeIndicators(jenjang) {
+  function makeIndicators(jenjang, noTka) {
     var n = ri(2, 3), out = [], ids = {};
     while (out.length < n) {
-      var base = wpick(POOL, function (p) { return ids[p.id] || (p.tkaOnly && jenjang !== 'SMA' && jenjang !== 'SMK') ? 0 : p.w; });
+      var base = wpick(POOL, function (p) { return ids[p.id] || (p.tkaOnly && (noTka || (jenjang !== 'SMA' && jenjang !== 'SMK'))) ? 0 : p.w; });
       ids[base.id] = 1;
       var ind = { id: base.id, code: base.code, name: base.name, dim: base.dim, free: false };
       ind.roots = makeRoots(ind);
@@ -166,12 +166,12 @@
         }
         var rec = { d: d, inds: [], acts: [], mat: null };
         if (d >= 1) {
-          rec.inds = prevInds && R() < 0.5 ? prevInds : makeIndicators(sc.jenjang);
+          rec.inds = prevInds && R() < 0.5 ? prevInds : makeIndicators(sc.jenjang, yi === 0);
           prevInds = rec.inds;
         }
         rec.kurang = POOL.filter(function (p, j) {
           var chosen = rec.inds.some(function (x) { return x.id === p.id; }), u = hash(i + 1, j + 1, yi + 1);
-          if (!p.cat || (p.tkaOnly && sc.jenjang !== 'SMA' && sc.jenjang !== 'SMK')) return false;
+          if (!p.cat || (p.tkaOnly && (yi === 0 || (sc.jenjang !== 'SMA' && sc.jenjang !== 'SMK')))) return false;
           return chosen ? u < 0.62 : u < KP[p.id] * 0.85;
         }).map(function (p) { return p.id; });
         if (d >= 3) rec.acts = makeActivities(rec);
@@ -580,9 +580,10 @@
     });
     return sdTable({ caption: 'Indikator yang dipilih sekolah, ' + S.year, columns: [{ label: 'Indikator' }, { label: 'Dimensi' }, { label: 'Sekolah yang memilih, ' + S.year }, { label: 'Porsi pilihan', align: 'right' }].concat(yearCols()), rows: rows, className: 'bpmp-table bpmp-ind-table' });
   }
+  function inYear(p, yi) { return !(p.tkaOnly && yi === 0); }
   function gapPanel(cur, ys) {
     var yi = YEARS.indexOf(S.year), N = cur.N;
-    var rows = POOL.filter(function (p) { return (S.gapDim === 'all' || p.dim === S.gapDim) && (S.gapSrc === 'all' || p.src === S.gapSrc); }).map(function (p) {
+    var rows = POOL.filter(function (p) { return inYear(p, yi) && (S.gapDim === 'all' || p.dim === S.gapDim) && (S.gapSrc === 'all' || p.src === S.gapSrc); }).map(function (p) {
       var k = cur.kur[p.id] || { kN: 0, both: 0 };
       return { p: p, kN: k.kN, both: k.both, gap: k.kN - k.both, n: cur.ind[p.id] ? cur.ind[p.id].n : 0 };
     }).sort(function (a, b) { return b.kN - a.kN || b.gap - a.gap; });
@@ -605,9 +606,9 @@
       ];
     });
     var tbl = sdTable({ caption: 'Indikator Kurang dan pilihan prioritas satdik, ' + S.year, columns: [{ label: 'Indikator' }, { label: 'Capaian rerata' }, { label: 'Satdik kategori Kurang' }, { label: 'Satdik memilih jadi prioritas' }, { label: 'Kurang tapi tidak dipilih' }, { label: 'Memilih, tahun lalu' }], rows: tr, className: 'bpmp-table bpmp-gap-table' });
-    var srcSel = '<div class="bpmp-chips" role="group" aria-label="Sumber data">' + [['all', 'Semua sumber', POOL.length]].concat(SOURCES.map(function (x) { return [x, x, POOL.filter(function (p) { return p.src === x; }).length]; })).map(function (c) { return sdChip({ label: c[1], count: c[2], pressed: S.gapSrc === c[0], onclick: "B.set('gapSrc','" + c[0] + "')" }); }).join('') + '</div>';
-    var dimSel = '<div class="bpmp-chips" role="group" aria-label="Dimensi indikator">' + [['all', 'Semua dimensi', POOL.length]].concat(DIMS.map(function (d) { return [d, d, POOL.filter(function (p) { return p.dim === d; }).length]; })).map(function (c) { return sdChip({ label: c[1], count: c[2], pressed: S.gapDim === c[0], onclick: "B.set('gapDim','" + c[0] + "')" }); }).join('') + '</div>';
-    var foot = '<p class="bpmp-note bpmp-note-after">Persentase Kurang dihitung terhadap semua ' + N + ' satdik dalam cakupan; persentase memilih terhadap ' + cur.started + ' satdik yang sudah melewati Menetapkan. Satdik boleh memilih indikator yang tidak Kurang bila sesuai visi misi atau karakteristiknya, jadi angka ini bahan diskusi pendampingan, bukan kesalahan. Hanya indikator Rapor Pendidikan dan TKA yang punya kategori Kurang; indikator TKA dihitung terhadap satdik SMA dan SMK. Indikator Akreditasi dan sumber lainnya tidak berkategori, jadi hanya jumlah pemilihnya yang ditampilkan.</p>';
+    var srcSel = '<div class="bpmp-chips" role="group" aria-label="Sumber data">' + [['all', 'Semua sumber', POOL.filter(function (p) { return inYear(p, yi); }).length]].concat(SOURCES.map(function (x) { return [x, x, POOL.filter(function (p) { return p.src === x && inYear(p, yi); }).length]; }).filter(function (c) { return c[2] > 0; })).map(function (c) { return sdChip({ label: c[1], count: c[2], pressed: S.gapSrc === c[0], onclick: "B.set('gapSrc','" + c[0] + "')" }); }).join('') + '</div>';
+    var dimSel = '<div class="bpmp-chips" role="group" aria-label="Dimensi indikator">' + [['all', 'Semua dimensi', POOL.filter(function (p) { return inYear(p, yi); }).length]].concat(DIMS.map(function (d) { return [d, d, POOL.filter(function (p) { return p.dim === d && inYear(p, yi); }).length]; })).map(function (c) { return sdChip({ label: c[1], count: c[2], pressed: S.gapDim === c[0], onclick: "B.set('gapDim','" + c[0] + "')" }); }).join('') + '</div>';
+    var foot = '<p class="bpmp-note bpmp-note-after">Persentase Kurang dihitung terhadap semua ' + N + ' satdik dalam cakupan; persentase memilih terhadap ' + cur.started + ' satdik yang sudah melewati Menetapkan. Satdik boleh memilih indikator yang tidak Kurang bila sesuai visi misi atau karakteristiknya, jadi angka ini bahan diskusi pendampingan, bukan kesalahan. Hanya indikator Rapor Pendidikan dan TKA yang punya kategori Kurang; indikator TKA hanya ada mulai 2025/2026 dan dihitung terhadap satdik SMA dan SMK. Indikator Akreditasi dan sumber lainnya tidak berkategori, jadi hanya jumlah pemilihnya yang ditampilkan.</p>';
     return panel('Indikator yang perlu perhatian', insight + 'Bandingkan indikator berkategori Kurang (Rapor Pendidikan dan TKA) dengan indikator yang dipilih satdik, dari semua sumber data. Klik jumlah di kolom "Kurang tapi tidak dipilih" untuk melihat daftar satdiknya.', dimSel + srcSel + tbl + foot);
   }
   function targetPanel(cur) {
@@ -877,7 +878,7 @@
       render(true); window.scrollTo(0, 0);
     },
     open: function (id) { S.id = id; S.dtab = 'profil'; S.view = 'detail'; render(true); window.scrollTo(0, 0); },
-    set: function (k, v) { S[k] = v; if (k === 'kab' || k === 'jenjang' || k === 'year' || k === 'sort' || k === 'listTab') S.pg = 1; if (k === 'year' && v !== CURRENT) S.inact = false; render(false); },
+    set: function (k, v) { S[k] = v; if (k === 'kab' || k === 'jenjang' || k === 'year' || k === 'sort' || k === 'listTab') S.pg = 1; if (k === 'year' && v !== CURRENT) S.inact = false; if (k === 'year' && v === YEARS[0] && S.gapSrc === 'TKA') S.gapSrc = 'all'; render(false); },
     reset: function () { S.kab = 'all'; S.jenjang = 'all'; S.q = ''; S.inact = false; S.gap = ''; S.gapSrc = 'all'; S.gapDim = 'all'; S.pg = 1; render(false); },
     page: function (d) { S.pg += d; var box = document.getElementById('bpmp-list'); box.innerHTML = listTable(); var top = box.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo(0, Math.min(window.scrollY, top)); },
     search: function (v) { S.q = v; S.pg = 1; var box = document.getElementById('bpmp-list'); if (box) box.innerHTML = listTable(); var c = document.querySelector('.bpmp-count b'); if (c) c.textContent = listSet().length; },
