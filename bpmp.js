@@ -49,6 +49,8 @@
     ajar: [56.6, 57.4, 58.9, 62.5, ''], 'D.4': [68.5, 67.9, 66.8, 70, ''], 'D.10': [57.9, 56.8, 56, 60, ''], 'D.2': [59.1, 60.2, 61, 64, ''],
     'C.3': [58.6, 61, 63.5, 70, '%'], 'D.3': [52.4, 53.6, 55, 59, ''], 'E.1': [62.3, 61.4, 60.2, 64, ''], 'E.7': [49.8, 51, 52.3, 56, '']
   };
+  var ACT_STATE = ['Selesai', 'Berjalan', 'Belum dimulai'];
+  var OUT = ['Mencapai atau melebihi target', 'Sebagian dari target', 'Di bawah separuh target'];
   var ACT_POOL = [['Pelatihan guru asesmen diagnostik', 8], ['Penyediaan buku bacaan kelas', 7], ['Pendampingan sebaya numerasi', 7], ['Supervisi kelas rutin', 6], ['Sosialisasi tata tertib bersama orang tua', 5], ['Perbaikan sarana ruang kelas', 4], ['Komunitas belajar guru mingguan', 7], ['Penguatan program kebiasaan baik', 5], ['Rapat evaluasi mutu bulanan', 4], ['Pelatihan penggunaan platform digital', 4], ['Klinik remedial literasi dan numerasi', 6], ['Pemantauan kehadiran peserta didik', 3]];
   var RESULTS = ['Efektif', 'Perlu penyesuaian', 'Tidak efektif'];
   var FOLLOW = [['Korektif', 'Memperbaiki masalah atau kekurangan yang ditemukan'], ['Preventif', 'Mencegah masalah yang sama terulang'], ['Pemeliharaan', 'Mempertahankan dan menguatkan praktik baik'], ['Peningkatan', 'Meningkatkan capaian kegiatan yang sudah berjalan baik']];
@@ -165,6 +167,12 @@
           return chosen ? u < 0.62 : u < KP[p.id] * 0.85;
         }).map(function (p) { return p.id; });
         if (d >= 3) rec.acts = makeActivities(rec);
+        rec.acts.forEach(function (a, ai) {
+          var u = hash(i + 3, ai + 5, yi + 7), u2 = hash(i + 11, ai + 2, yi + 13);
+          a.state = d >= 5 ? ACT_STATE[0] : d === 4 ? (u < 0.45 ? ACT_STATE[0] : ACT_STATE[1]) : (u < 0.7 ? ACT_STATE[2] : ACT_STATE[1]);
+          a.outc = a.result ? (u2 < 0.5 ? OUT[0] : u2 < 0.85 ? OUT[1] : OUT[2]) : null;
+          a.carry = !!a.follow && u < 0.6;
+        });
         if (d === 7) {
           var base = q + yi * 0.35, scores = [], selfs = [], evids = [], sum = 0;
           for (var s = 0; s < 6; s++) {
@@ -200,7 +208,9 @@
     var cmp = TAHAPAN.map(function () { return [0, 0, 0]; });
     var kur = {};
     var sc9 = [0, 0, 0, 0, 0, 0, 0, 0, 0], inact = [0, 0, 0, 0, 0, 0, 0, 0, 0], inactN = 0;
-    var act = { withActs: 0, acts: 0, budget: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {} };
+    var act = { withActs: 0, acts: 0, budget: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {}, stC: {}, outC: {}, outN: 0, carry: 0 };
+    ACT_STATE.forEach(function (x) { act.stC[x] = 0; });
+    OUT.forEach(function (x) { act.outC[x] = 0; });
     RESULTS.forEach(function (r) { act.evalC[r] = 0; });
     FOLLOW.forEach(function (f) { act.followC[f[0]] = 0; });
     DIMS.forEach(function (d) { dimSchools[d] = 0; });
@@ -225,6 +235,9 @@
         r.acts.forEach(function (a) {
           act.acts++; if (a.budget) act.budget++; if (!a.evidence) allEv = false;
           if (a.result) { act.evaluated++; act.evalC[a.result]++; }
+          act.stC[a.state]++;
+          if (a.outc) { act.outN++; act.outC[a.outc]++; }
+          if (a.carry) act.carry++;
           if (a.follow) { act.followed++; act.followC[a.follow]++; }
           if (!seenN[a.name]) { seenN[a.name] = 1; act.byName[a.name] = (act.byName[a.name] || 0) + 1; }
         });
@@ -340,6 +353,21 @@
       '<main class="wrap page-bpmp">' + filters(true) + tiles + '<div class="bpmp-tabs">' + tabs + '</div><div id="bpmp-tabpanel" role="tabpanel" aria-labelledby="tab-' + S.tab + '">' + body + '</div></main>';
   }
 
+  function kabPanel() {
+    var base = SCHOOLS.filter(function (s) { return S.jenjang === 'all' || s.jenjang === S.jenjang; }), isCur = S.year === CURRENT;
+    var rows = KAB.map(function (k) {
+      var st = stats(S.year, base.filter(function (s) { return s.kab === k; })), sel = S.kab === k;
+      var cells = ['<b>' + esc(k) + '</b><span class="bpmp-sub">' + st.N + ' satdik</span>',
+        barCell(st.started, st.N, 'Satdik di ' + k + ' yang sudah memulai siklus', 'satdik'),
+        barCell(st.stage[6], st.N, 'Satdik di ' + k + ' yang menyelesaikan siklus', 'satdik')];
+      if (isCur) cells.push(st.inactN ? sdBadge(st.inactN + ' satdik', 'amber') : '<span class="bpmp-sub">0 satdik</span>');
+      cells.push(st.avg === null ? '<span class="bpmp-sub">Belum ada skor</span>' : '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 100</span>');
+      cells.push(sdBtn('Lihat satdik', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{kab:'" + k + "'})", attrs: 'aria-label="Lihat satdik di ' + esc(k) + '"' }));
+      return sel ? { cells: cells, selected: true } : cells;
+    });
+    var cols = [{ label: 'Kabupaten/kota' }, { label: 'Sudah memulai siklus' }, { label: 'Menyelesaikan siklus' }].concat(isCur ? [{ label: 'Tanpa aktivitas 2 bulan atau lebih' }] : []).concat([{ label: 'Skor kematangan rerata' }, { label: 'Aksi', srOnly: true }]);
+    return panel('Perbandingan antar kabupaten/kota', 'Posisi tiap wilayah pada tahun ajaran ' + S.year + ', mengikuti saringan jenjang. Untuk menentukan wilayah yang perlu pendampingan, bukan untuk menilai wilayah.', sdTable({ caption: 'Progres dan kematangan per kabupaten/kota, ' + S.year, columns: cols, rows: rows, className: 'bpmp-table bpmp-kab-table' }));
+  }
   function statusPanel(cur, ys) {
     var isCur = S.year === CURRENT, N = cur.N;
     var segs = cur.sc.map(function (v, k) {
@@ -376,7 +404,7 @@
       if (cur.inactN > 0) parts.push(cur.inactN + ' tanpa aktivitas 2 bulan atau lebih');
       banner = sdBanner({ tone: 'warning', title: 'Satdik yang perlu pendampingan: ' + parts.join(', '), children: '<p>Data ini untuk menentukan siapa yang didampingi, bukan untuk menilai satuan pendidikan.</p>', action: (cur.sc[0] > 0 ? sdBtn('Lihat yang belum memulai', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{sort:'progres-asc',inact:false})" }) : '') + (cur.inactN > 0 ? sdBtn('Lihat tanpa aktivitas', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{inact:true})" }) : '') });
     }
-    return banner + panel('Status siklus satdik', 'Posisi tiap satdik dalam siklus SPMI. Sebuah tahap dihitung selesai setelah satdik memilih lanjut; mengubah tahap yang sudah dilewati tidak memengaruhi persentase.', stack + '<div class="bpmp-gap bpmp-gap-sm"></div>' + tbl + note);
+    return banner + panel('Status siklus satdik', 'Posisi tiap satdik dalam siklus SPMI. Sebuah tahap dihitung selesai setelah satdik memilih lanjut; mengubah tahap yang sudah dilewati tidak memengaruhi persentase.', stack + '<div class="bpmp-gap bpmp-gap-sm"></div>' + tbl + note) + kabPanel();
   }
 
   function metricTable(caption, unit, items, cur, ys) {
@@ -397,11 +425,14 @@
     var p1 = panel('Merencanakan', 'Kegiatan yang direncanakan sekolah setelah rencana disetujui. Persentase sekolah dihitung dari ' + a.withActs + ' sekolah yang sudah punya rencana.',
       metricTable('Anggaran kegiatan', 'kegiatan', [['Kegiatan yang dianggarkan', 'Dari semua kegiatan yang direncanakan', function (s) { return [s.act.budget, s.act.acts]; }]], cur, ys) + '<div class="bpmp-gap"></div>' + nameTbl);
     var p2 = panel('Melaksanakan', 'Sekolah dihitung lengkap hanya bila bukti sudah diisi di semua kegiatannya. Sekolah dengan 10 kegiatan yang baru mengisi bukti satu kegiatan belum dihitung.',
-      metricTable('Kelengkapan bukti', 'sekolah', [['Sekolah dengan bukti lengkap di semua kegiatan', 'Dari sekolah yang sudah punya rencana', function (s) { return [s.act.evComplete, s.act.withActs]; }]], cur, ys));
+      metricTable('Kelengkapan bukti', 'sekolah', [['Sekolah dengan bukti lengkap di semua kegiatan', 'Dari sekolah yang sudah punya rencana', function (s) { return [s.act.evComplete, s.act.withActs]; }]], cur, ys) + '<div class="bpmp-gap"></div>' +
+      metricTable('Keterlaksanaan kegiatan', 'kegiatan', ACT_STATE.map(function (x) { return [x, x === ACT_STATE[0] ? 'Kegiatan dalam rencana yang sudah terlaksana' : '', function (s) { return [s.act.stC[x], s.act.acts]; }]; }), cur, ys));
     var p3 = panel('Mengevaluasi', 'Hasil evaluasi tiap kegiatan, dihitung dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi.',
-      metricTable('Hasil evaluasi kegiatan', 'kegiatan', RESULTS.map(function (r) { return [r, '', function (s) { return [s.act.evalC[r], s.act.evaluated]; }]; }), cur, ys));
+      metricTable('Hasil evaluasi kegiatan', 'kegiatan', RESULTS.map(function (r) { return [r, '', function (s) { return [s.act.evalC[r], s.act.evaluated]; }]; }), cur, ys) + '<div class="bpmp-gap"></div>' +
+      metricTable('Realisasi output dibanding target', 'kegiatan', OUT.map(function (x) { return [x, '', function (s) { return [s.act.outC[x], s.act.outN]; }]; }), cur, ys));
     var p4 = panel('Mengendalikan', 'Jenis tindak lanjut yang direncanakan sekolah, dihitung dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut.',
-      metricTable('Jenis tindak lanjut kegiatan', 'kegiatan', FOLLOW.map(function (f) { return [f[0], f[1], function (s) { return [s.act.followC[f[0]], s.act.followed]; }]; }), cur, ys));
+      metricTable('Jenis tindak lanjut kegiatan', 'kegiatan', FOLLOW.map(function (f) { return [f[0], f[1], function (s) { return [s.act.followC[f[0]], s.act.followed]; }]; }), cur, ys) + '<div class="bpmp-gap"></div>' +
+      metricTable('Tindak lanjut yang dibawa ke siklus berikutnya', 'kegiatan', [['Kegiatan yang dilanjutkan di siklus berikutnya', 'Dari kegiatan yang sudah punya tindak lanjut', function (s) { return [s.act.carry, s.act.followed]; }]], cur, ys));
     return p1 + p2 + p3 + p4;
   }
 
