@@ -56,11 +56,14 @@
     'C.3': [58.6, 61, 63.5, 70, '%'], 'D.3': [52.4, 53.6, 55, 59, ''], 'E.1': [62.3, 61.4, 60.2, 64, ''], 'E.7': [49.8, 51, 52.3, 56, ''], 'S.L1': [null, 50.6, 52.4, 56, ''], 'S.L2': [null, 41, 44, 50, '%'],
     'S.P1': [90, 92, 94, 97, '%'], 'S.B1': [51, 54.2, 56.2, 62, ''], 'S.B2': [57, 61, 64, 72, '%'], 'S.B6': [60, 63, 66, 72, ''], 'S.M2': [40, 46, 52, 60, '%']
   };
+  /* Alasan contoh yang ditulis sekolah bila penilaiannya berbeda dari penilaian sistem berdasarkan bukti. */
+  var REASON_HI = ['Sebagian praktik sudah berjalan sehari-hari tetapi belum semuanya dicatat sebagai bukti di platform.', 'Kegiatan sudah dilaksanakan oleh seluruh guru, sedangkan bukti yang tertaut baru dari sebagian kelas.', 'Sekolah menilai prosesnya sudah menjadi kebiasaan, walaupun dokumentasinya belum lengkap.'];
+  var REASON_LO = ['Bukti sudah lengkap, tetapi sekolah menilai pelaksanaannya belum konsisten di semua kelas.', 'Sekolah masih menemukan kendala di lapangan sehingga menilai dirinya lebih rendah dari catatan bukti.', 'Dokumen tersedia, namun belum dimanfaatkan sepenuhnya untuk perbaikan berikutnya.'];
   var ACT_STATE = ['Selesai', 'Berjalan', 'Belum dimulai'];
   var OUT = ['Mencapai atau melebihi target', 'Sebagian dari target', 'Di bawah separuh target'];
   var ACT_POOL = [['Pelatihan guru asesmen diagnostik', 8], ['Penyediaan buku bacaan kelas', 7], ['Pendampingan sebaya numerasi', 7], ['Supervisi kelas rutin', 6], ['Sosialisasi tata tertib bersama orang tua', 5], ['Perbaikan sarana ruang kelas', 4], ['Komunitas belajar guru mingguan', 7], ['Penguatan program kebiasaan baik', 5], ['Rapat evaluasi mutu bulanan', 4], ['Pelatihan penggunaan platform digital', 4], ['Klinik remedial literasi dan numerasi', 6], ['Pemantauan kehadiran peserta didik', 3]];
   var RESULTS = ['Efektif', 'Perlu penyesuaian', 'Tidak efektif'];
-  var FOLLOW = [['Korektif', 'Memperbaiki masalah atau kekurangan yang ditemukan'], ['Preventif', 'Mencegah masalah yang sama terulang'], ['Pemeliharaan', 'Mempertahankan dan menguatkan praktik baik'], ['Peningkatan', 'Meningkatkan capaian kegiatan yang sudah berjalan baik']];
+  var FOLLOW = [['Korektif', 'Memperbaiki kegiatan yang belum berjalan sesuai rencana'], ['Preventif', 'Mencegah masalah muncul di kegiatan berikutnya'], ['Pemeliharaan', 'Mempertahankan kegiatan yang sudah berjalan baik'], ['Peningkatan', 'Mengembangkan kegiatan agar hasilnya lebih baik']];
   var VILLAGES = ['Sukamaju', 'Cibeureum', 'Mekarsari', 'Harapan Jaya', 'Tanjungsari', 'Cikoneng', 'Sindangsari', 'Karyamukti', 'Pasirjati', 'Ciawi Indah', 'Sukaraja', 'Margahayu', 'Cimanggu', 'Bojongsari', 'Rancamaya', 'Sumberjaya', 'Citra Asri', 'Panyileukan', 'Girimukti', 'Warungkondang'];
 
   /* ---------- Pembangkit data contoh ---------- */
@@ -192,7 +195,12 @@
             selfs.push(sf); evids.push(ev); scores.push(Math.round((sf + ev) / 2)); sum += (sf + ev) / 2;
           }
           var index = Math.round(sum / 6 / 4 * 1000) / 10;
-          rec.mat = { scores: scores, self: selfs, evid: evids, index: index, level: levelOf(index) };
+          var reasons = selfs.map(function (sf2, k2) {
+            if (sf2 === evids[k2]) return '';
+            var hi = REASON_HI[Math.floor(hash(i + 31, k2 + 3, yi + 9) * REASON_HI.length)], lo = REASON_LO[Math.floor(hash(i + 37, k2 + 5, yi + 11) * REASON_LO.length)];
+            return sf2 > evids[k2] ? hi : lo;
+          });
+          rec.mat = { scores: scores, self: selfs, evid: evids, index: index, level: levelOf(index), reasons: reasons };
         }
         rec.st = d > 0 ? d + 1 : ((i * 7 + yi * 3) % 5 < 3 ? 0 : 1);
         rec.days = null;
@@ -555,7 +563,7 @@
         }));
       });
       var ccols = [{ label: 'Tahapan' }, { label: 'Penilaian diri di bawah bukti', align: 'right' }, { label: 'Seimbang', align: 'right' }, { label: 'Penilaian diri di atas bukti', align: 'right' }].concat(YEARS.map(function (y) { return { label: 'Seimbang ' + y, align: 'right' }; }));
-      p2 += panel('Penilaian diri dibanding bukti, ' + S.year, 'Sekolah menilai dirinya sendiri, lalu sistem menilai dari bukti kegiatan. Tabel ini menunjukkan di tahapan mana sekolah menilai dirinya di bawah, seimbang, atau di atas bukti. Persentase dari ' + cur.mats + ' sekolah yang sudah mengirim refleksi.', sdTable({ caption: 'Penilaian diri dibanding bukti per tahapan, ' + S.year, columns: ccols, rows: crow, className: 'bpmp-table bpmp-hm-table' }));
+      p2 += panel('Penilaian diri dibanding bukti, ' + S.year, 'Sekolah menilai dirinya sendiri, lalu sistem menilai dari bukti kegiatan. Tabel ini menunjukkan di tahapan mana sekolah menilai dirinya di bawah, seimbang, atau di atas bukti. Persentase dari ' + cur.mats + ' sekolah yang sudah mengirim refleksi. Alasan yang ditulis sekolah bisa dibaca di tab Kematangan pada detail sekolah.', sdTable({ caption: 'Penilaian diri dibanding bukti per tahapan, ' + S.year, columns: ccols, rows: crow, className: 'bpmp-table bpmp-hm-table' }));
     }
     return p1 + shiftPanel(set) + p2 + (cur.mats ? kabMatangPanel() : '');
   }
@@ -815,6 +823,19 @@
     if (!any) return sdBanner({ tone: 'info', title: 'Belum ada kegiatan', children: '<p>Sekolah ini belum punya rencana yang disetujui, jadi belum ada kegiatan untuk ditampilkan.</p>' });
     return panel('Kegiatan antar tahun', 'Kegiatan yang direncanakan sekolah di tiap tahun ajaran, beserta kelengkapan bukti, hasil evaluasi, dan jenis tindak lanjutnya.', sdTable({ caption: 'Kegiatan ' + s.name + ' per tahun ajaran', columns: [{ label: 'Tahun ajaran' }, { label: 'Kegiatan' }, { label: 'Akar masalah' }, { label: 'Anggaran' }, { label: 'Bukti' }, { label: 'Hasil evaluasi' }, { label: 'Tindak lanjut' }], rows: rows, className: 'bpmp-table' }));
   }
+  function dAlasan(s) {
+    var panels = YEARS.slice().reverse().filter(function (y) { return s.years[y].mat; }).map(function (y) {
+      var m = s.years[y].mat, diff = TAHAPAN.map(function (n, k) { return k; }).filter(function (k) { return m.self[k] !== m.evid[k]; });
+      if (!diff.length) return panel('Alasan penilaian, ' + y, 'Semua penilaian sekolah sama dengan penilaian sistem berdasarkan bukti, jadi sekolah tidak perlu menulis alasan.', '');
+      var rows = diff.map(function (k) {
+        var d = m.self[k] - m.evid[k];
+        return ['<b>' + (k + 1) + '. ' + esc(TAHAPAN[k]) + '</b>', levelBadge(m.evid[k]), levelBadge(m.self[k]), sdBadge('Lebih ' + (d > 0 ? 'tinggi' : 'rendah') + ' ' + Math.abs(d) + ' level', 'amber'), esc(m.reasons[k] || 'Alasan belum ditulis')];
+      });
+      return panel('Alasan penilaian, ' + y, diff.length + ' dari 6 tahapan memiliki perbedaan penilaian. Sekolah menulis alasan untuk setiap perbedaan, baik lebih tinggi maupun lebih rendah dari bukti.',
+        sdTable({ caption: 'Alasan penilaian yang berbeda dari bukti, ' + s.name + ', ' + y, columns: [{ label: 'Tahapan' }, { label: 'Berdasarkan bukti (sistem)' }, { label: 'Penilaian sekolah' }, { label: 'Selisih' }, { label: 'Alasan sekolah' }], rows: rows, className: 'bpmp-table bpmp-reason-table' }));
+    });
+    return panels.join('');
+  }
   function dMatang(s) {
     var any = YEARS.some(function (y) { return s.years[y].mat; });
     if (!any) return sdBanner({ tone: 'info', title: 'Belum ada refleksi mutu', children: '<p>Sekolah ini belum pernah mengirim refleksi mutu. Kematangan budaya mutu muncul setelah sekolah menyelesaikan siklus.</p>' });
@@ -835,7 +856,7 @@
       var a = s.years[ms[ms.length - 2]].mat.index, b = s.years[ms[ms.length - 1]].mat.index;
       trend = '<p class="bpmp-note">Skor ' + deltaText(b, a) + ' dari ' + esc(ms[ms.length - 2]) + ' ke ' + esc(ms[ms.length - 1]) + '.</p>';
     }
-    return panel('Kematangan budaya mutu antar tahun', 'Kategori penilaian tiap tahapan dan penilaian akhir dari refleksi mutu sekolah.', trend + sdTable({ caption: 'Kematangan budaya mutu ' + s.name + ' antar tahun ajaran', columns: [{ label: 'Tahapan' }].concat(YEARS.map(function (y) { return { label: y === CURRENT ? y + ' (berjalan)' : y }; })), rows: rows, className: 'bpmp-table' }));
+    return dAlasan(s) + panel('Kematangan budaya mutu antar tahun', 'Kategori penilaian tiap tahapan dan penilaian akhir dari refleksi mutu sekolah.', trend + sdTable({ caption: 'Kematangan budaya mutu ' + s.name + ' antar tahun ajaran', columns: [{ label: 'Tahapan' }].concat(YEARS.map(function (y) { return { label: y === CURRENT ? y + ' (berjalan)' : y }; })), rows: rows, className: 'bpmp-table' }));
   }
 
   /* ---------- Render dan aksi ---------- */
