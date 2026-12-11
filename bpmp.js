@@ -450,7 +450,29 @@
     return '<div class="bpmp-stackrow' + (y === S.year ? ' is-sel' : '') + '"><div class="bpmp-stack-label"><b>' + esc(yLabel(y)) + '</b><span class="bpmp-sub">' + (st.avg === null ? 'Belum ada skor' : 'Skor rerata ' + nf(st.avg)) + ', ' + st.mats + ' dari ' + st.N + ' sekolah mengirim</span></div>' +
       '<div class="bpmp-stack" role="img" aria-label="' + esc(y + ': ' + parts.join(', ')) + '">' + segs + '</div></div>';
   }
-  function matangPanel(cur, ys) {
+  function shiftPanel(set) {
+    var rows = [], any = false;
+    for (var i = 1; i < YEARS.length; i++) {
+      var a = YEARS[i - 1], b = YEARS[i], up = 0, same = 0, down = 0, n = 0, dSum = 0;
+      set.forEach(function (sc) {
+        var m1 = sc.years[a].mat, m2 = sc.years[b].mat;
+        if (!m1 || !m2) return;
+        n++; dSum += m2.index - m1.index;
+        if (m2.level > m1.level) up++; else if (m2.level < m1.level) down++; else same++;
+      });
+      if (n) any = true;
+      rows.push([
+        '<b>' + esc(a) + ' ke ' + esc(b) + '</b><span class="bpmp-sub">' + (n ? n + ' sekolah punya refleksi di kedua tahun' : 'Belum ada sekolah dengan refleksi di kedua tahun') + '</span>',
+        n ? barCell(up, n, 'Sekolah naik kategori, ' + a + ' ke ' + b, 'sekolah') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? barCell(same, n, 'Sekolah tetap di kategori yang sama, ' + a + ' ke ' + b, 'sekolah') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? barCell(down, n, 'Sekolah turun kategori, ' + a + ' ke ' + b, 'sekolah') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? '<b>' + (dSum / n >= 0 ? '+' : '') + nf(Math.round(dSum / n * 10) / 10) + '</b><span class="bpmp-sub">poin skor</span>' : '<span class="bpmp-sub">Belum ada data</span>'
+      ]);
+    }
+    return panel('Perubahan kategori antar siklus', 'Hanya sekolah yang mengirim refleksi di kedua tahun yang dibandingkan, supaya perubahan tidak bercampur dengan sekolah yang baru masuk atau berhenti. Sekolah yang turun kategori adalah bahan pendampingan, bukan kesalahan.',
+      sdTable({ caption: 'Perubahan kategori kematangan antar siklus', columns: [{ label: 'Siklus' }, { label: 'Naik kategori' }, { label: 'Tetap' }, { label: 'Turun kategori' }, { label: 'Perubahan skor rerata' }], rows: rows, className: 'bpmp-table' }));
+  }
+  function matangPanel(cur, ys, set) {
     var legend = '<ul class="bpmp-legend" aria-label="Keterangan warna">' + LEVELS.map(function (l, k) { return '<li><span class="bpmp-swatch ' + SEG[k] + '"></span>' + esc(l) + '</li>'; }).join('') + '<li><span class="bpmp-swatch none"></span>Belum mengirim refleksi</li></ul>';
     var stack = '<div class="bpmp-stacks">' + YEARS.map(function (y) { return stackRow(y, ys[y]); }).join('') + '</div>' + legend;
     var p1 = panel('Sebaran kategori kematangan antar tahun', 'Persentase sekolah di tiap kategori akhir penilaian refleksi mutu. Sekolah yang belum mengirim refleksi ditampilkan terpisah.', stack);
@@ -473,7 +495,7 @@
       var ccols = [{ label: 'Tahapan' }, { label: 'Penilaian diri di bawah bukti', align: 'right' }, { label: 'Seimbang', align: 'right' }, { label: 'Penilaian diri di atas bukti', align: 'right' }].concat(YEARS.map(function (y) { return { label: 'Seimbang ' + y, align: 'right' }; }));
       p2 += panel('Penilaian diri dibanding bukti, ' + S.year, 'Sekolah menilai dirinya sendiri, lalu sistem menilai dari bukti kegiatan. Tabel ini menunjukkan di tahapan mana sekolah menilai dirinya di bawah, seimbang, atau di atas bukti. Persentase dari ' + cur.mats + ' sekolah yang sudah mengirim refleksi.', sdTable({ caption: 'Penilaian diri dibanding bukti per tahapan, ' + S.year, columns: ccols, rows: crow, className: 'bpmp-table bpmp-hm-table' }));
     }
-    return p1 + p2;
+    return p1 + shiftPanel(set) + p2;
   }
 
   function dimTable(cur, ys) {
