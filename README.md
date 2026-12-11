@@ -25,6 +25,7 @@ Persetujuan, periode evaluasi, dan pengiriman ke Dinas atau ARKAS merupakan simu
 - `style.css`: gaya dan tata letak responsif
 - `sd-ui.js` dan `sd-ui.css`: fungsi bantu komponen Seragam (tombol, radio, select, tabel); lihat `SERAGAM.md`
 - `scripts/seragam-lint.mjs`: pemeriksa kepatuhan Seragam
+- `bpmp.html`, `bpmp.js`, `bpmp.css`: Dashboard BPMP (peran pemantau, hanya baca, data contoh). Tidak ada tautan dari aplikasi sekolah; dibuka dari Kontrol Prototipe (grup Dashboard BPMP) atau langsung lewat `bpmp.html?tampilan=ringkasan|daftar|detail`
 - `referensi-indikator.json`: referensi indikator
 - `tokens/seragam.css`: token Design System Seragam; catatan versi dan cara memperbarui di `SERAGAM.md`
 

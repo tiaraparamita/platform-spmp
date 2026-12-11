@@ -13,8 +13,8 @@ const baselinePath = join(root, 'scripts', 'seragam-lint-baseline.json');
 const args = new Set(process.argv.slice(2));
 
 const files = {
-  css: ['style.css'], // sd-ui.css dan tokens/ adalah sumber token, tidak diperiksa
-  js: ['app.js'], // sd-ui.js adalah lapisan komponen
+  css: ['style.css', 'bpmp.css'], // sd-ui.css dan tokens/ adalah sumber token, tidak diperiksa
+  js: ['app.js', 'bpmp.js'], // sd-ui.js adalah lapisan komponen
 };
 
 // Tiap aturan: nama, berkas, pola, penjelasan.

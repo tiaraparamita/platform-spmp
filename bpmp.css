@@ -1,0 +1,400 @@
+/* Dashboard BPMP. Hanya token Seragam (var(--sd-*)); tanpa hex, rgb, atau ukuran huruf angka. */
+
+.wrap.page-bpmp {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 24px;
+}
+
+/* Saringan */
+.bpmp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+}
+.bpmp-filters .sd-select {
+  min-width: 220px;
+}
+.bpmp-filters-end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.bpmp-count {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-count b {
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+
+/* Kartu angka */
+.bpmp-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.bpmp-tiles-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bpmp-tiles-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.bpmp-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+  box-shadow: var(--sd-elevation-01);
+}
+.bpmp-tile-label {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-tile-value {
+  font-size: var(--sd-text-displaysmall-size);
+  line-height: var(--sd-text-displaysmall-line);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-tiles-3 .bpmp-tile-value {
+  font-size: var(--sd-text-headinglarge-size);
+  line-height: var(--sd-text-headinglarge-line);
+}
+.bpmp-tile-unit {
+  margin-left: 8px;
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: 400;
+  color: var(--sd-text-subdued);
+}
+.bpmp-tile-sub {
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  color: var(--sd-text-subdued);
+}
+
+/* Bagian dan panel */
+#bpmp-tabpanel,
+#bpmp-dpanel,
+#bpmp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.bpmp-panel {
+  padding: 24px;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+  box-shadow: var(--sd-elevation-01);
+}
+.bpmp-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.bpmp-panel-head h2 {
+  margin: 0;
+  font-size: var(--sd-text-headingmedium-size);
+  line-height: var(--sd-text-headingmedium-line);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-panel-head p,
+.bpmp-note {
+  margin: 4px 0 0;
+  max-width: 760px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-note {
+  margin: 0;
+}
+.bpmp-panel .bpmp-note {
+  margin-bottom: 16px;
+}
+
+/* Tabel */
+.bpmp-table .bpmp-sub,
+.bpmp-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  font-weight: 400;
+  color: var(--sd-text-subdued);
+}
+.bpmp-table td .sd-badge + .bpmp-sub {
+  margin-top: 4px;
+}
+.bpmp-table td b {
+  font-weight: 600;
+}
+.bpmp-table td,
+.bpmp-table th {
+  vertical-align: middle;
+}
+.bpmp-table td.is-sel {
+  background: var(--sd-blue-0);
+  font-weight: 600;
+}
+.bpmp-num {
+  font-variant-numeric: tabular-nums;
+}
+.bpmp-barcell {
+  display: grid;
+  gap: 6px;
+  min-width: 200px;
+}
+.bpmp-barcell-text {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-barcell-text b {
+  color: var(--sd-gray-90);
+  font-weight: 600;
+}
+.bpmp-ind-table td:nth-child(2) {
+  min-width: 150px;
+}
+
+/* Peta warna (heatmap): kolom sama lebar, isi di tengah */
+.bpmp-hm-table,
+.bpmp-map-table {
+  table-layout: fixed;
+}
+.bpmp-hm-table th:first-child {
+  width: 240px;
+}
+.bpmp-map-table th:first-child {
+  width: 300px;
+}
+.bpmp-map-table th:last-child {
+  width: 140px;
+}
+.sd-table.bpmp-hm-table th.sd-right,
+.sd-table.bpmp-hm-table td.sd-right,
+.sd-table.bpmp-map-table th.sd-right,
+.sd-table.bpmp-map-table td.sd-right {
+  text-align: center;
+}
+.bpmp-hmcell {
+  text-align: center;
+}
+.bpmp-hm {
+  display: inline-block;
+  min-width: 56px;
+  padding: 4px 8px;
+  border-radius: var(--sd-radius-sm);
+  text-align: center;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--sd-blue-70) calc(var(--v) * 0.55%), var(--sd-white));
+  color: var(--sd-gray-90);
+}
+.bpmp-zero {
+  display: inline-block;
+  min-width: 56px;
+  padding: 4px 8px;
+  text-align: center;
+  color: var(--sd-text-subdued);
+}
+
+/* Sebaran kategori kematangan */
+.bpmp-stacks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bpmp-stackrow {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--sd-radius-md);
+}
+.bpmp-stackrow.is-sel {
+  background: var(--sd-blue-0);
+}
+.bpmp-stack-label b {
+  font-weight: 600;
+}
+.bpmp-stack {
+  display: flex;
+  height: 40px;
+  border-radius: var(--sd-radius-sm);
+  overflow: hidden;
+  background: var(--sd-gray-5);
+}
+.bpmp-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  font-weight: 600;
+  border-left: 2px solid var(--sd-white);
+}
+.bpmp-seg:first-child {
+  border-left: 0;
+}
+.lv0 {
+  background: var(--sd-blue-10);
+  color: var(--sd-gray-90);
+}
+.lv1 {
+  background: var(--sd-blue-30);
+  color: var(--sd-gray-90);
+}
+.lv2 {
+  background: var(--sd-blue-60);
+  color: var(--sd-white);
+}
+.lv3 {
+  background: var(--sd-blue-80);
+  color: var(--sd-white);
+}
+.lv4 {
+  background: var(--sd-blue-100);
+  color: var(--sd-white);
+}
+.none {
+  background: var(--sd-gray-5);
+  color: var(--sd-gray-70);
+}
+.bpmp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-80);
+}
+.bpmp-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bpmp-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--sd-radius-sm);
+  border: 1px solid var(--sd-gray-10);
+}
+
+/* Daftar sekolah */
+.bpmp-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+.bpmp-tools .sd-field {
+  width: 360px;
+  max-width: 100%;
+}
+.bpmp-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-text-subdued);
+}
+.bpmp-pager-btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bpmp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 24px;
+  text-align: center;
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+}
+.bpmp-empty h3 {
+  margin: 0;
+  font-size: var(--sd-text-headingmedium-size);
+  line-height: var(--sd-text-headingmedium-line);
+  font-weight: 600;
+}
+.bpmp-empty p {
+  margin: 0 0 8px;
+  max-width: 480px;
+  color: var(--sd-text-subdued);
+}
+
+/* Detail sekolah */
+.bpmp-chosen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--sd-text-success);
+}
+.bpmp-root {
+  display: block;
+  margin-bottom: 6px;
+}
+.bpmp-root .sd-badge {
+  margin-left: 8px;
+}
+.page-breadcrumb a {
+  color: var(--sd-text-inverse-subdued);
+  border-radius: var(--sd-radius-sm);
+  text-underline-offset: 3px;
+}
+.page-breadcrumb a:hover {
+  color: var(--sd-text-inverse);
+}
+.page-breadcrumb .crumb-sep .sd-icon {
+  width: 16px;
+  height: 16px;
+}
+#bpmp-title:focus {
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .bpmp-tiles,
+  .bpmp-tiles-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bpmp-stackrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bpmp-filters-end {
+    margin-left: 0;
+  }
+}

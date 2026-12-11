@@ -7,15 +7,18 @@
 
   var path = location.pathname;
   var m = /\/versi\/(awal)\//.exec(path);
-  var VER = m ? m[1] : /spmp\.html$/.test(path) ? '20-nov' : 'rapor';
+  var VER = m ? m[1] : /bpmp\.html$/.test(path) ? 'bpmp' : /spmp\.html$/.test(path) ? '20-nov' : 'rapor';
   var ROOT = m ? '../../' : '';
 
   var PAGES = {
     rapor: ROOT + 'index.html',
     awal: ROOT + 'versi/awal/index.html',
-    '20-nov': ROOT + 'spmp.html'
+    '20-nov': ROOT + 'spmp.html',
+    bpmp: ROOT + 'bpmp.html'
   };
-  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor' };
+  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor', bpmp: 'Dashboard BPMP' };
+  /* Halaman Dashboard BPMP bukan salinan aplikasi sekolah: tampilan sekolah selalu dibuka di Opsi 20 Nov. */
+  function appTarget() { return VER === 'rapor' || VER === 'bpmp' ? '20-nov' : VER; }
 
   var GROUPS = [
     ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
@@ -25,6 +28,7 @@
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
     ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
     ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
+    ['Dashboard BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar sekolah'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
@@ -33,6 +37,7 @@
   }
 
   function currentValue() {
+    if (VER === 'bpmp') { try { return window.B.view(); } catch (e) { return 'bpmp-ringkasan'; } }
     try {
       if (typeof page !== 'undefined' && page === 'detail' && typeof docView !== 'undefined' && docView && document.querySelector('.doc-page') && recordFor(docView.kind, docView.index).status === 'Selesai') return 'ringkasan';
       if (typeof page !== 'undefined' && page === 'self-evaluation' && typeof reflectionStep === 'number') {
@@ -149,7 +154,7 @@
   }
 
   function goReview() {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoReview === 'function') {
       window.demoReview();
       sync();
@@ -159,7 +164,7 @@
   }
 
   function goSaved() {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoSavedPlan === 'function') {
       window.demoSavedPlan();
       sync();
@@ -169,7 +174,7 @@
   }
 
   function goHome(state) {
-    var target = VER === 'rapor' || state.indexOf('siklus') === 0 ? '20-nov' : VER; /* Contoh banyak siklus hanya ada di versi Di luar rapor */
+    var target = VER === 'rapor' || VER === 'bpmp' || state.indexOf('siklus') === 0 ? '20-nov' : VER; /* Contoh banyak siklus hanya ada di versi Di luar rapor */
     var fn = state.indexOf('draft') === 0 ? window.demoDraft : state === 'evaluation-open' ? window.demoOpenEvaluation : state === 'evaluation-closed' ? window.demoEvaluationClosed : state === 'log-lengkap' ? window.demoFullLog : state === 'locked' ? window.demoLocked : state === 'idle-warn' ? window.demoIdleWarning : state === 'idle-ended' ? window.demoSessionEnded : state === 'lock-expired' ? window.demoLockExpired : state === 'taken-over' ? window.demoTakenOver : state === 'siklus' ? window.demoCycles : state === 'siklus-selesai' ? window.demoCyclesDone : window.simulate;
     if (target === VER && typeof fn === 'function') {
       fn(state);
@@ -194,13 +199,22 @@
   }
 
   function goReflection(mode) {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoReflection === 'function') {
       window.demoReflection(mode);
       sync();
       return;
     }
     location.assign(PAGES[target] + '?evaluasidiri=' + mode);
+  }
+
+  function goBpmp(view) {
+    if (VER === 'bpmp' && window.B) {
+      if (view === 'detail') { window.B.open(window.B.demoId()); } else { window.B.go(view); }
+      sync();
+      return;
+    }
+    location.assign(PAGES.bpmp + '?tampilan=' + view);
   }
 
   function askReset() {
@@ -230,7 +244,12 @@
   function onChange() {
     var v = select.value;
     if (v === 'reset') { askReset(); return; }
-    if (v === 'pm-awal' || v === 'pm-rekomendasi') { if (typeof window.demoProfilMutu === 'function') { window.demoProfilMutu(v === 'pm-rekomendasi'); sync(); } return; }
+    if (v.indexOf('bpmp-') === 0) { goBpmp(v.slice(5)); return; }
+    if (v === 'pm-awal' || v === 'pm-rekomendasi') {
+      if (typeof window.demoProfilMutu === 'function') { window.demoProfilMutu(v === 'pm-rekomendasi'); sync(); }
+      else location.assign(PAGES[appTarget()] + '?profilmutu=' + (v === 'pm-rekomendasi' ? 'rekomendasi' : 'awal'));
+      return;
+    }
     if (v === 'tinjau') { goReview(); return; }
     if (v === 'tersimpan') { goSaved(); return; }
     if (v.indexOf('beranda-draf-') === 0) { goHome('draft-' + v.slice(13)); return; }
