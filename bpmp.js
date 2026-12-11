@@ -167,6 +167,7 @@
           return chosen ? u < 0.62 : u < KP[p.id] * 0.85;
         }).map(function (p) { return p.id; });
         if (d >= 3) rec.acts = makeActivities(rec);
+        rec.rkt = d >= 3 ? 'Disetujui' : d === 2 ? (hash(i + 17, yi + 1, 3) < 0.4 ? 'Menunggu persetujuan' : 'Masih draf') : null;
         rec.acts.forEach(function (a, ai) {
           var u = hash(i + 3, ai + 5, yi + 7), u2 = hash(i + 11, ai + 2, yi + 13);
           a.state = d >= 5 ? ACT_STATE[0] : d === 4 ? (u < 0.45 ? ACT_STATE[0] : ACT_STATE[1]) : (u < 0.7 ? ACT_STATE[2] : ACT_STATE[1]);
@@ -206,7 +207,7 @@
     var mats = [], dist = [0, 0, 0, 0, 0], per = TAHAPAN.map(function () { return [0, 0, 0, 0, 0]; });
     var indMap = {}, rootMap = {}, picks = 0, dimSchools = {}, free = { ind: 0, indAll: 0, root: 0, rootAll: 0 };
     var cmp = TAHAPAN.map(function () { return [0, 0, 0]; });
-    var kur = {};
+    var kur = {}, rkt = { 'Disetujui': 0, 'Menunggu persetujuan': 0, 'Masih draf': 0 }, tg = {}, yi0 = YEARS.indexOf(year);
     var sc9 = [0, 0, 0, 0, 0, 0, 0, 0, 0], inact = [0, 0, 0, 0, 0, 0, 0, 0, 0], inactN = 0;
     var act = { withActs: 0, acts: 0, budget: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {}, stC: {}, outC: {}, outN: 0, carry: 0 };
     ACT_STATE.forEach(function (x) { act.stC[x] = 0; });
@@ -219,6 +220,13 @@
       for (var k = 0; k < 7; k++) if (r.d > k) st.stage[k]++;
       if (r.d >= 1) st.started++; else st.notStarted++;
       sc9[r.st]++;
+      if (r.rkt) rkt[r.rkt]++;
+      r.inds.forEach(function (ind) {
+        if (!CAP[ind.id]) return;
+        var seed = parseInt(s.npsn, 10) % 9973, base = CAP[ind.id][yi0] + (hash(seed, ind.id.length, yi0) - 0.5) * 8, target = base + 2 + hash(seed, yi0 + 5, ind.id.length) * 7;
+        var t = tg[ind.id] || (tg[ind.id] = { n: 0, base: 0, target: 0, atLeast: 0 });
+        t.n++; t.base += base; t.target += target; if (target >= CAP[ind.id][3]) t.atLeast++;
+      });
       r.kurang.forEach(function (id) {
         var kk = kur[id] || (kur[id] = { kN: 0, both: 0 });
         kk.kN++;
@@ -259,7 +267,7 @@
     st.mats = mats.length; st.dist = dist; st.per = per;
     st.avg = mats.length ? Math.round(mats.reduce(function (a, m) { return a + m.index; }, 0) / mats.length * 10) / 10 : null;
     st.cmp = cmp; st.act = act; st.roots = rootMap;
-    st.kur = kur;
+    st.kur = kur; st.rkt = rkt; st.tg = tg;
     st.sc = sc9; st.inact = inact; st.inactN = inactN;
     st.running = sc9.slice(1, 8).reduce(function (a, b) { return a + b; }, 0);
     st.ind = indMap; st.picks = picks; st.dim = dimSchools; st.free = free;
@@ -422,8 +430,10 @@
       return ['<b>' + esc(n) + '</b>', barCell(a.byName[n], a.withActs, 'Sekolah yang memilih ' + n, 'sekolah')].concat(yearPct(ys, function (st) { return [st.act.byName[n] || 0, st.act.withActs]; }));
     });
     var nameTbl = sdTable({ caption: 'Kegiatan yang paling banyak dipilih sekolah, ' + S.year, columns: [{ label: 'Kegiatan' }, { label: 'Sekolah yang memilih, ' + S.year }].concat(yearCols()), rows: nameRows, className: 'bpmp-table' });
-    var p1 = panel('Merencanakan', 'Kegiatan yang direncanakan sekolah setelah rencana disetujui. Persentase sekolah dihitung dari ' + a.withActs + ' sekolah yang sudah punya rencana.',
-      metricTable('Anggaran kegiatan', 'kegiatan', [['Kegiatan yang dianggarkan', 'Dari semua kegiatan yang direncanakan', function (s) { return [s.act.budget, s.act.acts]; }]], cur, ys) + '<div class="bpmp-gap"></div>' + nameTbl);
+    var rktN = cur.rkt['Disetujui'] + cur.rkt['Menunggu persetujuan'] + cur.rkt['Masih draf'];
+    var rktTbl = metricTable('Status rencana kerja', 'sekolah', Object.keys(cur.rkt).map(function (k) { var d = { 'Disetujui': 'Rencana sudah disetujui dan kegiatan bisa dilaksanakan', 'Menunggu persetujuan': 'Sudah diajukan, belum disetujui', 'Masih draf': 'Belum diajukan' }[k]; return [k, d, function (s) { var t = s.rkt['Disetujui'] + s.rkt['Menunggu persetujuan'] + s.rkt['Masih draf']; return [s.rkt[k], t]; }]; }), cur, ys) + '<div class="bpmp-gap"></div>';
+    var p1 = panel('Merencanakan', 'Kegiatan yang direncanakan sekolah setelah rencana disetujui. Persentase sekolah dihitung dari ' + a.withActs + ' sekolah yang sudah punya rencana; status rencana kerja dihitung dari ' + rktN + ' sekolah yang sudah sampai tahap ini.',
+      rktTbl + metricTable('Anggaran kegiatan', 'kegiatan', [['Kegiatan yang dianggarkan', 'Dari semua kegiatan yang direncanakan', function (s) { return [s.act.budget, s.act.acts]; }]], cur, ys) + '<div class="bpmp-gap"></div>' + nameTbl);
     var p2 = panel('Melaksanakan', 'Sekolah dihitung lengkap hanya bila bukti sudah diisi di semua kegiatannya. Sekolah dengan 10 kegiatan yang baru mengisi bukti satu kegiatan belum dihitung.',
       metricTable('Kelengkapan bukti', 'sekolah', [['Sekolah dengan bukti lengkap di semua kegiatan', 'Dari sekolah yang sudah punya rencana', function (s) { return [s.act.evComplete, s.act.withActs]; }]], cur, ys) + '<div class="bpmp-gap"></div>' +
       metricTable('Keterlaksanaan kegiatan', 'kegiatan', ACT_STATE.map(function (x) { return [x, x === ACT_STATE[0] ? 'Kegiatan dalam rencana yang sudah terlaksana' : '', function (s) { return [s.act.stC[x], s.act.acts]; }]; }), cur, ys));
@@ -547,6 +557,18 @@
     var foot = '<p class="bpmp-note bpmp-note-after">Persentase Kurang dihitung terhadap semua ' + N + ' satdik dalam cakupan; persentase memilih terhadap ' + cur.started + ' satdik yang sudah melewati Menetapkan. Satdik boleh memilih indikator yang tidak Kurang bila sesuai visi misi atau karakteristiknya, jadi angka ini bahan diskusi pendampingan, bukan kesalahan. Semua indikator di contoh ini bersumber dari Rapor Pendidikan.</p>';
     return panel('Indikator yang perlu perhatian', insight + 'Bandingkan indikator berkategori Kurang di Rapor Pendidikan dengan indikator yang dipilih satdik. Klik jumlah di kolom "Kurang tapi tidak dipilih" untuk melihat daftar satdiknya.', tbl + foot, dimSel);
   }
+  function targetPanel(cur) {
+    var ids = Object.keys(cur.tg).sort(function (a, b) { return cur.tg[b].n - cur.tg[a].n; }).slice(0, 8);
+    if (!ids.length) return '';
+    var rows = ids.map(function (id) {
+      var t = cur.tg[id], p = POOL.filter(function (x) { return x.id === id; })[0], c = CAP[id], u = c[4];
+      return ['<b>' + esc(p.name) + '</b><span class="bpmp-sub">' + esc(p.code) + ', ' + t.n + ' satdik memilih</span>',
+        nf(Math.round(t.base / t.n * 10) / 10) + u, '<b>' + nf(Math.round(t.target / t.n * 10) / 10) + u + '</b>', nf(c[3]) + u,
+        barCell(t.atLeast, t.n, 'Satdik dengan target di atas target wilayah untuk ' + p.name, 'satdik')];
+    });
+    return panel('Target sekolah dibanding target wilayah', 'Target yang ditetapkan sekolah di tahap Menetapkan untuk delapan indikator yang paling banyak dipilih, dibanding capaian awalnya dan target wilayah. Target yang lebih rendah dari target wilayah bukan kesalahan; sekolah bisa menetapkan target bertahap.',
+      sdTable({ caption: 'Target sekolah, ' + S.year, columns: [{ label: 'Indikator' }, { label: 'Rerata capaian awal sekolah' }, { label: 'Rerata target sekolah' }, { label: 'Target wilayah' }, { label: 'Sekolah dengan target di atas target wilayah' }], rows: rows, className: 'bpmp-table' }));
+  }
   function rootTable(cur, ys) {
     var inds = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (a, b) { return b.n - a.n; });
     if (S.rootInd !== 'all' && !cur.ind[S.rootInd]) S.rootInd = 'all';
@@ -570,7 +592,7 @@
       tile('Indikator tulis sendiri', P(f.ind, f.indAll), '', f.ind + ' dari ' + f.indAll + ' pilihan indikator, sisanya dari daftar Rapor Pendidikan') +
       tile('Akar masalah tulis sendiri', P(f.root, f.rootAll), '', f.root + ' dari ' + f.rootAll + ' pilihan akar masalah, sisanya dari saran sistem') + '</div>';
     var dl = sdBtn('Unduh isian tulis sendiri', { variant: 'secondary', leadingIcon: 'download', onclick: 'B.download()' });
-    return gapPanel(cur, ys) + '<div class="bpmp-note">Persentase dihitung dari ' + cur.started + ' sekolah yang sudah menetapkan prioritas pada ' + esc(S.year) + '. Satu sekolah bisa memilih beberapa indikator, jadi jumlah persentase bisa lebih dari 100.</div>' +
+    return gapPanel(cur, ys) + targetPanel(cur) + '<div class="bpmp-note">Persentase dihitung dari ' + cur.started + ' sekolah yang sudah menetapkan prioritas pada ' + esc(S.year) + '. Satu sekolah bisa memilih beberapa indikator, jadi jumlah persentase bisa lebih dari 100.</div>' +
       panel('Dimensi mutu', 'Dimensi diurutkan dari yang paling banyak dipilih sekolah.', dimTable(cur, ys)) +
       panel('Indikator prioritas', 'Indikator diurutkan dari yang paling banyak dipilih sekolah. Porsi pilihan adalah bagian indikator itu dari seluruh pilihan sekolah. Menampilkan paling banyak 12 indikator.', indTable(cur, ys)) +
       rootTable(cur, ys) +
