@@ -462,17 +462,3 @@
   gap: 8px;
   margin-bottom: 16px;
 }
-
-.bpmp-denom {
-  margin-bottom: 16px;
-}
-.bpmp-denom-label {
-  display: block;
-  margin-bottom: 8px;
-}
-.bpmp-chips-flush {
-  margin-bottom: 0;
-}
-.bpmp-note-flush {
-  margin-top: 8px;
-}
