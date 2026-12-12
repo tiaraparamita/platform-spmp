@@ -128,6 +128,7 @@
       used[name] = 1;
       var ind = pick(rec.inds), root = pick(ind.roots);
       var a = { name: name, indName: ind.name, root: root.name, budget: R() < 0.7, evidence: d >= 4 ? R() < 0.9 : R() < 0.5, result: null, follow: null };
+      a.cost = a.budget ? (2 + (name.split('').reduce(function (s, c) { return s + c.charCodeAt(0); }, 0) % 14)) * 2500000 : 0;
       if (d >= 5) { var x = R(); a.result = x < 0.55 ? RESULTS[0] : x < 0.85 ? RESULTS[1] : RESULTS[2]; }
       if (d >= 6) {
         var y = R();
@@ -218,7 +219,7 @@
 
   /* ---------- Agregasi ---------- */
   function roleStored() { try { return localStorage.getItem('bpmp-role') === 'pusat' ? 'pusat' : 'bpmp'; } catch (e) { return 'bpmp'; } }
-  var S = { view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  var S = { ovPos: 'wilayah', ovDim: '', ovInd: '', view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
   var YEAR0 = S.year;
   function isPusat() { return S.role === 'pusat'; }
   function wilDefaults() { S.wil = isPusat() ? 'nasional' : 'prov'; S.prov = isPusat() ? 'all' : OWN_PROV; S.kab = 'all'; }
@@ -234,7 +235,7 @@
     var cmp = TAHAPAN.map(function () { return [0, 0, 0]; });
     var elig = 0, kur = {}, rkt = { 'Disetujui': 0, 'Menunggu persetujuan': 0, 'Perlu revisi': 0, 'Masih draf': 0 }, tg = {}, yi0 = YEARS.indexOf(year);
     var sc9 = [0, 0, 0, 0, 0, 0, 0, 0, 0], inact = [0, 0, 0, 0, 0, 0, 0, 0, 0], inactN = 0;
-    var act = { withActs: 0, acts: 0, budget: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {}, stC: {}, outC: {}, outN: 0, carry: 0, ev: 0, arkas: 0, retarget: 0, needFix: 0, needFixF: 0, schEval: {}, evalSchools: 0 };
+    var act = { withActs: 0, acts: 0, budget: 0, cost: 0, evComplete: 0, evaluated: 0, evalC: {}, followed: 0, followC: {}, byName: {}, stC: {}, outC: {}, outN: 0, carry: 0, ev: 0, arkas: 0, retarget: 0, needFix: 0, needFixF: 0, schEval: {}, evalSchools: 0 };
     RESULTS.forEach(function (x) { act.schEval[x] = 0; });
     ACT_STATE.forEach(function (x) { act.stC[x] = 0; });
     OUT.forEach(function (x) { act.outC[x] = 0; });
@@ -268,7 +269,7 @@
         act.withActs++;
         var allEv = true, seenN = {}, seenR = {};
         r.acts.forEach(function (a) {
-          act.acts++; if (a.budget) act.budget++; if (!a.evidence) allEv = false;
+          act.acts++; if (a.budget) { act.budget++; act.cost += a.cost || 0; } if (!a.evidence) allEv = false;
           if (a.result) { act.evaluated++; act.evalC[a.result]++; }
           act.stC[a.state]++;
           if (a.evidence) act.ev++;
@@ -435,7 +436,7 @@
   /* ---------- Ringkasan ---------- */
   function attnItem(v, label, hint, go, aria) {
     return '<div class="bpmp-attn-item"><span class="bpmp-attn-value">' + v + '</span><span class="bpmp-attn-label">' + esc(label) + '</span><span class="bpmp-attn-hint">' + esc(hint) + '</span>' +
-      sdBtn('Lihat daftar', { variant: 'secondary', size: 'sm', onclick: go, attrs: 'aria-label="Lihat daftar: ' + esc(aria) + '"' }) + '</div>';
+      sdBtn('Lihat', { variant: 'secondary', size: 'sm', onclick: go, attrs: 'aria-label="Lihat daftar: ' + esc(aria) + '"' }) + '</div>';
   }
   function attentionPanel(cur, set) {
     var isCur = S.year === CURRENT, items = [], N = cur.N, base = "B.go('daftar',{listTab:'progres',inact:false,gap:''";
@@ -445,14 +446,8 @@
     var gapN2 = set.filter(function (x) { var r = x.years[S.year]; return r.inds.length > 0 && gapN(x) > 0; }).length;
     if (gapN2 > 0) items.push(attnItem(gapN2, 'satdik belum memilih indikator Kurang', (gapN2 / N >= 0.8 ? 'Hampir semua satdik. Urutkan daftar menurut jumlah indikator Kurang yang tidak dipilih untuk menentukan yang didahulukan' : 'Ada indikator berkategori Kurang di Rapor Pendidikan yang tidak dipilih jadi prioritas'), base + ",sort:'kurang'})", 'satdik belum memilih indikator Kurang'));
     if (!isCur && cur.N - cur.stage[6] > 0) items.push(attnItem(cur.N - cur.stage[6], 'satdik belum mengirim refleksi mutu', 'Siklus ' + S.year + ' belum sampai tahap terakhir', base + ",sort:'progres-asc'})", 'satdik belum mengirim refleksi mutu'));
-    if (S.kab === 'all') {
-      var bs = SCHOOLS.filter(function (x) { return S.jenjang === 'all' || x.jenjang === S.jenjang; });
-      var regs = KAB.map(function (k) { return { k: k, st: stats(S.year, bs.filter(function (x) { return x.kab === k; })) }; }).filter(function (d) { return d.st.N; });
-      regs.sort(function (a, b) { return a.st.stage[6] / a.st.N - b.st.stage[6] / b.st.N || a.k.localeCompare(b.k); });
-      if (regs.length > 2) items.push(attnItem(P(regs[0].st.stage[6], regs[0].st.N), 'satdik menyelesaikan siklus di ' + regs[0].k + ', terendah', regs[0].st.stage[6] + ' dari ' + regs[0].st.N + ' satdik, wilayah dengan penyelesaian siklus terendah', "B.go('daftar',{listTab:'progres',inact:false,gap:'',sort:'butuh',kab:'" + regs[0].k + "'})", 'satdik di ' + regs[0].k));
-    }
-    var body = items.length ? '<div class="bpmp-attn">' + items.join('') + '</div>' : sdBanner({ tone: 'info', title: 'Tidak ada yang perlu perhatian khusus', children: '<p>Pada saringan ini semua satdik sudah memulai dan tidak ada yang berhenti.</p>' });
-    return panel('Perlu perhatian', 'Titik awal menentukan satdik yang didampingi, bukan untuk menilai satuan pendidikan.', body);
+    var body = items.length ? '<div class="bpmp-attn">' + items.join('') + '</div>' : '<p class="bpmp-attn-empty">Belum ada satdik yang perlu perhatian khusus. Satdik yang belum memulai, berhenti di tengah siklus, atau belum menyelesaikan siklus akan muncul di sini.</p>';
+    return panel('Perlu perhatian', '', body);
   }
   function istilah() {
     var rows = [['Satdik', 'Satuan pendidikan, yaitu sekolah yang dipantau.'], ['Prioritas', 'Indikator yang dipilih satdik untuk dibenahi pada satu siklus.'], ['Kurang', 'Kategori capaian terendah sebuah indikator di Rapor Pendidikan.'],
@@ -463,21 +458,27 @@
   }
   /* Ringkasan: cuplikan tiap menu, masing-masing menautkan ke halaman lengkapnya. */
   var OV_LINK = { profil: 'profil', dimensi: 'profil', indikator: 'profil', akar: 'profil', tahap: 'status', kegiatan: 'kegiatan', refleksi: 'matang' };
-  function ovCard(title, key, value, unit, sub, viz, cls) {
-    var go = "B.go('analisis',{tab:'" + OV_LINK[key] + "'" + (OV_LINK[key] === 'profil' ? ",ptab:'pilihan'" : '') + "})";
-    return '<section class="bpmp-ov-card' + (cls ? ' ' + cls : '') + '"><div class="bpmp-ov-head"><h2>' + esc(title) + '</h2>' +
-      sdBtn('Lihat detail', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: go, attrs: 'aria-label="Lihat detail ' + esc(title) + '"' }) + '</div>' +
+  function ovCard(title, key, value, unit, sub, viz, cls, goto, extra) {
+    var go = goto || "B.go('analisis',{tab:'" + OV_LINK[key] + "'" + (OV_LINK[key] === 'profil' ? ",ptab:'pilihan'" : '') + "})";
+    return '<section class="bpmp-ov-card' + (cls ? ' ' + cls : '') + '"><div class="bpmp-ov-head"><h2>' + esc(title) + '</h2><span class="bpmp-ov-actions">' + (extra || '') +
+      sdBtn('Lihat detail', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: go, attrs: 'aria-label="Lihat detail ' + esc(title) + '"' }) + '</span></div>' +
       (value !== '' ? '<div class="bpmp-ov-main"><span class="bpmp-ov-value">' + value + '</span>' + (unit ? '<span class="bpmp-ov-unit">' + esc(unit) + '</span>' : '') + '</div>' : '') +
       (sub ? '<p class="bpmp-ov-sub">' + sub + '</p>' : '') + viz + '</section>';
   }
   function ovEmpty(title, tab, msg, cls) { return ovCard(title, tab, '', '', esc(msg), '', cls); }
+  function rupiah(n) {
+    if (n >= 1e9) return 'Rp ' + nfs(n / 1e9) + ' miliar';
+    if (n >= 1e6) return 'Rp ' + Math.round(n / 1e6) + ' juta';
+    return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+  }
   function miniRow(label, n, d) {
     return '<div class="bpmp-mini"><span class="bpmp-mini-label" title="' + esc(label) + '">' + esc(label) + '</span>' + sdProgress({ value: pct(n, d), label: label }) + '<span class="bpmp-mini-pct">' + P(n, d) + '</span></div>';
   }
-  function stackBar(parts, total, label) {
+  function stackBar(parts, total, label, counts) {
     var segs = parts.map(function (p) { var v = pct(p.n, total); return p.n ? '<span class="bpmp-seg ' + p.cls + '" style="flex:' + v + '" title="' + esc(p.label) + ': ' + p.n + '"></span>' : ''; }).join('');
-    var txt = parts.map(function (p) { return p.label + ' ' + P(p.n, total); }).join(', ');
-    return '<div class="bpmp-stack bpmp-stack-sm" role="img" aria-label="' + esc(label + ': ' + txt) + '">' + segs + '</div><p class="bpmp-ov-cap" aria-hidden="true">' + parts.map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + ' ' + P(p.n, total) + '</span>'; }).join('') + '</p>';
+    var val = function (p) { return counts ? p.n + ' satdik' : P(p.n, total); };
+    var txt = parts.map(function (p) { return p.label + ' ' + val(p); }).join(', ');
+    return '<div class="bpmp-stack bpmp-stack-sm" role="img" aria-label="' + esc(label + ': ' + txt) + '">' + segs + '</div><p class="bpmp-ov-cap" aria-hidden="true">' + parts.map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + ' ' + val(p) + '</span>'; }).join('') + '</p>';
   }
   function plist(items) {
     return '<ul class="bpmp-plist">' + items.map(function (t) { return '<li><span title="' + esc(t[0]) + '">' + esc(t[0]) + '</span><b>' + t[1] + '</b></li>'; }).join('') + '</ul>';
@@ -486,55 +487,87 @@
     return '<div class="bpmp-statrow">' + items.map(function (t) { return '<div><b>' + t[1] + '</b><span>' + esc(t[0]) + '</span></div>'; }).join('') + '</div>';
   }
   function ovTahap(cur, prev) {
-    if (!cur.N) return ovEmpty('Status SPMI', 'tahap', 'Belum ada satdik pada saringan ini.');
-    var cols = '<div class="bpmp-cols" role="img" aria-label="Satdik yang sudah melewati tiap tahap: ' + esc(TAHAPAN.map(function (n, k) { return n + ' ' + P(cur.stage[k], cur.N); }).join(', ')) + '">' +
-      TAHAPAN.map(function (n, k) { var p = Math.round(pct(cur.stage[k], cur.N)); return '<div class="bpmp-col"><span class="bpmp-col-v">' + p + '%</span><span class="bpmp-col-bar"><i style="height:' + p + '%"></i></span><span class="bpmp-col-l">' + (k + 1) + '. ' + esc(n) + '</span></div>'; }).join('') + '</div>';
-    var note = '';
-    if (cur.mats) {
-      var best = function (idx) { var b = 0; TAHAPAN.forEach(function (n, k) { if (cur.cmp[k][idx] > cur.cmp[b][idx]) b = k; }); return 'tahap ' + (b + 1) + ' (' + P(cur.cmp[b][idx], cur.mats) + ')'; };
-      note = '<p class="bpmp-ov-cap bpmp-ov-note">Penilaian diri vs bukti, paling sering di atas: ' + best(2) + '; di bawah: ' + best(0) + '; seimbang: ' + best(1) + '.</p>';
-    }
-    return ovCard('Status SPMI', 'tahap', P(cur.sc[8], cur.N), 'selesai satu siklus', '', cols + note, 'bpmp-span-7');
+    if (!cur.N) return ovEmpty('Status SPMI', 'tahap', 'Belum ada satdik pada saringan ini.', 'bpmp-span-6');
+    var rows = '<div class="bpmp-hbars" role="img" aria-label="Satdik yang sudah melewati tiap tahap: ' + esc(TAHAPAN.map(function (n, k) { return n + ' ' + P(cur.stage[k], cur.N); }).join(', ')) + '">' +
+      TAHAPAN.map(function (n, k) { var p = Math.round(pct(cur.stage[k], cur.N)); return '<div class="bpmp-hbar"><span class="bpmp-hbar-l" title="' + (k + 1) + '. ' + esc(n) + '">' + (k + 1) + '. ' + esc(n) + '</span><span class="bpmp-hbar-t"><i style="width:' + p + '%"></i></span><span class="bpmp-hbar-v">' + p + '%</span></div>'; }).join('') + '</div>';
+    return ovCard('Status SPMI', 'tahap', '', '', 'Satdik yang sudah melewati tiap tahap', rows, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {
     if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-5');
     var v = Math.round(cur.avg / 30 * 100);
     var ring = '<div class="bpmp-ring" role="img" aria-label="Skor kematangan rerata ' + esc(nfs(cur.avg)) + ' dari 30" style="--v:' + v + '"><span><b>' + nfs(cur.avg) + '</b>dari 30</span></div>';
     var lv = plist(LEVELS.map(function (l, k) { return [l, P(cur.dist[k], cur.mats)]; }));
-    var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub">' + deltaText(cur.avg, prev.avg) + ' dari ' + prevYear(S.year) + '</p>' : '';
-    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<div class="bpmp-ring-wrap">' + ring + '<div>' + delta + lv + '</div></div>', 'bpmp-span-5');
+    var dir = prev && prev.avg !== null ? Math.round((cur.avg - prev.avg) * 10) : 0;
+    var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub bpmp-trend' + (dir > 0 ? ' is-up' : dir < 0 ? ' is-down' : '') + '">' + (dir > 0 ? sdIcon('arrow-up') : dir < 0 ? sdIcon('arrow-down') : '') + '<span><span class="bpmp-trend-dir">' + deltaText(cur.avg, prev.avg) + '</span> dari ' + prevYear(S.year) + '</span></p>' : '';
+    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>', 'bpmp-span-5');
+  }
+  function ovSatdik(cur, set) {
+    if (!cur.N) return ovEmpty('Posisi satdik', 'tahap', 'Belum ada satdik pada saringan ini.', 'bpmp-span-6');
+    var split = function (st) { return [{ label: 'Belum mulai', n: st.sc[0], cls: 'st0' }, { label: 'Sedang berjalan', n: st.N - st.sc[0] - st.sc[8], cls: 'st5' }, { label: 'Selesai refleksi', n: st.sc[8], cls: 'st8' }]; };
+    var row = function (name, st, bold, sel) {
+      var ps = split(st);
+      return '<div class="bpmp-jrow' + (bold ? ' is-all' : '') + (sel ? ' is-sel' : '') + '"><span class="bpmp-jrow-l" title="' + esc(name) + '">' + esc(name) + '</span><span class="bpmp-stack bpmp-jrow-bar" role="img" aria-label="' + esc(name + ': ' + ps.map(function (p) { return p.label + ' ' + p.n + ' satdik'; }).join(', ')) + '">' +
+        ps.map(function (p) { return p.n ? '<span class="bpmp-seg ' + p.cls + '" style="flex:' + pct(p.n, st.N) + '" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik') + '"></span>' : ''; }).join('') + '</span><span class="bpmp-jrow-v">' + st.N + '</span></div>';
+    };
+    var mode = S.ovPos === 'jenjang' ? 'jenjang' : 'wilayah', rows = '';
+    if (mode === 'jenjang') {
+      var jj = JENJANG.map(function (jn) { var sub = set.filter(function (s) { return s.jenjang === jn; }); return sub.length ? { jn: jn, st: stats(S.year, sub) } : null; }).filter(Boolean);
+      rows = row('Semua', cur, true) + (jj.length > 1 ? jj.map(function (d) { return row(d.jn, d.st); }).join('') : '');
+    } else {
+      var base = SCHOOLS.filter(function (s) { return S.jenjang === 'all' || s.jenjang === S.jenjang; });
+      var kk = KAB.map(function (k) { var sub = base.filter(function (s) { return s.kab === k; }); return sub.length ? { k: k, st: stats(S.year, sub) } : null; }).filter(Boolean);
+      kk.sort(function (a, b) { return a.st.sc[8] / a.st.N - b.st.sc[8] / b.st.N || a.k.localeCompare(b.k); });
+      rows = (S.kab === 'all' ? row('Semua', cur, true) : '') + kk.map(function (d) { return row(d.k, d.st, false, S.kab === d.k); }).join('');
+    }
+    var toggle = '<div class="bpmp-pos-toggle" role="group" aria-label="Rincian posisi satdik">' + sdChip({ label: 'Per wilayah', pressed: mode === 'wilayah', onclick: "B.ovPos('wilayah')", attrs: 'id="ov-pos-wilayah"' }) + sdChip({ label: 'Per jenjang', pressed: mode === 'jenjang', onclick: "B.ovPos('jenjang')", attrs: 'id="ov-pos-jenjang"' }) + '</div>';
+    var legend = '<p class="bpmp-ov-cap" aria-hidden="true">' + split(cur).map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + ' ' + P(p.n, cur.N) + '</span>'; }).join('') + '</p>';
+    return ovCard('Posisi satdik', 'tahap', '', '', '', toggle + '<div class="bpmp-jrows">' + rows + '</div>' + legend, 'bpmp-span-6', "B.go('daftar',{})");
   }
   function ovKegiatan(cur) {
-    var a = cur.act, rktN = cur.rkt['Disetujui'] + cur.rkt['Menunggu persetujuan'] + cur.rkt['Perlu revisi'] + cur.rkt['Masih draf'];
-    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-5');
+    var a = cur.act;
+    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-7');
     var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
-    var fu = [{ label: 'Korektif', n: a.followC.Korektif, cls: 'fu0' }, { label: 'Pemeliharaan', n: a.followC.Pemeliharaan, cls: 'fu1' }, { label: 'Lainnya', n: a.followed - a.followC.Korektif - a.followC.Pemeliharaan, cls: 'fu2' }];
-    var stats3 = [['rencana disetujui', rktN ? P(cur.rkt['Disetujui'], rktN) : '-'], ['dengan anggaran', P(a.budget, a.acts)], ['ada bukti', P(a.ev, a.acts)]];
-    return ovCard('Kegiatan', 'kegiatan', a.acts, 'kegiatan dari ' + a.withActs + ' satdik', '', statRow(stats3) + (a.evaluated ? stackBar(ev, a.evaluated, 'Hasil evaluasi kegiatan') : '') + (a.followed ? stackBar(fu, a.followed, 'Jenis tindak lanjut') : ''), 'bpmp-span-5');
+    var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
+    var stats3 = [['kegiatan dari ' + a.withActs + ' satdik', String(a.acts)], ['kegiatan butuh anggaran', P(a.budget, a.acts)], ['total anggaran', rupiah(a.cost)]];
+    return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + (a.evaluated ? stackBar(ev, a.evaluated, 'Hasil evaluasi kegiatan') : '') + (a.followed ? stackBar(fu, a.followed, 'Jenis tindak lanjut') : ''), 'bpmp-span-7');
   }
   function ovProfil(cur) {
-    if (!cur.started) return ovEmpty('Profil mutu', 'profil', 'Belum ada satdik yang menetapkan prioritas.', 'bpmp-span-7');
+    if (!cur.started) return ovEmpty('Profil mutu', 'profil', 'Belum ada satdik yang menetapkan prioritas.', 'bpmp-span-8');
+    var indAll = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; });
+    var selInd = S.ovInd && cur.ind[S.ovInd] ? cur.ind[S.ovInd] : null;
+    var selDim = selInd ? selInd.dim : (S.ovDim && cur.dim[S.ovDim] ? S.ovDim : '');
+    if (!selInd && selDim) { selInd = indAll.filter(function (t) { return t.dim === selDim; }).sort(function (x, y) { return y.n - x.n || String(x.name).localeCompare(y.name); })[0] || null; }
+    var byN = function (x, y) { return y.n - x.n || String(x.name).localeCompare(y.name); };
+    var inds = indAll.filter(function (t) { return !selDim || t.dim === selDim; }).sort(byN);
+    var roots = Object.keys(cur.roots).map(function (k) { return cur.roots[k]; }).filter(function (r) {
+      return selInd ? r.indId === selInd.id : !selDim || (cur.ind[r.indId] && cur.ind[r.indId].dim === selDim);
+    }).sort(byN);
     var topD = DIMS.slice().sort(function (x, y) { return (cur.dim[y] || 0) - (cur.dim[x] || 0); });
-    var topI = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 3);
-    var topR = Object.keys(cur.roots).map(function (k) { return cur.roots[k]; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 3);
-    var gaps = Object.keys(cur.kur).map(function (id) { return { id: id, n: cur.kur[id].kN - cur.kur[id].both }; }).filter(function (g) { return g.n > 0; }).sort(function (x, y) { return y.n - x.n; });
-    var gapNote = '';
-    if (gaps.length) {
-      var nm = (POOL.filter(function (p) { return p.id === gaps[0].id; })[0] || { name: gaps[0].id }).name, t = 'Kurang tak dipilih terbanyak: ' + nm + ' (' + gaps[0].n + ' satdik)';
-      gapNote = '<p class="bpmp-ov-cap bpmp-ov-note bpmp-ov-line" title="' + esc(t) + '">' + esc(t) + '</p>';
-    }
-    var col = function (h, big, unit, items) { return '<div class="bpmp-pcol"><span class="bpmp-pcol-h">' + esc(h) + '</span><span class="bpmp-pcol-big">' + big + '<small>' + esc(unit) + '</small></span>' + plist(items) + '</div>'; };
+    var list = function (rows, kind) {
+      return '<ul class="bpmp-plist bpmp-plist-bars">' + rows.map(function (t) {
+        var pc = Math.round(pct(t.n, cur.started));
+        var inner = '<span class="bpmp-pitem-top"><span class="bpmp-pitem-l" title="' + esc(t.label) + '">' + esc(t.label) + '</span><b>' + pc + '%</b>' + (t.pick ? sdIcon('chevron-right') : '') + '</span>';
+        if (!t.pick) return '<li><div class="bpmp-pitem is-static">' + inner + '</div></li>';
+        return '<li><button type="button" class="bpmp-pitem' + (t.on ? ' is-on' : '') + '" id="ov-' + kind + '-' + t.i + '" aria-pressed="' + (t.on ? 'true' : 'false') + '" onclick="B.ovPick(\'' + kind + '\',\'' + esc(t.pick) + '\')">' + inner + '</button></li>';
+      }).join('') + '</ul>';
+    };
+    var more = function (n, goto, label) { return n > 3 ? sdBtn('Lihat lainnya', { variant: 'quiet', size: 'sm', className: 'bpmp-more', onclick: goto, attrs: 'aria-label="Lihat lainnya: ' + esc(label) + '"' }) : ''; };
+    var col = function (step, big, unit, rows, kind, dep, moreHtml) { return '<div class="bpmp-pcol' + (dep ? ' is-dep' : '') + '"><span class="bpmp-pcol-big"><small>' + esc(unit.charAt(0).toUpperCase() + unit.slice(1)) + '</small>' + '<b class="bpmp-pcol-n" aria-label="' + big + ' ' + esc(unit) + '">' + big + '</b></span>' + list(rows, kind) + (moreHtml || '') + '</div>'; };
+    var dimRows = topD.map(function (d, i) { return { label: d.replace('Mutu ', ''), n: cur.dim[d] || 0, pick: d, on: selDim === d, i: i }; });
+    var indRows = inds.slice(0, 3).map(function (t, i) { return { label: t.name, n: t.n, pick: t.id, on: !!selInd && selInd.id === t.id, i: i }; });
+    var rootRows = roots.slice(0, 3).map(function (t) { return { label: t.name, n: t.n }; });
+    var reset = selDim ? sdBtn('Atur ulang', { variant: 'quiet', size: 'sm', onclick: 'B.ovPick()' }) : '';
     var body = '<div class="bpmp-pcols">' +
-      col('Dimensi', DIMS.filter(function (d) { return cur.dim[d] > 0; }).length, 'dari ' + DIMS.length + ' dipilih', DIMS.map(function (d) { return [d.replace('Mutu ', ''), P(cur.dim[d] || 0, cur.started)]; })) +
-      col('Indikator', Object.keys(cur.ind).length, 'dipilih', topI.map(function (t) { return [t.name, P(t.n, cur.started)]; }).concat([['Tulis sendiri', P(cur.free.ind, cur.free.indAll)]])) +
-      col('Akar masalah', Object.keys(cur.roots).length, 'dipilih', topR.map(function (t) { return [t.name, P(t.n, cur.started)]; }).concat([['Tulis sendiri', P(cur.free.root, cur.free.rootAll)]])) + '</div>' + gapNote;
-    return ovCard('Profil mutu', 'profil', '', '', '', body, 'bpmp-span-7');
+      col(1, DIMS.filter(function (d) { return cur.dim[d] > 0; }).length, 'dimensi', dimRows, 'dim') +
+      col(2, inds.length, 'indikator', indRows, 'ind', selDim ? selDim.replace('Mutu ', '') : '', more(inds.length, "B.go('analisis',{tab:'profil',ptab:'pilihan'})", 'indikator')) +
+      col(3, roots.length, 'akar masalah', rootRows, 'root', selInd ? selInd.name : selDim ? selDim.replace('Mutu ', '') : '', more(roots.length, "B.go('analisis',{tab:'profil',ptab:'pilihan',rootInd:'" + (selInd ? selInd.id : 'all') + "'})", 'akar masalah')) + '</div>';
+    return ovCard('Profil mutu', 'profil', '', '', '', body, 'bpmp-span-8', '', reset);
   }
   function ringkasan() {
     var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null;
     return titleBanner('Ringkasan', 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda.', '') +
-      '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-compact">' + attentionPanel(cur, set) + '</div><div class="bpmp-ov">' +
-      ovTahap(cur, prev) + ovRefleksi(cur, prev) + ovKegiatan(cur) + ovProfil(cur) + '</div></main>';
+      '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-ov">' +
+      ovProfil(cur) + '<div class="bpmp-compact bpmp-span-4">' + attentionPanel(cur, set) + '</div>' + ovSatdik(cur, set) + ovTahap(cur, prev) + ovKegiatan(cur) + ovRefleksi(cur, prev) + '</div></main>';
   }
   var ANALISIS = { status: 'Status SPMI', kegiatan: 'Kegiatan', matang: 'Kematangan budaya mutu', profil: 'Profil mutu' };
   function analisis() {
@@ -1103,7 +1136,7 @@
     setWil: function (v) { S.wil = v; if (v === 'nasional') S.prov = 'all'; if (v !== 'kab') S.kab = 'all'; S.pg = 1; render(false); },
     setProv: function (v) { S.prov = v; S.kab = 'all'; S.pg = 1; render(false); },
     setRole: function (v) { S.role = v === 'pusat' ? 'pusat' : 'bpmp'; try { localStorage.setItem('bpmp-role', S.role); } catch (e) { /* abaikan */ } wilDefaults(); S.pg = 1; render(false); },
-    reset: function () { wilDefaults(); S.jenjang = 'all'; S.q = ''; S.inact = false; S.gap = ''; S.gapSrc = 'all'; S.gapDim = 'all'; S.pg = 1; render(false); },
+    reset: function () { S.ovDim = ''; S.ovInd = ''; wilDefaults(); S.jenjang = 'all'; S.q = ''; S.inact = false; S.gap = ''; S.gapSrc = 'all'; S.gapDim = 'all'; S.pg = 1; render(false); },
     page: function (d) { S.pg += d; var box = document.getElementById('bpmp-list'); box.innerHTML = listTable(); var top = box.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo(0, Math.min(window.scrollY, top)); },
     gs: gsRender,
     gsPick: function (id) { B.open(id); },
@@ -1117,6 +1150,13 @@
     clearGap: function () { S.gap = ''; S.pg = 1; render(false); },
     toggleFilter: function () { try { localStorage.setItem('bpmp-filter-open', filterOpen() ? '0' : '1'); } catch (e) { /* abaikan */ } render(false); },
     toggleTrend: function () { S.trend = !S.trend; render(false); },
+    ovPos: function (v) { S.ovPos = v === 'jenjang' ? 'jenjang' : 'wilayah'; render(false); },
+    ovPick: function (kind, val) {
+      if (!kind) { S.ovDim = ''; S.ovInd = ''; }
+      else if (kind === 'dim') { S.ovDim = S.ovDim === val && !S.ovInd ? '' : val; S.ovInd = ''; }
+      else if (kind === 'ind') { S.ovInd = S.ovInd === val ? '' : val; }
+      render(false);
+    },
     toggleInact: function () { S.inact = !S.inact; S.pg = 1; render(false); },
     download: download,
     downloadList: downloadList,
