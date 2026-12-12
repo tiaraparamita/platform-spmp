@@ -240,6 +240,20 @@
   border-color: var(--sd-blue-50);
   box-shadow: 0 0 0 2px var(--sd-interactive-focused);
 }
+/* Ukuran Select mengikuti Button: lg (bawaan) = tinggi baris + 24, md = tinggi baris + 16, sm = 28 */
+.sd-select-md select {
+  height: calc(var(--sd-text-body-line) + 16px);
+  padding: 7px 40px 7px 16px;
+}
+.sd-select-sm select {
+  height: 28px;
+  padding: 3px 32px 3px 8px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+.sd-select-sm .sd-icon {
+  right: 4px;
+}
 .sd-select .sd-icon {
   position: absolute;
   right: 12px;
@@ -818,3 +832,178 @@
 .sd-accordion-card > .sd-accordion-head:hover{background:var(--sd-gray-0)}
 .sd-accordion-card .sd-accordion-title{font-size:var(--sd-text-headingsmall-size);line-height:var(--sd-text-headingsmall-line);font-weight:600;color:var(--sd-gray-90)}
 .sd-accordion-card > .sd-accordion-body{padding:0 16px 16px;font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line);color:var(--sd-gray-90)}
+
+/* Vertical Navigation (menu samping Seragam): 300px, item 48px, maksimal dua tingkat */
+.sd-vnav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 300px;
+  min-width: 300px;
+  background: var(--sd-white);
+  color: var(--sd-gray-90);
+  box-shadow: var(--sd-elevation-01);
+}
+.sd-vnav-dark {
+  background: var(--sd-surface-dark-blue);
+  color: var(--sd-white);
+}
+.sd-vnav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sd-vnav .sd-vnav-list {
+  padding: 20px 12px;
+}
+.sd-vnav .sd-vnav-extra {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: auto;
+  border-top: 1px solid var(--sd-modal-footer-border);
+}
+.sd-vnav-dark .sd-vnav-extra {
+  border-top-color: var(--sd-blue-90);
+}
+.sd-vnav .sd-vnav-sub {
+  gap: 8px;
+  margin: 12px 0 0 36px;
+}
+.sd-vnav .sd-vnav-sub[hidden] {
+  display: none;
+}
+.sd-vnav .sd-vnav-row {
+  display: flex;
+  align-items: flex-start;
+  height: auto;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--sd-radius-lg);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+.sd-vnav-row > span:not(.sd-vnav-chev) {
+  flex: 1;
+  min-width: 0;
+}
+.sd-vnav .sd-icon {
+  width: 24px;
+  height: 24px;
+}
+.sd-vnav-chev {
+  display: flex;
+  margin-left: auto;
+}
+.sd-vnav-row:hover {
+  background: var(--sd-gray-5);
+}
+.sd-vnav-dark .sd-vnav-row:hover,
+.sd-vnav-dark .sd-vnav-row.is-active {
+  background: color-mix(in srgb, var(--sd-white) 10%, transparent);
+}
+.sd-vnav-row.is-active {
+  background: var(--sd-blue-5);
+  color: var(--sd-blue-70);
+  font-weight: 600;
+}
+.sd-vnav-row:focus-visible {
+  outline: 2px solid var(--sd-blue-50);
+  outline-offset: -2px;
+  border-radius: var(--sd-radius-sm);
+}
+.sd-vnav-dark .sd-vnav-row.is-active {
+  color: var(--sd-white);
+}
+.sd-vnav-dark .sd-vnav-row:focus-visible {
+  outline-color: var(--sd-white);
+}
+
+/* Switch: 50x28, radius penuh, handle putih 24px. Aktif blue-70; mati putih dengan garis. */
+.sd-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: var(--sd-text-body-size);
+  line-height: var(--sd-text-body-line);
+  color: var(--sd-gray-90);
+}
+.sd-switch.is-disabled {
+  cursor: not-allowed;
+  color: var(--sd-gray-50);
+}
+.sd-switch-box {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 28px;
+}
+.sd-switch-box input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.sd-switch-base {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--sd-modal-footer-border);
+  border-radius: 100px;
+  background: var(--sd-white);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.sd-switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--sd-white);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--sd-gray-100) 15%, transparent);
+  pointer-events: none;
+  transition: transform 0.12s;
+}
+.sd-switch input:checked ~ .sd-switch-base {
+  border-color: var(--sd-blue-70);
+  background: var(--sd-blue-70);
+}
+.sd-switch input:checked ~ .sd-switch-handle {
+  transform: translateX(22px);
+}
+.sd-switch input:focus-visible ~ .sd-switch-base {
+  box-shadow: 0 0 0 2px var(--sd-white), 0 0 0 4px var(--sd-interactive-focused);
+}
+.sd-switch input:disabled ~ .sd-switch-base {
+  background: var(--sd-modal-footer-border);
+}
+
+.sd-vnav .sd-vnav-slot {
+  padding: 16px 24px;
+  border-top: 1px solid var(--sd-modal-footer-border);
+}
+.sd-vnav-dark .sd-vnav-slot {
+  border-top-color: var(--sd-blue-90);
+}
+
+.sd-select select:disabled {
+  background: var(--sd-gray-5);
+  color: var(--sd-text-subdued);
+  cursor: not-allowed;
+}

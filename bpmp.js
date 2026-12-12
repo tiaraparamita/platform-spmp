@@ -20,6 +20,8 @@
   var DIMS = ['Mutu Lulusan', 'Mutu Pembelajaran', 'Mutu Pendidik & Tenaga Kependidikan', 'Mutu Manajemen'];
   var KAB = ['Kota Bandung', 'Kab. Bogor', 'Kab. Garut', 'Kota Cirebon', 'Kab. Sukabumi'];
   var JENJANG = ['SD', 'SMP', 'SMA', 'SMK'];
+  /* Prototipe: hanya Jawa Barat yang punya data contoh; provinsi lain menampilkan keadaan kosong. */
+  var PROV = ['Jawa Barat', 'Jawa Tengah', 'Jawa Timur'], OWN_PROV = 'Jawa Barat';
   var PAGE_SIZE = 10;
 
   /* Indikator mengikuti referensi-indikator.json; bobot membuat sebagian indikator lebih sering dipilih. */
@@ -156,7 +158,7 @@
       } while (usedNames[name] && tries < 30);
       usedNames[name] = 1;
       var e = clamp(0.55 + gauss() * 0.28, 0, 1), q = clamp(1.9 + gauss() * 0.65, 0.3, 3.3);
-      var sc = { id: 's' + (i + 1), name: name, jenjang: jenjang, kab: pick(KAB), npsn: '3026' + String(i + 1).padStart(4, '0'), years: {} };
+      var sc = { id: 's' + (i + 1), name: name, jenjang: jenjang, kab: pick(KAB), prov: OWN_PROV, npsn: '3026' + String(i + 1).padStart(4, '0'), years: {} };
       var prevInds = null;
       YEARS.forEach(function (y, yi) {
         var d;
@@ -215,10 +217,15 @@
   })();
 
   /* ---------- Agregasi ---------- */
-  var S = { view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  function roleStored() { try { return localStorage.getItem('bpmp-role') === 'pusat' ? 'pusat' : 'bpmp'; } catch (e) { return 'bpmp'; } }
+  var S = { view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  var YEAR0 = S.year;
+  function isPusat() { return S.role === 'pusat'; }
+  function wilDefaults() { S.wil = isPusat() ? 'nasional' : 'prov'; S.prov = isPusat() ? 'all' : OWN_PROV; S.kab = 'all'; }
+  wilDefaults();
 
   function filtered() {
-    return SCHOOLS.filter(function (s) { return (S.kab === 'all' || s.kab === S.kab) && (S.jenjang === 'all' || s.jenjang === S.jenjang); });
+    return SCHOOLS.filter(function (s) { return (S.prov === 'all' || s.prov === S.prov) && (S.kab === 'all' || s.kab === S.kab) && (S.jenjang === 'all' || s.jenjang === S.jenjang); });
   }
   function stats(year, set) {
     var N = set.length, st = { N: N, stage: [0, 0, 0, 0, 0, 0, 0], started: 0, notStarted: 0 };
@@ -301,6 +308,7 @@
   }
   var pct = function (n, d) { return d ? n / d * 100 : 0; };
   var P = function (n, d) { return Math.round(pct(n, d)) + '%'; };
+  var nfs = function (n) { return Number(n).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   var nf = function (n) { return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 1 }); };
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   function deltaText(cur, prev, unit) {
@@ -312,33 +320,86 @@
   function yLabel(y) { return y + (y === CURRENT ? ' (berjalan)' : ''); }
 
   /* ---------- Potongan tampilan ---------- */
+  function filterOpen() { try { return localStorage.getItem('bpmp-filter-open') !== '0'; } catch (e) { return true; } }
+  function activeFilters() { return (S.year !== YEAR0 ? 1 : 0) + (isPusat() && S.prov !== 'all' ? 1 : 0) + (S.kab !== 'all' ? 1 : 0) + (S.jenjang !== 'all' ? 1 : 0); }
+  function hasFilters() { return S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar'; }
+  function protoVisible() { try { return localStorage.getItem('proto-bar-visible') !== '0'; } catch (e) { return true; } }
   function navbar() {
-    return '<header class="platform-navbar"><details class="navbar-identity"><summary><span class="emblem" aria-hidden="true"><img src="assets/nav/logo-kemendikbud.png" alt=""></span>' +
-      '<span class="navbar-brand-copy"><b>Platform SPMP</b><span>BPMP Provinsi Jawa Barat</span></span>' +
-      '<img class="navbar-chevron" src="assets/nav/arrow-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>' +
-      '<div class="navbar-dropdown"><b>BPMP Provinsi Jawa Barat</b><p>Balai Penjaminan Mutu Pendidikan</p><span>Peran pemantau, hanya baca</span></div></details>' +
-      '<nav aria-label="Navigasi utama">' +
+    return '<header class="platform-navbar"><div class="navbar-identity"><div class="navbar-identity-row"><span class="emblem" aria-hidden="true"><img src="assets/nav/logo-kemendikbud.png" alt=""></span>' +
+      '<span class="navbar-brand-copy"><b>Dashboard SPMP</b><span>' + esc(orgName()) + '</span></span></div></div>' +
+      mainNav() + globalSearch() +
+      '<details class="navbar-account"><summary aria-label="Menu akun"><span class="avatar">' + (isPusat() ? 'AP' : 'BP') + '</span><img class="navbar-chevron" src="assets/nav/arrow-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>' +
+      '<div class="navbar-dropdown"><b>' + (isPusat() ? 'Akun admin pusat' : 'Akun pemantau BPMP') + '</b><p>' + esc(orgName()) + '</p><span>Peran pemantau, hanya baca</span>' + sdBtn('Istilah', { variant: 'quiet', leadingIcon: 'help', onclick: "B.go('istilah')", className: 'bpmp-menu-link' }) + '<div class="bpmp-proto-toggle">' + sdSelect({ label: 'Peran (prototipe)', id: 'f-role', size: 'sm', options: [{ value: 'bpmp', label: 'BPMP Prov. Jawa Barat' }, { value: 'pusat', label: 'Admin pusat' }], value: S.role, onchange: 'B.setRole(this.value)' }) + '<div class="bpmp-proto-gap"></div>' + sdSwitch({ label: 'Tampilkan kontrol prototipe', id: 'f-proto', checked: protoVisible(), onchange: 'ProtoBar.set(this.checked)' }) + '</div></div></details></header>';
+  }
+  function orgName() { return isPusat() ? 'Admin Pusat' : 'BPMP Prov. ' + OWN_PROV; }
+  function globalSearch() {
+    return '<div class="bpmp-gsearch" role="search"><span class="bpmp-gsearch-box">' + sdIcon('search') +
+      '<input id="f-gs" type="search" class="bpmp-gsearch-input" placeholder="Cari satdik, nama atau NPSN" aria-label="Cari satdik berdasarkan nama atau NPSN" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gs-list" aria-autocomplete="list" oninput="B.gs(this.value)" onkeydown="B.gsKey(event)"></span>' +
+      '<ul id="gs-list" class="bpmp-gsearch-list" role="listbox" aria-label="Hasil pencarian satdik" hidden></ul></div>';
+  }
+  function gsMatches(q) {
+    q = q.trim().toLowerCase();
+    if (q.length < 2) return null;
+    return SCHOOLS.filter(function (s) { return s.name.toLowerCase().indexOf(q) >= 0 || s.npsn.indexOf(q) >= 0; });
+  }
+  function gsRender(v) {
+    var list = document.getElementById('gs-list'), inp = document.getElementById('f-gs');
+    if (!list || !inp) return;
+    var m = gsMatches(v);
+    if (!m) { list.hidden = true; inp.setAttribute('aria-expanded', 'false'); list.innerHTML = ''; return; }
+    list.innerHTML = m.length ? m.slice(0, 6).map(function (s, i) {
+      return '<li role="presentation"><button type="button" role="option" id="gs-o' + i + '" class="bpmp-gsearch-item" onclick="B.gsPick(\'' + s.id + '\')"><b>' + esc(s.name) + '</b><span>NPSN ' + esc(s.npsn) + ', ' + esc(s.jenjang) + ', ' + esc(s.kab) + '</span></button></li>';
+    }).join('') + (m.length > 6 ? '<li class="bpmp-gsearch-more">' + (m.length - 6) + ' satdik lain. Persempit kata kunci atau buka Daftar Satdik.</li>' : '') : '<li class="bpmp-gsearch-more">Satdik tidak ditemukan. Periksa penulisan nama atau NPSN.</li>';
+    list.hidden = false; inp.setAttribute('aria-expanded', 'true');
+  }
+  function mainNav() {
+    return '<nav aria-label="Navigasi utama">' +
       sdNavItem({ label: 'Ringkasan', active: S.view === 'ringkasan', onclick: "B.go('ringkasan')" }) +
-      sdNavItem({ label: 'Daftar Satdik', active: S.view === 'daftar' || S.view === 'detail', current: S.view === 'daftar', onclick: "B.go('daftar')" }) +
-      '</nav>' +
-      '<details class="navbar-account"><summary aria-label="Menu akun BPMP"><span class="avatar">BP</span><img class="navbar-chevron" src="assets/nav/arrow-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>' +
-      '<div class="navbar-dropdown"><b>Akun pemantau BPMP</b><p>BPMP Provinsi Jawa Barat</p><span>Prototipe demonstrasi</span></div></details></header>';
+      sdNavItem({ label: 'Analisis mutu', active: S.view === 'analisis', onclick: "B.go('analisis')" }) +
+      sdNavItem({ label: 'Daftar Satdik', active: S.view === 'daftar' || S.view === 'detail', current: S.view === 'daftar', onclick: "B.go('daftar')" }) + '</nav>';
+  }
+  function sidePanel() {
+    if (!hasFilters()) return '';
+    if (filterOpen()) return '<aside class="bpmp-side"><div class="bpmp-filter-panel">' + filters(true) + '</div></aside>';
+    var n = activeFilters();
+    return '<aside class="bpmp-side"><div class="bpmp-filter-panel is-min">' + sdBtn('Tampilkan saringan' + (n ? ', ' + n + ' aktif' : ''), { variant: 'quiet', size: 'md', icon: 'filter-list', onclick: 'B.toggleFilter()', id: 'f-side-toggle', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' }) + (n ? '<span class="bpmp-filter-badge" aria-hidden="true">' + n + '</span>' : '') + '</div></aside>';
   }
   function titleBanner(title, desc, context, crumbs) {
     return '<section class="page-title-banner' + (crumbs ? ' has-breadcrumb' : '') + '" aria-label="Judul halaman"><div class="page-title-inner">' + (crumbs || '') +
       (context ? '<p class="page-title-context">' + esc(context) + '</p>' : '') +
-      '<div class="page-title-row"><h1 id="bpmp-title" tabindex="-1">' + esc(title) + '</h1></div><p class="page-title-description">' + esc(desc) + '</p></div></section>';
+      '<div class="page-title-row"><h1 id="bpmp-title" tabindex="-1">' + esc(title) + '</h1></div>' + (hasFilters() ? activeChips() : '') + '</div></section>';
   }
   function opts(list, all) {
     return [{ value: 'all', label: all }].concat(list.map(function (v) { return { value: v, label: v }; }));
   }
+  function wilayahFilters() {
+    var lv = isPusat() ? [['nasional', 'Nasional'], ['prov', 'Provinsi'], ['kab', 'Kabupaten/Kota']] : [['prov', 'Seluruh ' + OWN_PROV], ['kab', 'Kabupaten/kota']];
+    var out = sdSelect({ label: 'Wilayah', id: 'f-wil', size: 'md', options: lv.map(function (x) { return { value: x[0], label: x[1] }; }), value: S.wil, onchange: 'B.setWil(this.value)' });
+    if (isPusat() && S.wil !== 'nasional') out += sdSelect({ label: 'Provinsi', id: 'f-prov', size: 'md', options: opts(PROV, 'Semua provinsi'), value: S.prov, onchange: 'B.setProv(this.value)' });
+    if (S.wil === 'kab') {
+      var ok = S.prov === OWN_PROV;
+      out += sdSelect({ label: 'Kabupaten/kota', id: 'f-kab', size: 'md', disabled: !ok, options: ok ? opts(KAB, 'Semua kabupaten/kota') : [{ value: 'all', label: 'Semua kabupaten/kota' }], value: S.kab, onchange: "B.set('kab',this.value)" });
+      if (!ok) out += '<p class="bpmp-filter-hint">' + (S.prov === 'all' ? 'Pilih provinsi lebih dulu.' : 'Contoh data kabupaten/kota belum tersedia untuk provinsi ini.') + '</p>';
+    }
+    return out;
+  }
+  function wilLabel() {
+    if (S.kab !== 'all') return S.kab;
+    if (S.prov !== 'all') return 'Prov. ' + S.prov;
+    return isPusat() ? 'Nasional' : 'Seluruh ' + OWN_PROV;
+  }
+  function activeChips() {
+    var items = ['Tahun ajaran ' + yLabel(S.year), wilLabel()];
+    items.push(S.jenjang === 'all' ? 'Semua jenjang' : 'Jenjang ' + S.jenjang);
+    return '<p class="bpmp-active" aria-label="Saringan aktif">' + items.map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(', ') + (filterOpen() ? '' : sdBtn('Ubah', { variant: 'quiet', size: 'sm', onclick: 'B.toggleFilter()', className: 'bpmp-active-link', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' })) + '</p>';
+  }
   function filters(showYear) {
     var n = filtered().length;
-    return '<div class="bpmp-filters" role="group" aria-label="Saring data">' +
-      (showYear ? sdSelect({ label: 'Tahun ajaran', id: 'f-year', options: YEARS.map(function (y) { return { value: y, label: yLabel(y) }; }), value: S.year, onchange: "B.set('year',this.value)" }) : '') +
-      sdSelect({ label: 'Kabupaten/kota', id: 'f-kab', options: opts(KAB, 'Semua kabupaten/kota'), value: S.kab, onchange: "B.set('kab',this.value)" }) +
-      sdSelect({ label: 'Jenjang', id: 'f-jenjang', options: opts(JENJANG, 'Semua jenjang'), value: S.jenjang, onchange: "B.set('jenjang',this.value)" }) +
-      '<div class="bpmp-filters-end"><span class="bpmp-count" aria-live="polite"><b>' + n + '</b> satdik</span>' + sdBtn('Atur ulang', { variant: 'quiet', onclick: 'B.reset()' }) + '</div></div>';
+    return '<div class="bpmp-filters" id="bpmp-filters" role="group" aria-label="Saring data"><div class="bpmp-filters-head"><span class="bpmp-filters-title" aria-hidden="true">Saringan</span>' + sdBtn('Sembunyikan saringan', { variant: 'quiet', size: 'sm', icon: 'chevron-left', onclick: 'B.toggleFilter()', id: 'f-side-toggle', attrs: 'aria-expanded="true" aria-controls="bpmp-filters"' }) + '</div>' +
+      (showYear ? sdSelect({ label: 'Tahun ajaran', id: 'f-year', size: 'md', options: YEARS.map(function (y) { return { value: y, label: yLabel(y) }; }), value: S.year, onchange: "B.set('year',this.value)" }) : '') +
+      wilayahFilters() +
+      sdSelect({ label: 'Jenjang', id: 'f-jenjang', size: 'md', options: opts(JENJANG, 'Semua jenjang'), value: S.jenjang, onchange: "B.set('jenjang',this.value)" }) +
+      '<div class="bpmp-side-foot"><span class="bpmp-count" aria-live="polite"><b>' + n + '</b> satdik</span>' + sdBtn('Atur ulang', { variant: 'quiet', onclick: 'B.reset()' }) + '</div></div>';
   }
   function tile(label, value, unit, sub) {
     return '<div class="bpmp-tile"><span class="bpmp-tile-label">' + esc(label) + '</span><span class="bpmp-tile-value">' + value + (unit ? '<span class="bpmp-tile-unit">' + esc(unit) + '</span>' : '') + '</span><span class="bpmp-tile-sub">' + sub + '</span></div>';
@@ -382,63 +443,136 @@
     if (cur.sc[0] > 0) items.push(attnItem(cur.sc[0], 'satdik belum memulai siklus', P(cur.sc[0], N) + ' dari ' + N + ' satdik, belum membuka tahap pertama', base + ",sort:'progres-asc'})", 'satdik belum memulai siklus'));
     if (isCur && cur.inactN > 0) items.push(attnItem(cur.inactN, 'satdik tanpa aktivitas 2 bulan atau lebih', 'Sudah memulai tetapi berhenti di tengah siklus', "B.go('daftar',{listTab:'progres',gap:'',inact:true,sort:'butuh'})", 'satdik tanpa aktivitas 2 bulan atau lebih'));
     var gapN2 = set.filter(function (x) { var r = x.years[S.year]; return r.inds.length > 0 && gapN(x) > 0; }).length;
-    if (gapN2 > 0) items.push(attnItem(gapN2, 'satdik belum memilih indikator Kurang', 'Ada indikator berkategori Kurang di Rapor Pendidikan yang tidak dipilih jadi prioritas', base + ",sort:'kurang'})", 'satdik belum memilih indikator Kurang'));
+    if (gapN2 > 0) items.push(attnItem(gapN2, 'satdik belum memilih indikator Kurang', (gapN2 / N >= 0.8 ? 'Hampir semua satdik. Urutkan daftar menurut jumlah indikator Kurang yang tidak dipilih untuk menentukan yang didahulukan' : 'Ada indikator berkategori Kurang di Rapor Pendidikan yang tidak dipilih jadi prioritas'), base + ",sort:'kurang'})", 'satdik belum memilih indikator Kurang'));
     if (!isCur && cur.N - cur.stage[6] > 0) items.push(attnItem(cur.N - cur.stage[6], 'satdik belum mengirim refleksi mutu', 'Siklus ' + S.year + ' belum sampai tahap terakhir', base + ",sort:'progres-asc'})", 'satdik belum mengirim refleksi mutu'));
     if (S.kab === 'all') {
-      var bs = SCHOOLS.filter(function (x) { return S.jenjang === 'all' || x.jenjang === S.jenjang; }), low = null;
-      KAB.forEach(function (k) { var st = stats(S.year, bs.filter(function (x) { return x.kab === k; })); if (st.N && (!low || st.stage[0] / st.N < low.r)) low = { k: k, r: st.stage[0] / st.N, n: st.stage[0], N: st.N }; });
-      if (low && cur.N && low.r < cur.stage[0] / cur.N - 0.1) items.push(attnItem(esc(low.k), 'wilayah tertinggal dalam menetapkan prioritas', P(low.n, low.N) + ' dari ' + low.N + ' satdik sudah menetapkan prioritas', "B.go('daftar',{listTab:'progres',inact:false,gap:'',sort:'butuh',kab:'" + low.k + "'})", 'satdik di ' + low.k));
+      var bs = SCHOOLS.filter(function (x) { return S.jenjang === 'all' || x.jenjang === S.jenjang; });
+      var regs = KAB.map(function (k) { return { k: k, st: stats(S.year, bs.filter(function (x) { return x.kab === k; })) }; }).filter(function (d) { return d.st.N; });
+      regs.sort(function (a, b) { return a.st.stage[6] / a.st.N - b.st.stage[6] / b.st.N || a.k.localeCompare(b.k); });
+      if (regs.length > 2) items.push(attnItem(P(regs[0].st.stage[6], regs[0].st.N), 'satdik menyelesaikan siklus di ' + regs[0].k + ', terendah', regs[0].st.stage[6] + ' dari ' + regs[0].st.N + ' satdik, wilayah dengan penyelesaian siklus terendah', "B.go('daftar',{listTab:'progres',inact:false,gap:'',sort:'butuh',kab:'" + regs[0].k + "'})", 'satdik di ' + regs[0].k));
     }
     var body = items.length ? '<div class="bpmp-attn">' + items.join('') + '</div>' : sdBanner({ tone: 'info', title: 'Tidak ada yang perlu perhatian khusus', children: '<p>Pada saringan ini semua satdik sudah memulai dan tidak ada yang berhenti.</p>' });
-    return panel('Perlu perhatian', 'Titik awal untuk menentukan satdik yang didampingi. Datanya untuk pembinaan, bukan untuk menilai satuan pendidikan.', body);
+    return panel('Perlu perhatian', 'Titik awal menentukan satdik yang didampingi, bukan untuk menilai satuan pendidikan.', body);
   }
-  function glossary() {
+  function istilah() {
     var rows = [['Satdik', 'Satuan pendidikan, yaitu sekolah yang dipantau.'], ['Prioritas', 'Indikator yang dipilih satdik untuk dibenahi pada satu siklus.'], ['Kurang', 'Kategori capaian terendah sebuah indikator di Rapor Pendidikan.'],
       ['Tanpa aktivitas', 'Tidak ada isian atau perubahan selama ' + INACTIVE_DAYS + ' hari terakhir, pada satdik yang sudah memulai dan belum selesai.'], ['Refleksi mutu', 'Tahap akhir siklus: satdik menilai tiap tahapan budaya mutu, lalu mengirimnya.'],
       ['Skor kematangan', 'Jumlah tingkat (1 sampai 5) dari 6 tahapan, sehingga berkisar 6 sampai 30. Batas kategori: 6, 12, 18, 24, 30.'], ['Jenis tindak lanjut', 'Korektif, Preventif, Pemeliharaan, dan Peningkatan.']];
-    return '<div class="bpmp-glossary">' + sdAccordion({ id: 'istilah', title: 'Istilah di dashboard ini', body: sdTable({ caption: 'Daftar istilah', columns: [{ label: 'Istilah' }, { label: 'Artinya' }], rows: rows.map(function (r) { return ['<b>' + esc(r[0]) + '</b>', esc(r[1])]; }), className: 'bpmp-table' }) }) + '</div>';
+    return titleBanner('Istilah', 'Arti istilah yang dipakai di dashboard ini.', '') +
+      '<main class="wrap page-bpmp is-hang">' + panel('Istilah di dashboard ini', '', sdTable({ caption: 'Daftar istilah', columns: [{ label: 'Istilah' }, { label: 'Artinya' }], rows: rows.map(function (r) { return ['<b>' + esc(r[0]) + '</b>', esc(r[1])]; }), className: 'bpmp-table' })) + '</main>';
+  }
+  /* Ringkasan: cuplikan tiap menu, masing-masing menautkan ke halaman lengkapnya. */
+  var OV_LINK = { profil: 'profil', dimensi: 'profil', indikator: 'profil', akar: 'profil', tahap: 'status', kegiatan: 'kegiatan', refleksi: 'matang' };
+  function ovCard(title, key, value, unit, sub, viz, cls) {
+    var go = "B.go('analisis',{tab:'" + OV_LINK[key] + "'" + (OV_LINK[key] === 'profil' ? ",ptab:'pilihan'" : '') + "})";
+    return '<section class="bpmp-ov-card' + (cls ? ' ' + cls : '') + '"><div class="bpmp-ov-head"><h2>' + esc(title) + '</h2>' +
+      sdBtn('Lihat detail', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: go, attrs: 'aria-label="Lihat detail ' + esc(title) + '"' }) + '</div>' +
+      (value !== '' ? '<div class="bpmp-ov-main"><span class="bpmp-ov-value">' + value + '</span>' + (unit ? '<span class="bpmp-ov-unit">' + esc(unit) + '</span>' : '') + '</div>' : '') +
+      (sub ? '<p class="bpmp-ov-sub">' + sub + '</p>' : '') + viz + '</section>';
+  }
+  function ovEmpty(title, tab, msg, cls) { return ovCard(title, tab, '', '', esc(msg), '', cls); }
+  function miniRow(label, n, d) {
+    return '<div class="bpmp-mini"><span class="bpmp-mini-label" title="' + esc(label) + '">' + esc(label) + '</span>' + sdProgress({ value: pct(n, d), label: label }) + '<span class="bpmp-mini-pct">' + P(n, d) + '</span></div>';
+  }
+  function stackBar(parts, total, label) {
+    var segs = parts.map(function (p) { var v = pct(p.n, total); return p.n ? '<span class="bpmp-seg ' + p.cls + '" style="flex:' + v + '" title="' + esc(p.label) + ': ' + p.n + '"></span>' : ''; }).join('');
+    var txt = parts.map(function (p) { return p.label + ' ' + P(p.n, total); }).join(', ');
+    return '<div class="bpmp-stack bpmp-stack-sm" role="img" aria-label="' + esc(label + ': ' + txt) + '">' + segs + '</div><p class="bpmp-ov-cap" aria-hidden="true">' + parts.map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + ' ' + P(p.n, total) + '</span>'; }).join('') + '</p>';
+  }
+  function plist(items) {
+    return '<ul class="bpmp-plist">' + items.map(function (t) { return '<li><span title="' + esc(t[0]) + '">' + esc(t[0]) + '</span><b>' + t[1] + '</b></li>'; }).join('') + '</ul>';
+  }
+  function statRow(items) {
+    return '<div class="bpmp-statrow">' + items.map(function (t) { return '<div><b>' + t[1] + '</b><span>' + esc(t[0]) + '</span></div>'; }).join('') + '</div>';
+  }
+  function ovTahap(cur, prev) {
+    if (!cur.N) return ovEmpty('Status SPMI', 'tahap', 'Belum ada satdik pada saringan ini.');
+    var cols = '<div class="bpmp-cols" role="img" aria-label="Satdik yang sudah melewati tiap tahap: ' + esc(TAHAPAN.map(function (n, k) { return n + ' ' + P(cur.stage[k], cur.N); }).join(', ')) + '">' +
+      TAHAPAN.map(function (n, k) { var p = Math.round(pct(cur.stage[k], cur.N)); return '<div class="bpmp-col"><span class="bpmp-col-v">' + p + '%</span><span class="bpmp-col-bar"><i style="height:' + p + '%"></i></span><span class="bpmp-col-l">' + (k + 1) + '. ' + esc(n) + '</span></div>'; }).join('') + '</div>';
+    var note = '';
+    if (cur.mats) {
+      var best = function (idx) { var b = 0; TAHAPAN.forEach(function (n, k) { if (cur.cmp[k][idx] > cur.cmp[b][idx]) b = k; }); return 'tahap ' + (b + 1) + ' (' + P(cur.cmp[b][idx], cur.mats) + ')'; };
+      note = '<p class="bpmp-ov-cap bpmp-ov-note">Penilaian diri vs bukti, paling sering di atas: ' + best(2) + '; di bawah: ' + best(0) + '; seimbang: ' + best(1) + '.</p>';
+    }
+    return ovCard('Status SPMI', 'tahap', P(cur.sc[8], cur.N), 'selesai satu siklus', '', cols + note, 'bpmp-span-7');
+  }
+  function ovRefleksi(cur, prev) {
+    if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-5');
+    var v = Math.round(cur.avg / 30 * 100);
+    var ring = '<div class="bpmp-ring" role="img" aria-label="Skor kematangan rerata ' + esc(nfs(cur.avg)) + ' dari 30" style="--v:' + v + '"><span><b>' + nfs(cur.avg) + '</b>dari 30</span></div>';
+    var lv = plist(LEVELS.map(function (l, k) { return [l, P(cur.dist[k], cur.mats)]; }));
+    var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub">' + deltaText(cur.avg, prev.avg) + ' dari ' + prevYear(S.year) + '</p>' : '';
+    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<div class="bpmp-ring-wrap">' + ring + '<div>' + delta + lv + '</div></div>', 'bpmp-span-5');
+  }
+  function ovKegiatan(cur) {
+    var a = cur.act, rktN = cur.rkt['Disetujui'] + cur.rkt['Menunggu persetujuan'] + cur.rkt['Perlu revisi'] + cur.rkt['Masih draf'];
+    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-5');
+    var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
+    var fu = [{ label: 'Korektif', n: a.followC.Korektif, cls: 'fu0' }, { label: 'Pemeliharaan', n: a.followC.Pemeliharaan, cls: 'fu1' }, { label: 'Lainnya', n: a.followed - a.followC.Korektif - a.followC.Pemeliharaan, cls: 'fu2' }];
+    var stats3 = [['rencana disetujui', rktN ? P(cur.rkt['Disetujui'], rktN) : '-'], ['dengan anggaran', P(a.budget, a.acts)], ['ada bukti', P(a.ev, a.acts)]];
+    return ovCard('Kegiatan', 'kegiatan', a.acts, 'kegiatan dari ' + a.withActs + ' satdik', '', statRow(stats3) + (a.evaluated ? stackBar(ev, a.evaluated, 'Hasil evaluasi kegiatan') : '') + (a.followed ? stackBar(fu, a.followed, 'Jenis tindak lanjut') : ''), 'bpmp-span-5');
+  }
+  function ovProfil(cur) {
+    if (!cur.started) return ovEmpty('Profil mutu', 'profil', 'Belum ada satdik yang menetapkan prioritas.', 'bpmp-span-7');
+    var topD = DIMS.slice().sort(function (x, y) { return (cur.dim[y] || 0) - (cur.dim[x] || 0); });
+    var topI = Object.keys(cur.ind).map(function (k) { return cur.ind[k]; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 3);
+    var topR = Object.keys(cur.roots).map(function (k) { return cur.roots[k]; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 3);
+    var gaps = Object.keys(cur.kur).map(function (id) { return { id: id, n: cur.kur[id].kN - cur.kur[id].both }; }).filter(function (g) { return g.n > 0; }).sort(function (x, y) { return y.n - x.n; });
+    var gapNote = '';
+    if (gaps.length) {
+      var nm = (POOL.filter(function (p) { return p.id === gaps[0].id; })[0] || { name: gaps[0].id }).name, t = 'Kurang tak dipilih terbanyak: ' + nm + ' (' + gaps[0].n + ' satdik)';
+      gapNote = '<p class="bpmp-ov-cap bpmp-ov-note bpmp-ov-line" title="' + esc(t) + '">' + esc(t) + '</p>';
+    }
+    var col = function (h, big, unit, items) { return '<div class="bpmp-pcol"><span class="bpmp-pcol-h">' + esc(h) + '</span><span class="bpmp-pcol-big">' + big + '<small>' + esc(unit) + '</small></span>' + plist(items) + '</div>'; };
+    var body = '<div class="bpmp-pcols">' +
+      col('Dimensi', DIMS.filter(function (d) { return cur.dim[d] > 0; }).length, 'dari ' + DIMS.length + ' dipilih', DIMS.map(function (d) { return [d.replace('Mutu ', ''), P(cur.dim[d] || 0, cur.started)]; })) +
+      col('Indikator', Object.keys(cur.ind).length, 'dipilih', topI.map(function (t) { return [t.name, P(t.n, cur.started)]; }).concat([['Tulis sendiri', P(cur.free.ind, cur.free.indAll)]])) +
+      col('Akar masalah', Object.keys(cur.roots).length, 'dipilih', topR.map(function (t) { return [t.name, P(t.n, cur.started)]; }).concat([['Tulis sendiri', P(cur.free.root, cur.free.rootAll)]])) + '</div>' + gapNote;
+    return ovCard('Profil mutu', 'profil', '', '', '', body, 'bpmp-span-7');
   }
   function ringkasan() {
     var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null;
-    var yearStats = {}; YEARS.forEach(function (y) { yearStats[y] = stats(y, set); });
-    var isCur = S.year === CURRENT;
-    var tiles = '<div class="bpmp-tiles' + (isCur ? ' bpmp-tiles-5' : '') + '">' +
-      tile('Satdik dipantau', cur.N, '', 'Sesuai saringan di atas') +
-      tile('Sudah menetapkan prioritas', P(cur.stage[0], cur.N), '', cur.stage[0] + ' dari ' + cur.N + ' satdik' + (prev && !isCur ? ', ' + deltaText(pct(cur.stage[0], cur.N), pct(prev.stage[0], prev.N)) + ' dari ' + py : '')) +
-      tile('Menyelesaikan satu siklus', P(cur.stage[6], cur.N), '', cur.stage[6] + ' satdik mengirim refleksi mutu' + (isCur ? ', siklus masih berjalan' : '')) +
-      tile('Skor kematangan rerata', cur.avg === null ? 'Belum ada' : nf(cur.avg), cur.avg === null ? '' : 'dari 30', cur.avg === null ? 'Belum ada satdik yang mengirim refleksi' : (prev && prev.avg !== null ? deltaText(cur.avg, prev.avg) + ' dari ' + py : 'Tahun pertama data')) +
-      (isCur ? tile('Tanpa aktivitas 2 bulan atau lebih', cur.inactN, 'satdik', P(cur.inactN, cur.running) + ' dari ' + cur.running + ' satdik yang masih berjalan') : '') +
-      '</div>';
-    var tabs = sdTabs({ label: 'Bagian dashboard', value: S.tab, idPrefix: 'tab', panelId: 'bpmp-tabpanel', onselect: function (v) { return "B.set('tab','" + v + "')"; }, items: [{ value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }, { value: 'profil', label: 'Profil mutu' }] });
-    var body = S.tab === 'status' ? statusPanel(cur, yearStats, set) : S.tab === 'kegiatan' ? kegiatanPanel(cur, yearStats) : S.tab === 'matang' ? matangPanel(cur, yearStats, set) : profilPanel(cur, yearStats);
-    return titleBanner('Dashboard BPMP', 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda, dan lihat perubahannya antar tahun ajaran.', 'BPMP Provinsi Jawa Barat, hanya baca. Data contoh, bukan data sebenarnya.') +
-      '<main class="wrap page-bpmp">' + filters(true) + attentionPanel(cur, set) + tiles + '<div class="bpmp-tabs">' + tabs + sdChip({ label: 'Tampilkan tren tiga tahun', pressed: S.trend, onclick: 'B.toggleTrend()', attrs: 'id="f-trend"' }) + '</div><div id="bpmp-tabpanel" role="tabpanel" aria-labelledby="tab-' + S.tab + '">' + body + '</div>' + glossary() + '</main>';
+    return titleBanner('Ringkasan', 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda.', '') +
+      '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-compact">' + attentionPanel(cur, set) + '</div><div class="bpmp-ov">' +
+      ovTahap(cur, prev) + ovRefleksi(cur, prev) + ovKegiatan(cur) + ovProfil(cur) + '</div></main>';
+  }
+  var ANALISIS = { status: 'Status SPMI', kegiatan: 'Kegiatan', matang: 'Kematangan budaya mutu', profil: 'Profil mutu' };
+  function analisis() {
+    var set = filtered(), cur = stats(S.year, set), yearStats = {}; YEARS.forEach(function (y) { yearStats[y] = stats(y, set); });
+    if (!ANALISIS[S.tab]) S.tab = 'status';
+    var tabs = sdTabs({ label: 'Bagian analisis mutu', value: S.tab, idPrefix: 'tab', panelId: 'bpmp-tabpanel', onselect: function (v) { return "B.set('tab','" + v + "')"; }, items: Object.keys(ANALISIS).map(function (k) { return { value: k, label: ANALISIS[k] }; }) });
+    var body = S.tab === 'kegiatan' ? kegiatanPanel(cur, yearStats) : S.tab === 'matang' ? matangPanel(cur, yearStats, set) : S.tab === 'profil' ? profilPanel(cur, yearStats) : statusPanel(cur, yearStats, set);
+    return titleBanner('Analisis mutu', 'Telusuri status SPMI, kegiatan, kematangan budaya mutu, dan profil mutu satdik.', '') +
+      '<main class="wrap page-bpmp"><div class="bpmp-tabs">' + tabs + sdChip({ label: 'Tampilkan tren tiga tahun', pressed: S.trend, onclick: 'B.toggleTrend()', attrs: 'id="f-trend"' }) + '</div><div id="bpmp-tabpanel" role="tabpanel" aria-labelledby="tab-' + S.tab + '">' + body + '</div></main>';
   }
 
   function kabPanel() {
     var base = SCHOOLS.filter(function (s) { return S.jenjang === 'all' || s.jenjang === S.jenjang; }), isCur = S.year === CURRENT;
-    var rows = KAB.map(function (k) {
-      var st = stats(S.year, base.filter(function (s) { return s.kab === k; })), sel = S.kab === k;
-      var cells = ['<b>' + esc(k) + '</b><span class="bpmp-sub">' + st.N + ' satdik</span>',
+    var data = KAB.map(function (k) { return { k: k, st: stats(S.year, base.filter(function (s) { return s.kab === k; })) }; }).filter(function (d) { return d.st.N; });
+    data.sort(function (a, b) { return a.st.stage[6] / a.st.N - b.st.stage[6] / b.st.N || a.k.localeCompare(b.k); });
+    var rows = data.map(function (d, i) {
+      var k = d.k, st = d.st, sel = S.kab === k;
+      var cells = ['<b>' + esc(k) + '</b>' + (i === 0 && data.length > 2 ? ' ' + sdBadge('Penyelesaian terendah', 'amber') : '') + '<span class="bpmp-sub">' + st.N + ' satdik</span>',
         barCell(st.started, st.N, 'Satdik di ' + k + ' yang sudah memulai siklus', 'satdik'),
         barCell(st.stage[0], st.N, 'Satdik di ' + k + ' yang sudah menetapkan prioritas', 'satdik'),
         barCell(st.stage[6], st.N, 'Satdik di ' + k + ' yang menyelesaikan siklus', 'satdik')];
       if (isCur) cells.push(st.inactN ? sdBadge(st.inactN + ' satdik', 'amber') : '<span class="bpmp-sub">0 satdik</span>');
-      cells.push(st.avg === null ? '<span class="bpmp-sub">Belum ada skor</span>' : '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 30</span>');
+      cells.push(st.avg === null ? '<span class="bpmp-sub">Belum ada skor</span>' : '<b>' + nfs(st.avg) + '</b><span class="bpmp-sub">dari 30</span>');
       cells.push(sdBtn('Lihat satdik', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{kab:'" + k + "'})", attrs: 'aria-label="Lihat satdik di ' + esc(k) + '"' }));
       return sel ? { cells: cells, selected: true } : cells;
     });
     var cols = [{ label: 'Kabupaten/kota' }, { label: 'Sudah memulai siklus' }, { label: 'Sudah menetapkan prioritas' }, { label: 'Menyelesaikan siklus' }].concat(isCur ? [{ label: 'Tanpa aktivitas 2 bulan atau lebih' }] : []).concat([{ label: 'Skor kematangan rerata' }, { label: 'Aksi', srOnly: true }]);
-    return panel('Perbandingan antar kabupaten/kota', 'Posisi tiap wilayah pada tahun ajaran ' + S.year + ', mengikuti saringan jenjang. Untuk menentukan wilayah yang perlu pendampingan, bukan untuk menilai wilayah.', sdTable({ caption: 'Progres dan kematangan per kabupaten/kota, ' + S.year, columns: cols, rows: rows, className: 'bpmp-table bpmp-kab-table' }));
+    return panel('Perbandingan antar kabupaten/kota', 'Posisi tiap wilayah pada tahun ajaran ' + S.year + ', mengikuti saringan jenjang dan diurutkan dari penyelesaian siklus terendah. Untuk menentukan wilayah yang perlu pendampingan, bukan untuk menilai wilayah.', sdTable({ caption: 'Progres dan kematangan per kabupaten/kota, ' + S.year, columns: cols, rows: rows, className: 'bpmp-table bpmp-kab-table' }));
   }
   function statusPanel(cur, ys) {
     var isCur = S.year === CURRENT, N = cur.N;
     var segs = cur.sc.map(function (v, k) {
       var p = pct(v, N);
-      return v ? '<span class="bpmp-seg st' + k + '" style="flex:' + p + '">' + (p >= 6 ? Math.round(p) + '%' : '') + '</span>' : '';
+      return v ? '<span class="bpmp-seg st' + k + '" style="flex:' + p + '" title="' + esc(STATUS[k]) + ': ' + v + ' satdik (' + Math.round(p) + '%)">' + (p >= 6 ? Math.round(p) + '%' : '') + '</span>' : '';
     }).join('');
     var summary = STATUS.map(function (l, k) { return l + ' ' + Math.round(pct(cur.sc[k], N)) + ' persen'; }).join(', ');
     var stack = '<div class="bpmp-stack bpmp-stack-status" role="img" aria-label="Sebaran status siklus: ' + esc(summary) + '">' + segs + '</div>';
+    var legend = '<ul class="bpmp-legend" aria-hidden="true">' + STATUS.map(function (l, k) { return cur.sc[k] ? '<li><span class="bpmp-swatch st' + k + '"></span>' + esc(l) + ' (' + cur.sc[k] + ')</li>' : ''; }).join('') + '</ul>';
     var rows = STATUS.map(function (label, k) {
       var stage = k >= 1 && k <= 7;
       var first = '<div class="bpmp-statuscell"><span class="bpmp-dot st' + k + '" aria-hidden="true"></span><span><b>' + esc(label) + '</b>' + (stage ? '<span class="bpmp-sub">' + esc(STAGE_HELP[k - 1]) + '</span>' : '') + '</span></div>';
@@ -460,7 +594,7 @@
     var tbl = sdTable({ caption: 'Status siklus satdik, ' + S.year, columns: cols, rows: rows, className: 'bpmp-table bpmp-status-table' });
     var note = '<p class="bpmp-note bpmp-note-after">Setiap satdik hanya berada di satu status, jadi kolom ' + (isCur ? '"sedang di status ini"' : '"berhenti di status ini"') + ' berjumlah 100%. "Sudah melewati" adalah jumlah satdik di semua status setelah baris itu. Kolom tahun menunjukkan persentase "sudah melewati"; untuk Belum memulai dan Selesai siklus, persentase satdik di status itu.' +
       (isCur ? ' Tanpa aktivitas berarti tidak ada isian atau perubahan selama ' + INACTIVE_DAYS + ' hari terakhir, untuk satdik yang sudah memulai dan belum selesai. Tahun ajaran berjalan belum sebanding dengan tahun yang sudah selesai.' : '') + '</p>';
-    return panel('Status siklus satdik', 'Posisi tiap satdik dalam siklus SPMI. Sebuah tahap dihitung selesai setelah satdik memilih lanjut; mengubah tahap yang sudah dilewati tidak memengaruhi persentase.', stack + '<div class="bpmp-gap bpmp-gap-sm"></div>' + tbl + note) + kabPanel();
+    return panel('Status siklus satdik', 'Posisi tiap satdik dalam siklus SPMI. Sebuah tahap dihitung selesai setelah satdik memilih lanjut; mengubah tahap yang sudah dilewati tidak memengaruhi persentase.', stack + legend + '<div class="bpmp-gap bpmp-gap-sm"></div>' + tbl + note) + '<div class="bpmp-gap"></div>' + kabPanel();
   }
 
   var MG = null;
@@ -515,7 +649,7 @@
     var none = st.N - st.mats, pn = pct(none, st.N);
     if (pn > 0) segs += '<span class="bpmp-seg none" style="flex:' + pn + '">' + (pn >= 6 ? Math.round(pn) + '%' : '') + '</span>';
     parts.push('Belum mengirim refleksi ' + Math.round(pn) + ' persen');
-    return '<div class="bpmp-stackrow' + (y === S.year ? ' is-sel' : '') + '"><div class="bpmp-stack-label"><b>' + esc(yLabel(y)) + '</b><span class="bpmp-sub">' + (st.avg === null ? 'Belum ada skor' : 'Skor rerata ' + nf(st.avg)) + ', ' + st.mats + ' dari ' + st.N + ' satdik mengirim</span></div>' +
+    return '<div class="bpmp-stackrow' + (y === S.year ? ' is-sel' : '') + '"><div class="bpmp-stack-label"><b>' + esc(yLabel(y)) + '</b><span class="bpmp-sub">' + (st.avg === null ? 'Belum ada skor' : 'Skor rerata ' + nfs(st.avg)) + ', ' + st.mats + ' dari ' + st.N + ' satdik mengirim</span></div>' +
       '<div class="bpmp-stack" role="img" aria-label="' + esc(y + ': ' + parts.join(', ')) + '">' + segs + '</div></div>';
   }
   function shiftPanel(set) {
@@ -564,7 +698,7 @@
       for (var q = 0; q < 5; q++) { var pp = pct(st.dist[q], st.mats); if (pp > 0) segs += '<span class="bpmp-seg ' + SEG[q] + '" style="flex:' + pp + '">' + (pp >= 12 ? Math.round(pp) + '%' : '') + '</span>'; parts.push(LEVELS[q] + ' ' + Math.round(pp) + ' persen'); }
       var cells = ['<b>' + esc(k) + '</b>', st.mats + ' dari ' + st.N + ' satdik',
         st.mats ? '<div class="bpmp-stack" role="img" aria-label="' + esc(k + ': ' + parts.join(', ')) + '">' + segs + '</div>' : '<span class="bpmp-sub">Belum ada refleksi</span>',
-        st.mats ? '<b>' + nf(st.avg) + '</b><span class="bpmp-sub">dari 30</span>' : '<span class="bpmp-sub">Belum ada skor</span>',
+        st.mats ? '<b>' + nfs(st.avg) + '</b><span class="bpmp-sub">dari 30</span>' : '<span class="bpmp-sub">Belum ada skor</span>',
         st.mats ? P(st.dist[0] + st.dist[1], st.mats) + '<span class="bpmp-sub">' + (st.dist[0] + st.dist[1]) + ' satdik</span>' : '<span class="bpmp-sub">Belum ada data</span>'];
       return sel ? { cells: cells, selected: true } : cells;
     });
@@ -770,8 +904,8 @@
     tools = tools.replace(/<\/div>$/, sdBtn('Unduh daftar (.csv)', { variant: 'secondary', leadingIcon: 'download', onclick: 'B.downloadList()', attrs: 'id="f-csv"' }) + '</div>');
     var gapBanner = S.gap ? sdBanner({ tone: 'info', title: 'Menampilkan satdik yang Kurang tapi tidak memilih ' + (POOL.filter(function (p) { return p.id === S.gap; })[0] || { name: '' }).name, children: '<p>Daftar ini untuk menentukan satdik yang perlu pendampingan, bukan untuk menilai satuan pendidikan.</p>', action: sdBtn('Hapus filter', { variant: 'secondary', size: 'sm', onclick: 'B.clearGap()' }) }) : '';
     var note = S.listTab === 'peta' ? '<p class="bpmp-note">Angka di tiap kolom adalah jumlah indikator prioritas yang dipilih satdik pada dimensi itu di ' + esc(S.year) + '. Makin pekat warnanya, makin banyak indikatornya.</p>' : '';
-    return titleBanner('Daftar Satdik', 'Lihat progres SPMI, kematangan budaya mutu, dan profil mutu tiap satdik, lalu buka detailnya untuk melihat perkembangan antar tahun.', 'BPMP Provinsi Jawa Barat, hanya baca. Data contoh, bukan data sebenarnya.') +
-      '<main class="wrap page-bpmp">' + filters(true) + '<div class="bpmp-tabs">' + tabs + '</div>' + gapBanner + tools + note + '<div id="bpmp-list" role="tabpanel" aria-labelledby="ltab-' + S.listTab + '">' + listTable() + '</div></main>';
+    return titleBanner('Daftar Satdik', 'Lihat progres SPMI, kematangan budaya mutu, dan profil mutu tiap satdik.', '') +
+      '<main class="wrap page-bpmp">' + '<div class="bpmp-tabs">' + tabs + '</div>' + gapBanner + tools + note + '<div id="bpmp-list" role="tabpanel" aria-labelledby="ltab-' + S.listTab + '">' + listTable() + '</div></main>';
   }
 
   /* ---------- Detail satdik ---------- */
@@ -787,8 +921,8 @@
       tile('Prioritas ' + CURRENT, rc.inds.length, 'indikator', rc.inds.length ? esc(rc.inds.map(function (i) { return i.name; }).join(', ')) : 'Belum menetapkan prioritas') + '</div>';
     var tabs = sdTabs({ label: 'Bagian detail satdik', value: S.dtab, idPrefix: 'dtab', panelId: 'bpmp-dpanel', onselect: function (v) { return "B.set('dtab','" + v + "')"; }, items: [{ value: 'profil', label: 'Profil mutu' }, { value: 'status', label: 'Status SPMI' }, { value: 'kegiatan', label: 'Kegiatan' }, { value: 'matang', label: 'Kematangan budaya mutu' }] });
     var body = S.dtab === 'profil' ? dProfil(s) : S.dtab === 'status' ? dStatus(s) : S.dtab === 'kegiatan' ? dKegiatan(s) : dMatang(s);
-    return titleBanner(s.name, 'Perkembangan profil mutu, progres SPMI, dan kematangan budaya mutu satdik ini dari tahun ke tahun.', 'NPSN ' + s.npsn + ', ' + s.jenjang + ', ' + s.kab + '. Data contoh.', crumbs) +
-      '<main class="wrap page-bpmp">' + facts + '<div class="bpmp-tabs">' + tabs + '</div><div id="bpmp-dpanel" role="tabpanel" aria-labelledby="dtab-' + S.dtab + '">' + body + '</div></main>';
+    return titleBanner(s.name, 'Perkembangan mutu satdik ini dari tahun ke tahun.', 'NPSN ' + s.npsn + ', ' + s.jenjang + ', ' + s.kab, crumbs) +
+      '<main class="wrap page-bpmp is-hang">' + facts + '<div class="bpmp-tabs">' + tabs + '</div><div id="bpmp-dpanel" role="tabpanel" aria-labelledby="dtab-' + S.dtab + '">' + body + '</div></main>';
   }
   function dKurang(s) {
     var ids = POOL.filter(function (p) { return YEARS.some(function (y) { return s.years[y].kurang.indexOf(p.id) >= 0; }); });
@@ -897,11 +1031,25 @@
   }
 
   /* ---------- Render dan aksi ---------- */
+  function noDataPage() {
+    return titleBanner(S.view === 'analisis' ? 'Analisis mutu' : 'Ringkasan', 'Data contoh untuk wilayah ini belum tersedia.', '') +
+      '<main class="wrap page-bpmp is-hang"><div class="bpmp-empty"><h3>Belum Ada Data Contoh</h3><p>Prototipe ini baru memuat data satdik ' + esc(OWN_PROV) + '. Pilih ' + esc(OWN_PROV) + ' atau Nasional untuk melihat tampilan dengan data.</p>' + sdBtn('Atur ulang saringan', { variant: 'secondary', onclick: 'B.reset()' }) + '</div></main>';
+  }
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.bpmp-gsearch')) gsRender(''); });
+  document.addEventListener('keydown', function (e) {
+    var it = e.target.closest && e.target.closest('.bpmp-gsearch-item');
+    if (!it) return;
+    var items = [].slice.call(document.querySelectorAll('.bpmp-gsearch-item')), i = items.indexOf(it);
+    if (e.key === 'ArrowDown') { e.preventDefault(); (items[i + 1] || it).focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (i ? items[i - 1] : document.getElementById('f-gs')).focus(); }
+    else if (e.key === 'Escape') { var g = document.getElementById('f-gs'); g.value = ''; gsRender(''); g.focus(); }
+  });
   function render(focusTitle) {
     var active = document.activeElement, activeId = active && active.id, caret = null;
     if (activeId === 'f-q' && active.selectionStart != null) caret = active.selectionStart;
-    var html = S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : ringkasan();
-    document.getElementById('app').innerHTML = navbar() + html;
+    var noData = (S.view === 'ringkasan' || S.view === 'analisis') && S.prov !== 'all' && S.prov !== OWN_PROV;
+    var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : ringkasan();
+    document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + html + '</div></div>';
     if (focusTitle) { var t = document.getElementById('bpmp-title'); if (t) t.focus({ preventScroll: true }); }
     else if (activeId) {
       var el = document.getElementById(activeId);
@@ -952,10 +1100,22 @@
     },
     open: function (id) { S.id = id; S.dtab = 'profil'; S.view = 'detail'; render(true); window.scrollTo(0, 0); },
     set: function (k, v) { S[k] = v; if (k === 'kab' || k === 'jenjang' || k === 'year' || k === 'sort' || k === 'listTab') S.pg = 1; if (k === 'year' && v !== CURRENT) S.inact = false; if (k === 'year' && v === YEARS[0] && S.gapSrc === 'TKA') S.gapSrc = 'all'; render(false); },
-    reset: function () { S.kab = 'all'; S.jenjang = 'all'; S.q = ''; S.inact = false; S.gap = ''; S.gapSrc = 'all'; S.gapDim = 'all'; S.pg = 1; render(false); },
+    setWil: function (v) { S.wil = v; if (v === 'nasional') S.prov = 'all'; if (v !== 'kab') S.kab = 'all'; S.pg = 1; render(false); },
+    setProv: function (v) { S.prov = v; S.kab = 'all'; S.pg = 1; render(false); },
+    setRole: function (v) { S.role = v === 'pusat' ? 'pusat' : 'bpmp'; try { localStorage.setItem('bpmp-role', S.role); } catch (e) { /* abaikan */ } wilDefaults(); S.pg = 1; render(false); },
+    reset: function () { wilDefaults(); S.jenjang = 'all'; S.q = ''; S.inact = false; S.gap = ''; S.gapSrc = 'all'; S.gapDim = 'all'; S.pg = 1; render(false); },
     page: function (d) { S.pg += d; var box = document.getElementById('bpmp-list'); box.innerHTML = listTable(); var top = box.getBoundingClientRect().top + window.scrollY - 24; window.scrollTo(0, Math.min(window.scrollY, top)); },
+    gs: gsRender,
+    gsPick: function (id) { B.open(id); },
+    gsKey: function (e) {
+      var list = document.getElementById('gs-list'), items = list ? [].slice.call(list.querySelectorAll('.bpmp-gsearch-item')) : [];
+      if (e.key === 'Escape') { e.target.value = ''; gsRender(''); }
+      else if (e.key === 'Enter' && items.length) { e.preventDefault(); items[0].click(); }
+      else if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); items[0].focus(); }
+    },
     search: function (v) { S.q = v; S.pg = 1; var box = document.getElementById('bpmp-list'); if (box) box.innerHTML = listTable(); var c = document.querySelector('.bpmp-count b'); if (c) c.textContent = listSet().length; },
     clearGap: function () { S.gap = ''; S.pg = 1; render(false); },
+    toggleFilter: function () { try { localStorage.setItem('bpmp-filter-open', filterOpen() ? '0' : '1'); } catch (e) { /* abaikan */ } render(false); },
     toggleTrend: function () { S.trend = !S.trend; render(false); },
     toggleInact: function () { S.inact = !S.inact; S.pg = 1; render(false); },
     download: download,
@@ -968,7 +1128,7 @@
   (function init() {
     var qs = new URLSearchParams(location.search), q = qs.get('tampilan'), ty = qs.get('tahun');
     if (ty && YEARS.indexOf(ty) >= 0) S.year = ty;
-    if (qs.get('tab')) S.tab = qs.get('tab');
+    if (qs.get('tab')) { S.tab = qs.get('tab'); if (!q) S.view = 'analisis'; }
     if (q === 'daftar') S.view = 'daftar';
     else if (q === 'detail') {
       S.id = demoId(); S.view = 'detail';

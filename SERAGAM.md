@@ -48,7 +48,7 @@ Tombol, pilihan radio, select, dan tabel dibuat lewat fungsi bantu agar selalu s
 |---|---|---|
 | `sdBtn(label, {variant (termasuk `destructive-secondary`), size, onclick, leadingIcon, trailingIcon, icon, fullWidth, disabled, className})` | Button | `variant`: `ultimate` (aksi utama), `primary`, `secondary`, `quiet`, `destructive`. `size`: `lg`, `md` (bawaan), `sm`. Ikon panah lewat `leadingIcon`/`trailingIcon`, bukan karakter di teks. |
 | `sdRadioGroup({legend, name, options, value, onchange})` | Pilihan tunggal, kurang dari 5 opsi | `options`: `[{value, label, help}]`. Berbentuk fieldset dan legend. |
-| `sdSelect({label, options, value, onchange, hideLabel})` | Select | Label selalu ada; `hideLabel` bila kolom tabel sudah menjelaskan. |
+| `sdSelect({label, options, value, onchange, hideLabel, size})` | Select | Label selalu ada; `hideLabel` bila kolom tabel sudah menjelaskan. `size`: `lg` (bawaan, 46px sesuai Figma), `md`, `sm`; tinggi mengikuti Button. `md` dan `sm` adalah ekstensi di luar Figma untuk kontrol padat (mis. saringan di header); usulkan ke desainer. |
 | `sdTable({caption, columns, rows})` | Tabel | `caption` wajib. Baris berupa larik sel, atau `{full: html}` untuk satu sel selebar tabel. |
 | `sdBadge(label, tone)` | Badge status | `tone`: `green` (selesai), `amber` (perlu perhatian), `red` (gagal), `blue` (informasi), `gray` (draf, belum dimulai). Teks 1–2 kata. |
 | `sdBanner({tone, title, children, onClose})` | Banner statis | `tone`: `info` (bawaan), `warning`, `success`, `critical`, `neutral`. Bukan untuk banner ajakan (entry). |

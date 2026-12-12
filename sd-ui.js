@@ -33,6 +33,11 @@
     error: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z',
     download: 'M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z',
     sync: 'M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z',
+    'filter-list': 'M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z',
+    dashboard: 'M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z',
+    'bar-chart': 'M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z',
+    school: 'M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z',
+    help: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z',
     edit: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
   };
 
@@ -70,9 +75,10 @@
   /**
    * Select bawaan peramban dengan gaya Seragam. Label selalu ada; bila kolom tabel sudah menjelaskan, pakai hideLabel (label tetap terbaca pembaca layar).
    * options: [{ value, label }]. onchange: string.
+   * size: lg (bawaan, 46px) | md | sm, mengikuti tinggi Button (ekstensi di luar Figma; lihat SERAGAM.md).
    */
-  function sdSelect({ label, options, value, onchange = '', id = '', hideLabel = false, optional = false }) {
-    return `<label class="sd-select"><span class="${hideLabel ? 'sd-sr-only' : 'sd-field-label'}">${e(label)}${optional ? ' (opsional)' : ''}</span><span class="sd-select-box"><select${id ? ` id="${e(id)}"` : ''}${onchange ? ` onchange="${onchange}"` : ''}>${options
+  function sdSelect({ label, options, value, onchange = '', id = '', hideLabel = false, optional = false, size = 'lg', disabled = false }) {
+    return `<label class="sd-select sd-select-${size}"><span class="${hideLabel ? 'sd-sr-only' : 'sd-field-label'}">${e(label)}${optional ? ' (opsional)' : ''}</span><span class="sd-select-box"><select${id ? ` id="${e(id)}"` : ''}${disabled ? ' disabled' : ''}${onchange ? ` onchange="${onchange}"` : ''}>${options
       .map((o) => `<option value="${e(o.value)}"${String(o.value) === String(value) ? ' selected' : ''}>${e(o.label)}</option>`)
       .join('')}</select>${sdIcon('arrow-drop-down')}</span></label>`;
   }
@@ -197,5 +203,39 @@
     return `<button type="button" class="${active ? 'active' : ''}"${current ? ' aria-current="page"' : ''}${ariaLabel ? ` aria-label="${e(ariaLabel)}"` : ''} onclick="${onclick}">${e(label)}</button>`;
   }
 
-  Object.assign(window, { sdStatTile, sdChip, sdNavItem, sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
+  /**
+   * Switch Seragam (50x28, handle putih 24px). Untuk pengaturan on/off yang langsung berlaku.
+   * label menyebut hal yang diatur, bukan keadaannya. onchange: string JavaScript, mis. 'X.set(this.checked)'.
+   */
+  function sdSwitch({ label, checked = false, onchange = '', id = '', disabled = false }) {
+    return `<label class="sd-switch${disabled ? ' is-disabled' : ''}"><span class="sd-switch-box"><input type="checkbox" role="switch"${id ? ` id="${e(id)}"` : ''}${checked ? ' checked' : ''}${disabled ? ' disabled' : ''}${onchange ? ` onchange="${onchange}"` : ''}><span class="sd-switch-base"></span><span class="sd-switch-handle"></span></span><span class="sd-switch-label">${e(label)}</span></label>`;
+  }
+
+  /**
+   * Vertical Navigation Seragam (menu samping, maksimal dua tingkat). Item: { key, label, icon, onclick, children?: [{ key, label, onclick }] }.
+   * Item dengan children membuka accordion; induk dari item aktif terbuka otomatis. additional = menu generik di dasar (Bantuan, Pengaturan).
+   * tone: 'light' (putih) atau 'dark' (Surface/Dark Blue). slot: HTML bebas di bawah menu, dipisah garis (ekstensi di luar Figma; dipakai untuk saringan).
+   */
+  function sdVNav({ label = 'Navigasi samping', items, additional = [], active = '', tone = 'dark', slot = '' }) {
+    const leaf = (it, icon) => {
+      const on = it.key === active;
+      return `<button type="button" class="sd-vnav-row${on ? ' is-active' : ''}"${on ? ' aria-current="page"' : ''} onclick="${it.onclick || ''}">${icon ? sdIcon(icon) : ''}<span>${e(it.label)}</span></button>`;
+    };
+    const list = (arr) => arr.map((it, i) => {
+      if (!it.children) return `<li>${leaf(it, it.icon)}</li>`;
+      const open = it.children.some((c) => c.key === active), id = `sd-vnav-${it.key}`;
+      return `<li><button type="button" class="sd-vnav-row" aria-expanded="${open}" aria-controls="${id}" onclick="sdVNavToggle(this)">${it.icon ? sdIcon(it.icon) : ''}<span>${e(it.label)}</span><span class="sd-vnav-chev">${sdIcon(open ? 'expand-less' : 'expand-more')}</span></button>` +
+        `<ul class="sd-vnav-sub" id="${id}"${open ? '' : ' hidden'}>${it.children.map((c) => `<li>${leaf(c)}</li>`).join('')}</ul></li>`;
+    }).join('');
+    return `<nav class="sd-vnav sd-vnav-${tone}" aria-label="${e(label)}"><ul class="sd-vnav-list">${list(items)}</ul>` +
+      (slot ? `<div class="sd-vnav-slot">${slot}</div>` : '') +
+      (additional.length ? `<ul class="sd-vnav-list sd-vnav-extra" aria-label="Menu tambahan">${list(additional)}</ul>` : '') + '</nav>';
+  }
+  function sdVNavToggle(btn) {
+    const open = btn.getAttribute('aria-expanded') !== 'true', panel = document.getElementById(btn.getAttribute('aria-controls'));
+    btn.setAttribute('aria-expanded', open); if (panel) panel.hidden = !open;
+    const chev = btn.querySelector('.sd-vnav-chev'); if (chev) chev.innerHTML = sdIcon(open ? 'expand-less' : 'expand-more');
+  }
+
+  Object.assign(window, { sdSwitch, sdVNav, sdVNavToggle, sdStatTile, sdChip, sdNavItem, sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
 })();

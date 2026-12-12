@@ -67,6 +67,7 @@
   }
 
   var CSS = '' +
+    '.spmp-ctl[hidden]{display:none}' +
     '.spmp-ctl{position:relative;z-index:60;background:var(--sd-gray-100,#1f2123);color:#fff;font-family:Inter,system-ui,sans-serif}' +
     '.spmp-ctl-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:min(1216px,100% - 32px);margin:0 auto;min-height:60px;padding:8px 0}' +
     '.spmp-ctl b{font-weight:600;font-size:14px}' +
@@ -273,6 +274,16 @@
     if (PAGES[v]) location.assign(PAGES[v]);
   }
 
+  /* Tampil atau sembunyikan bar. Pilihan disimpan di peramban (bukan kunci "spmp-", agar tidak terhapus saat reset)
+   * dan hanya berlaku di Dashboard BPMP, tempat tombolnya ada (menu akun). */
+  var VIS_KEY = 'proto-bar-visible';
+  function barVisible() { try { return localStorage.getItem(VIS_KEY) !== '0'; } catch (e) { return true; } }
+  function applyVisibility() { if (bar) bar.hidden = VER === 'bpmp' && !barVisible(); }
+  window.ProtoBar = {
+    visible: barVisible,
+    set: function (v) { try { localStorage.setItem(VIS_KEY, v ? '1' : '0'); } catch (e) { /* abaikan */ } applyVisibility(); }
+  };
+
   function mount() {
     var style = document.createElement('style');
     style.textContent = CSS;
@@ -282,6 +293,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Kontrol Prototipe');
     document.body.insertBefore(bar, document.body.firstChild);
+    applyVisibility();
     renderBar();
     var app = document.getElementById('app');
     if (app && window.MutationObserver) new MutationObserver(sync).observe(app, { childList: true });
