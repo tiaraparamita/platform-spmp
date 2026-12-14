@@ -389,7 +389,7 @@
   height: 24px;
 }
 
-/* Status siklus: sembilan status yang saling lepas */
+/* Status siklus: sembilan status yang saling lepas (acuan warna): belum memulai = abu, M1 sampai Refleksi mutu = biru bertahap makin tua, selesai siklus = hijau */
 .st0 { background: var(--sd-gray-20); color: var(--sd-gray-90); }
 .st1 { background: var(--sd-blue-10); color: var(--sd-gray-90); }
 .st2 { background: var(--sd-blue-20); color: var(--sd-gray-90); }
@@ -399,6 +399,10 @@
 .st6 { background: var(--sd-blue-80); color: var(--sd-white); }
 .st7 { background: var(--sd-blue-100); color: var(--sd-white); }
 .st8 { background: var(--sd-green-60); color: var(--sd-white); }
+/* Abu terang di atas putih kontrasnya rendah: beri garis tepi tipis */
+.bpmp-seg.st0,
+.bpmp-swatch.st0,
+.bpmp-dot.st0 { box-shadow: inset 0 0 0 1px var(--sd-gray-30); }
 .bpmp-stack-status {
   height: 20px;
 }
@@ -1356,7 +1360,7 @@ html[data-app="bpmp"] .platform-navbar .navbar-account {
 .bpmp-hbar { display: grid; grid-template-columns: 112px minmax(0, 1fr) 40px; align-items: center; gap: 8px; }
 .bpmp-hbar-l { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-90); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bpmp-hbar-t { height: 12px; border-radius: 2px; background: var(--sd-gray-10); overflow: hidden; }
-.bpmp-hbar-t i { display: block; height: 100%; background: var(--sd-blue-70); }
+.bpmp-hbar-t i { display: block; height: 100%; background: var(--sd-blue-40); }
 .bpmp-hbar-v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; font-size: var(--sd-text-bodysmall-size); }
 .bpmp-hbar { grid-template-columns: 132px minmax(0, 1fr) 40px; }
 .fu0 { background: var(--sd-blue-80); }
@@ -1892,4 +1896,722 @@ button.bpmp-pitem.is-on .sd-icon {
 }
 .bpmp-pcol.is-dep:not(:last-child) {
   border-radius: var(--sd-radius-md) 0 0 var(--sd-radius-md);
+}
+
+/* Ringkasan: deskripsi di bawah judul kartu, sebelum garis pemisah */
+.bpmp-ov-head {
+  align-items: flex-start;
+}
+.bpmp-ov-titlebox {
+  min-width: 0;
+}
+.bpmp-ov-desc {
+  margin: 2px 0 0;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-weight: 400;
+  color: var(--sd-gray-60);
+}
+.bpmp-ov-note,
+.bpmp-ov-scope {
+  margin: 0 0 8px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
+}
+
+/* Judul tahun ajaran dan wilayah lebih menonjol */
+.bpmp-content .bpmp-active {
+  margin-top: 8px;
+  font-size: var(--sd-text-headingsmall-size);
+  line-height: var(--sd-text-headingsmall-line);
+  color: var(--sd-white);
+}
+.bpmp-content .bpmp-active b {
+  font-weight: 600;
+}
+
+/* Profil mutu: saringan dimensi */
+.bpmp-dim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.bpmp-dim-lab {
+  font-size: var(--sd-text-bodysmall-size);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+
+/* Progres satdik: ringkasan di atas, persentase di dalam bar */
+.bpmp-prog-top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+}
+.bpmp-prog-top > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bpmp-prog-pct {
+  font-size: var(--sd-text-headinglarge-size, var(--sd-text-headingsmall-size));
+  line-height: var(--sd-text-headinglarge-line, var(--sd-text-headingsmall-line));
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-prog-lab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--sd-text-bodysmall-size);
+  color: var(--sd-gray-90);
+}
+.bpmp-prog-n {
+  font-size: var(--sd-text-helper-size);
+  color: var(--sd-gray-60);
+}
+.bpmp-jrow:first-child .bpmp-jrow-l {
+  font-weight: 400;
+}
+.bpmp-jrow {
+  grid-template-columns: 112px minmax(0, 1fr) 72px;
+}
+.bpmp-ov-card .bpmp-stack.bpmp-jrow-bar {
+  height: 20px;
+}
+.bpmp-jrow-bar .bpmp-seg {
+  font-size: var(--sd-text-helper-size);
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Kegiatan: pie chart dengan persentase di dalam irisan dan legenda */
+.bpmp-pies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+}
+@media (max-width: 1100px) {
+  .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
+}
+.bpmp-pie-title {
+  margin: 0;
+  font-size: var(--sd-text-bodysmall-size);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-pie-unit {
+  margin: 0 0 8px;
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  color: var(--sd-gray-60);
+}
+.bpmp-pie-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bpmp-pie {
+  flex: none;
+  width: 128px;
+  height: 128px;
+}
+.bpmp-pie-s {
+  stroke: var(--sd-white);
+  stroke-width: 1;
+}
+.bpmp-pie-s.ev0 { fill: var(--sd-green-60); }
+.bpmp-pie-s.ev1 { fill: var(--sd-yellow-20); }
+.bpmp-pie-s.ev2 { fill: var(--sd-red-60); }
+.bpmp-pie-s.fu0 { fill: var(--sd-blue-80); }
+.bpmp-pie-s.fu1 { fill: var(--sd-blue-60); }
+.bpmp-pie-s.fu2 { fill: var(--sd-blue-40); }
+.bpmp-pie-s.fu3 { fill: var(--sd-blue-20); }
+.bpmp-pie-t {
+  font-size: var(--sd-text-helper-size);
+  font-weight: 600;
+  fill: var(--sd-white);
+  pointer-events: none;
+}
+.bpmp-pie-t.ev1,
+.bpmp-pie-t.fu2,
+.bpmp-pie-t.fu3 {
+  fill: var(--sd-gray-90);
+}
+.bpmp-pie-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+.bpmp-pie-legend li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+}
+.bpmp-pie-legend li b {
+  grid-column: 2;
+  font-weight: 400;
+  color: var(--sd-gray-60);
+}
+
+
+/* Tahun ajaran dan jenjang: ukuran tetap menonjol, berat huruf normal */
+.bpmp-content .bpmp-active b {
+  font-weight: 400;
+}
+
+/* Hero Ringkasan: ruang atas dan bawah lebih lega */
+.bpmp-content .page-title-banner:has(+ .bpmp-ov-page) .page-title-inner {
+  padding-top: 40px;
+  padding-bottom: 78px;
+}
+
+
+/* Profil mutu: chip saringan aktif di header kartu dan penanda baris terpilih */
+.bpmp-fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 360px;
+  padding: 0 0 0 12px;
+  border: 1px solid var(--sd-blue-60);
+  border-radius: 999px;
+  background: var(--sd-blue-10);
+  color: var(--sd-blue-80);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-weight: 600;
+}
+.bpmp-fchip-t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bpmp-fchip .sd-btn {
+  margin-right: 0;
+}
+.bpmp-pitem.is-on .bpmp-pitem-l {
+  font-weight: 600;
+}
+.bpmp-fchip-row {
+  margin: 0 0 8px;
+}
+.bpmp-fchip {
+  max-width: 100%;
+}
+.bpmp-fchip.is-all {
+  padding: 4px 12px;
+  border-color: var(--sd-gray-20);
+  background: var(--sd-gray-10);
+  color: var(--sd-gray-70);
+  font-weight: 400;
+}
+
+/* Mode saring bertahap: dimensi, indikator, lalu akar masalah */
+.bpmp-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--sd-blue-60);
+  color: var(--sd-white, #fff);
+  font-style: normal;
+  font-size: var(--sd-text-helper-size);
+  font-weight: 600;
+}
+.bpmp-pcol.is-hold .bpmp-step { background: var(--sd-gray-30); }
+.bpmp-hold {
+  margin: 12px 0 0;
+  color: var(--sd-gray-60);
+  font-size: var(--sd-text-bodysmall-size);
+}
+
+/* Mode saring: lebih bersih, kolom netral, hanya satu penanda pilihan */
+.bpmp-ov-card.is-filtering .bpmp-pcol.is-hold {
+  opacity: 1;
+}
+.bpmp-ov-card.is-filtering .bpmp-step {
+  width: 22px;
+  height: 22px;
+}
+.bpmp-ov-card.is-filtering .bpmp-pcol.is-hold .bpmp-step {
+  background: transparent;
+  border: 1px solid var(--sd-gray-30);
+  color: var(--sd-gray-60);
+}
+.bpmp-ov-card.is-filtering .bpmp-pcol.is-hold .bpmp-pcol-big small {
+  color: var(--sd-gray-60);
+}
+.bpmp-ov-card.is-filtering .bpmp-hold {
+  margin: 16px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--sd-gray-30);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.bpmp-pos-toggle .sd-btn-quiet {
+  margin-left: 4px;
+}
+
+/* Profil mutu: baris alat di atas kolom (pilihan tampilan dan Atur ulang) */
+.bpmp-ptool {
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px;
+}
+.bpmp-ptool .bpmp-pos-toggle {
+  align-items: center;
+  margin: 0;
+}
+.bpmp-ptool .bpmp-pos-toggle .sd-btn-quiet {
+  margin-left: 4px;
+}
+.bpmp-ptool {
+  margin-bottom: 24px;
+}
+
+/* Profil mutu: pilihan tampilan di header kartu, sejajar dengan Cek detail */
+.bpmp-ov-actions .bpmp-pos-toggle {
+  align-items: center;
+  margin: 0 8px 0 0;
+}
+
+/* Tinggi kolom tetap saat berpindah antara Seluruhnya dan Saring */
+.bpmp-ov-card .bpmp-pcols {
+  min-height: 200px;
+}
+
+/* Progres satdik: total dan tiga tahap sebagai empat ringkasan; label di atas, persentase dan jumlah berdampingan */
+.bpmp-prog-top {
+  grid-template-columns: repeat(4, minmax(0, auto));
+  justify-content: space-between;
+  gap: 12px;
+}
+.bpmp-prog-top > div {
+  gap: 4px;
+  min-width: 0;
+}
+.bpmp-prog-total {
+  padding-right: 12px;
+  border-right: 1px solid var(--sd-gray-20);
+}
+.bpmp-prog-lab {
+  color: var(--sd-gray-60);
+  white-space: nowrap;
+}
+.bpmp-prog-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Ringkasan Progres satdik: empat blok selalu satu baris; label dan angka boleh turun baris bila sempit */
+.bpmp-prog-top {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: stretch;
+  gap: 8px;
+}
+.bpmp-prog-total {
+  padding-right: 8px;
+}
+.bpmp-prog-lab {
+  white-space: normal;
+  align-items: flex-start;
+  line-height: var(--sd-text-bodysmall-line);
+}
+.bpmp-prog-lab .bpmp-swatch {
+  flex: none;
+  margin-top: 3px;
+}
+.bpmp-prog-line {
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 0;
+  white-space: normal;
+}
+
+/* Progres satdik: total sebagai baris induk di atas, tiga tahap sebagai kolom sama lebar tanpa pemisah */
+.bpmp-prog-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.bpmp-prog-top > .bpmp-prog-total {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 0 4px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.bpmp-prog-total .bpmp-prog-pct {
+  font-size: var(--sd-text-headingmedium-size, var(--sd-text-headingsmall-size));
+  line-height: var(--sd-text-headingmedium-line, var(--sd-text-headingsmall-line));
+}
+
+/* Progres satdik: tiga kolom sama lebar; total satdik menyatu di tiap kolom ("29 dari 40 satdik") */
+.bpmp-prog-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.bpmp-prog-top > div {
+  gap: 0;
+}
+.bpmp-prog-top .bpmp-prog-lab {
+  margin-bottom: 2px;
+}
+.bpmp-prog-top .bpmp-prog-n {
+  margin-top: 0;
+}
+
+/* Progres satdik: ringkasan dipadatkan jadi dua baris (label; persentase + jumlah sebaris) */
+.bpmp-prog-top > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+}
+.bpmp-prog-top .bpmp-prog-lab {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.bpmp-prog-top .bpmp-prog-pct {
+  font-size: var(--sd-text-headingmedium-size, var(--sd-text-headingsmall-size));
+  line-height: var(--sd-text-headingmedium-line, var(--sd-text-headingsmall-line));
+}
+
+/* Progres satdik: total satdik jadi data sendiri di kolom pertama; tiga tahap hanya menampilkan jumlahnya */
+.bpmp-prog-top {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.bpmp-prog-top > .bpmp-prog-all {
+  padding-right: 12px;
+  border-right: 1px solid var(--sd-gray-20);
+}
+
+/* Progres satdik: persentase dan jumlah sejajar dengan teks legenda (lewati lebar swatch + jarak) */
+.bpmp-prog-top > div:not(.bpmp-prog-all) .bpmp-prog-pct,
+.bpmp-prog-top > div:not(.bpmp-prog-all) .bpmp-prog-n {
+  position: relative;
+}
+.bpmp-prog-top > div:not(.bpmp-prog-all) {
+  padding-left: 0;
+}
+.bpmp-prog-top > div:not(.bpmp-prog-all) .bpmp-prog-pct {
+  margin-left: 22px;
+}
+
+/* Progres satdik: tanpa blok total; tiga tahap sama lebar */
+.bpmp-prog-top {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Progres satdik: jumlah satdik memakai ukuran teks yang sama dengan label dan angka baris (14px) */
+.bpmp-prog-top .bpmp-prog-n {
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+}
+
+/* Progres satdik: segmen kecil (mis. 1%) tetap terlihat sebagai potongan, angkanya ada di legenda dan tooltip */
+.bpmp-jrow-bar .bpmp-seg {
+  min-width: 6px;
+}
+
+/* Progres satdik: daftar wilayah dibatasi lima teratas, tautan ke daftar lengkap; kolom nama lebih lebar */
+.bpmp-jrow {
+  grid-template-columns: 144px minmax(0, 1fr) 72px;
+}
+.bpmp-jrows-more {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+/* Tautan "Lihat semua": teks sejajar dengan nama wilayah di atasnya (hapus padding + garis tepi tombol) */
+.bpmp-jrows-more > button,
+.bpmp-jrows-more > a {
+  margin-left: -8px;
+}
+
+/* Kartu Ringkasan: deskripsi selebar kartu (judul dan tombol satu baris, deskripsi di baris bawahnya) */
+.bpmp-ov-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.bpmp-ov-titlebox {
+  display: contents;
+}
+.bpmp-ov-titlebox h2 {
+  grid-column: 1;
+  grid-row: 1;
+}
+.bpmp-ov-head .bpmp-ov-actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+.bpmp-ov-titlebox .bpmp-ov-desc {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* Drawer kanan: detail seluruh wilayah tanpa meninggalkan Ringkasan (Seragam belum punya Drawer; memakai token Seragam) */
+body.bpmp-lock {
+  overflow: hidden;
+}
+.bpmp-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.4);
+}
+.bpmp-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100vw);
+  background: var(--sd-white, #fff);
+  box-shadow: var(--sd-elevation-06);
+}
+.bpmp-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--sd-gray-10);
+}
+.bpmp-drawer-head h2 {
+  margin: 0;
+  font-size: var(--sd-text-headingmedium-size, var(--sd-text-headingsmall-size));
+  line-height: var(--sd-text-headingmedium-line, var(--sd-text-headingsmall-line));
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sd-radius-sm);
+  background: transparent;
+  color: var(--sd-gray-90);
+  cursor: pointer;
+}
+.bpmp-drawer-close:hover {
+  background: var(--sd-gray-5, var(--sd-gray-10));
+}
+.bpmp-drawer-close:focus-visible {
+  outline: 2px solid var(--sd-blue-70);
+  outline-offset: 2px;
+}
+.bpmp-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+}
+.bpmp-drawer-desc {
+  margin: 0 0 12px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
+}
+.bpmp-drawer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
+}
+.bpmp-drawer-legend .bpmp-swatch {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+.bpmp-drawer .bpmp-jrow {
+  grid-template-columns: 152px minmax(0, 1fr) 64px;
+}
+.bpmp-drawer .bpmp-jrow.is-sel .bpmp-jrow-l {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bpmp-drawer {
+    animation: bpmp-drawer-in 200ms ease-out;
+  }
+  .bpmp-scrim {
+    animation: bpmp-scrim-in 200ms ease-out;
+  }
+}
+@keyframes bpmp-drawer-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes bpmp-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Drawer: baris sama padatnya dengan kartu */
+.bpmp-drawer .bpmp-jrows {
+  gap: 8px;
+  margin-top: 0;
+}
+.bpmp-drawer .bpmp-stack.bpmp-jrow-bar {
+  height: 20px;
+  margin: 0;
+  border-radius: 2px;
+}
+
+/* Progres satdik: warna mengikuti acuan Status siklus; belum mulai (abu terang), sedang berjalan (satu segmen; warna terbagi menurut tahap dengan biru yang sama dengan Status SPMI), selesai siklus (hijau) */
+.bpmp-jrow-bar .bpmp-seg.st0,
+.bpmp-prog-top .bpmp-swatch.st0,
+.bpmp-drawer-legend .bpmp-swatch.st0 {
+  background: var(--sd-gray-20);
+  color: var(--sd-gray-90);
+}
+.bpmp-prog-top .bpmp-swatch.st5,
+.bpmp-drawer-legend .bpmp-swatch.st5 {
+  /* "Sedang berjalan" = enam tahap Status SPMI: swatch berisi enam biru berjajar */
+  background: linear-gradient(90deg,
+    var(--sd-blue-10) 0 16.66%, var(--sd-blue-20) 16.66% 33.33%, var(--sd-blue-30) 33.33% 50%,
+    var(--sd-blue-40) 50% 66.66%, var(--sd-blue-60) 66.66% 83.33%, var(--sd-blue-80) 83.33% 100%);
+}
+.bpmp-jrow-bar .bpmp-seg.st8,
+.bpmp-prog-top .bpmp-swatch.st8,
+.bpmp-drawer-legend .bpmp-swatch.st8 {
+  background: var(--sd-green-60);
+  color: var(--sd-white, #fff);
+}
+/* Abu terang di atas putih kontrasnya rendah: beri garis tepi tipis */
+.bpmp-jrow-bar .bpmp-seg.st0 {
+  box-shadow: inset 0 0 0 1px var(--sd-gray-30);
+}
+.bpmp-prog-top .bpmp-swatch.st0,
+.bpmp-drawer-legend .bpmp-swatch.st0 {
+  border-color: var(--sd-gray-30);
+}
+
+/* Status SPMI: persentase di dalam bar dan jumlah satdik di ujung, sama dengan Progres satdik; "sudah melewati tahap" memakai biru yang sama dengan "sedang berjalan" (blue-30) */
+.bpmp-ov-card .bpmp-hbar {
+  grid-template-columns: 144px minmax(0, 1fr) 72px;
+}
+.bpmp-ov-card .bpmp-hbar-t {
+  position: relative;
+  height: 20px;
+}
+.bpmp-ov-card .bpmp-hbar-t i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bpmp-hbar-out {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--sd-text-helper-size);
+  line-height: var(--sd-text-helper-line);
+  font-weight: 600;
+  color: var(--sd-gray-90);
+}
+.bpmp-ov-card .bpmp-hbar-v {
+  font-weight: 400;
+  color: var(--sd-gray-60);
+  line-height: var(--sd-text-bodysmall-line);
+  white-space: nowrap;
+}
+.bpmp-jrow-v {
+  white-space: nowrap;
+}
+
+/* Bar progres di tabel (status siklus, perbandingan kabupaten/kota, daftar satdik): biru yang sama dengan bar Status SPMI di Ringkasan */
+.bpmp-barcell .sd-progress > span,
+.bpmp-barcell .sd-progress.is-full > span {
+  background: var(--sd-blue-30);
+}
+
+/* Status SPMI: tiap tahap berwarna biru dari muda ke tua mengikuti Status siklus (M1 muda sampai M6 tua) */
+.bpmp-hbar-t i.st1,
+.bpmp-hbar-t i.st2 {
+  box-shadow: inset 0 0 0 1px var(--sd-blue-30);
+}
+.bpmp-barcell[data-st="1"] .sd-progress > span { background: var(--sd-blue-10); }
+.bpmp-barcell[data-st="2"] .sd-progress > span { background: var(--sd-blue-20); }
+.bpmp-barcell[data-st="3"] .sd-progress > span { background: var(--sd-blue-30); }
+.bpmp-barcell[data-st="4"] .sd-progress > span { background: var(--sd-blue-40); }
+.bpmp-barcell[data-st="5"] .sd-progress > span { background: var(--sd-blue-60); }
+.bpmp-barcell[data-st="6"] .sd-progress > span { background: var(--sd-blue-80); }
+.bpmp-barcell[data-st="7"] .sd-progress > span { background: var(--sd-blue-100); }
+.bpmp-hbar-t i.st1 { background: var(--sd-blue-10); color: var(--sd-gray-90); }
+.bpmp-hbar-t i.st2 { background: var(--sd-blue-20); color: var(--sd-gray-90); }
+.bpmp-hbar-t i.st3 { background: var(--sd-blue-30); color: var(--sd-gray-90); }
+.bpmp-hbar-t i.st4 { background: var(--sd-blue-40); color: var(--sd-gray-90); }
+.bpmp-hbar-t i.st5 { background: var(--sd-blue-60); color: var(--sd-white); }
+.bpmp-hbar-t i.st6 { background: var(--sd-blue-80); color: var(--sd-white); }
+
+/* Progres satdik: segmen tahap yang sangat muda diberi garis tepi tipis; label sempit dipotong rapi */
+.bpmp-jrow-bar .bpmp-seg.st1 {
+  box-shadow: inset 0 0 0 1px var(--sd-blue-30);
+}
+
+/* Sedang berjalan: satu segmen, warna terbagi menurut tahap; label persentase di atas latar putih tipis agar terbaca di semua biru */
+.bpmp-jrow-bar .bpmp-seg.run {
+  color: var(--sd-gray-90);
+}
+/* Label persentase di semua bar: pil putih berisi angka */
+.bpmp-pct {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--sd-gray-90);
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* Persentase di luar bar (nilai kecil): pil yang sama dengan di dalam bar */
+.bpmp-ov-card .bpmp-hbar-out {
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--sd-gray-10);
+  color: var(--sd-gray-90);
+  line-height: 14px;
 }
