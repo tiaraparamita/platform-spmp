@@ -2607,12 +2607,7 @@ body.bpmp-lock {
 .bpmp-car-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
 .bpmp-car-head .sd-banner-title { margin: 0; }
 .bpmp-car-nav { display: flex; align-items: center; gap: 4px; margin: -4px -6px -4px 0; }
-.bpmp-car-dot {
-  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
-  background: var(--sd-gray-40); cursor: pointer;
-}
-.bpmp-car-dot.is-on { background: var(--sd-blue-70); }
-.bpmp-car-dot:focus-visible { outline: 2px solid var(--sd-blue-50); outline-offset: 2px; }
+.bpmp-car-count { min-width: 28px; text-align: center; font-size: var(--sd-text-helper-size, 12px); line-height: var(--sd-text-helper-line, 16px); color: var(--sd-gray-70); font-variant-numeric: tabular-nums; }
 .bpmp-car-slides { display: grid; }
 .bpmp-car-slide { grid-area: 1 / 1; margin: 0; visibility: hidden; }
 .bpmp-car-slide.is-on { visibility: visible; }
