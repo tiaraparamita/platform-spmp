@@ -534,7 +534,17 @@
       var pc = Math.round(pct(cur.stage[5], cur.N)), pp = Math.round(pct(prev.stage[5], prev.N)), d = pc - pp;
       hl.push('<b>' + (d > 0 ? 'Lebih banyak satdik sampai M6.' : d < 0 ? 'Lebih sedikit satdik sampai M6.' : 'Satdik sampai M6 tidak berubah.') + '</b> ' + (d === 0 ? 'Tetap ' + pc + '%' : (d > 0 ? 'Naik ' : 'Turun ') + Math.abs(d) + ' poin, dari ' + pp + '% menjadi ' + pc + '%') + ' dibanding ' + esc(prevYear(S.year)) + '.');
     }
-    var top = hl.length ? sdBanner({ tone: 'info', icon: 'auto-awesome', title: 'Sorotan', className: 'bpmp-ov-insight', children: hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>' }) : '';
+    var top = '';
+    if (hl.length) {
+      /* Sorotan ditampilkan satu per satu; ganti dengan panah, titik, atau tombol panah di papan ketik (tanpa autoplay) */
+      var multi = hl.length > 1;
+      var head = '<div class="bpmp-car-head"><p class="sd-banner-title">Sorotan</p>' + (multi ? '<div class="bpmp-car-nav">' +
+        sdBtn('Sorotan sebelumnya', { variant: 'quiet', size: 'sm', icon: 'chevron-left', onclick: 'B.insight(-1)' }) +
+        hl.map(function (t, i) { return '<button type="button" class="bpmp-car-dot' + (i === 0 ? ' is-on' : '') + '" aria-label="Sorotan ' + (i + 1) + ' dari ' + hl.length + '"' + (i === 0 ? ' aria-current="true"' : '') + ' onclick="B.insight(' + i + ', true)"></button>'; }).join('') +
+        sdBtn('Sorotan berikutnya', { variant: 'quiet', size: 'sm', icon: 'chevron-right', onclick: 'B.insight(1)' }) + '</div>' : '') + '</div>';
+      var slides = '<div class="bpmp-car-slides" aria-live="polite">' + hl.map(function (t, i) { return '<p class="bpmp-car-slide' + (i === 0 ? ' is-on' : '') + '"' + (multi ? ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' dari ' + hl.length + '"' + (i === 0 ? '' : ' inert') : '') + '>' + t + '</p>'; }).join('') + '</div>';
+      top = sdBanner({ tone: 'info', icon: 'auto-awesome', className: 'bpmp-ov-insight', children: '<div class="bpmp-car"' + (multi ? ' role="group" aria-roledescription="carousel" aria-label="Sorotan Status SPMI" onkeydown="B.insightKey(event)"' : '') + '>' + head + slides + '</div>' });
+    }
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {
@@ -1259,6 +1269,15 @@
       var el = document.getElementById(on ? 'bpmp-drawer-close' : 'ov-drawer-trigger');
       if (el) el.focus({ preventScroll: true });
     },
+    insight: function (d, abs) {
+      var box = document.querySelector('.bpmp-ov-insight'); if (!box) return;
+      var sl = box.querySelectorAll('.bpmp-car-slide'), dots = box.querySelectorAll('.bpmp-car-dot'), cur = 0;
+      sl.forEach(function (x, i) { if (x.classList.contains('is-on')) cur = i; });
+      var n = abs ? d : (cur + d + sl.length) % sl.length;
+      sl.forEach(function (x, i) { x.classList.toggle('is-on', i === n); if (i === n) x.removeAttribute('inert'); else x.setAttribute('inert', ''); });
+      dots.forEach(function (x, i) { x.classList.toggle('is-on', i === n); if (i === n) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    },
+    insightKey: function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); B.insight(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); B.insight(1); } },
     drawerKey: function (e) {
       if (e.key === 'Escape') { e.stopPropagation(); B.drawer(false); return; }
       if (e.key !== 'Tab') return;

@@ -2602,3 +2602,17 @@ body.bpmp-lock {
 .bpmp-ov-insight ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .bpmp-ov-insight b { font-weight: 600; }
 .bpmp-ov-card:has(.bpmp-ov-insight) .bpmp-hbars { margin-bottom: 12px; }
+
+/* Sorotan Status SPMI: carousel satu slide; semua slide bertumpuk agar tinggi banner tetap */
+.bpmp-car-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.bpmp-car-head .sd-banner-title { margin: 0; }
+.bpmp-car-nav { display: flex; align-items: center; gap: 4px; margin: -4px -6px -4px 0; }
+.bpmp-car-dot {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--sd-gray-40); cursor: pointer;
+}
+.bpmp-car-dot.is-on { background: var(--sd-blue-70); }
+.bpmp-car-dot:focus-visible { outline: 2px solid var(--sd-blue-50); outline-offset: 2px; }
+.bpmp-car-slides { display: grid; }
+.bpmp-car-slide { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.bpmp-car-slide.is-on { visibility: visible; }
