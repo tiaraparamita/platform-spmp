@@ -2501,13 +2501,6 @@ body.bpmp-lock {
   background: var(--sd-gray-20);
   color: var(--sd-gray-90);
 }
-.bpmp-prog-top .bpmp-swatch.st5,
-.bpmp-drawer-legend .bpmp-swatch.st5 {
-  /* "Sedang berjalan" = enam tahap Status SPMI: swatch berisi enam biru berjajar */
-  background: linear-gradient(90deg,
-    var(--sd-blue-10) 0 16.66%, var(--sd-blue-20) 16.66% 33.33%, var(--sd-blue-30) 33.33% 50%,
-    var(--sd-blue-40) 50% 66.66%, var(--sd-blue-60) 66.66% 83.33%, var(--sd-blue-80) 83.33% 100%);
-}
 .bpmp-jrow-bar .bpmp-seg.st8,
 .bpmp-prog-top .bpmp-swatch.st8,
 .bpmp-drawer-legend .bpmp-swatch.st8 {
@@ -2589,31 +2582,6 @@ body.bpmp-lock {
 /* Progres satdik: segmen tahap yang sangat muda diberi garis tepi tipis; label sempit dipotong rapi */
 .bpmp-jrow-bar .bpmp-seg.st1 {
   box-shadow: inset 0 0 0 1px var(--sd-blue-30);
-}
-
-/* Sedang berjalan: satu segmen, warna terbagi menurut tahap; label persentase di atas latar putih tipis agar terbaca di semua biru */
-.bpmp-jrow-bar .bpmp-seg.run {
-  color: var(--sd-gray-90);
-}
-/* Label persentase di semua bar: pil putih berisi angka */
-.bpmp-pct {
-  display: inline-block;
-  padding: 0 4px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--sd-gray-90);
-  font-weight: 600;
-  line-height: 14px;
-  white-space: nowrap;
-}
-
-/* Persentase di luar bar (nilai kecil): pil yang sama dengan di dalam bar */
-.bpmp-ov-card .bpmp-hbar-out {
-  padding: 0 4px;
-  border-radius: 2px;
-  background: var(--sd-gray-10);
-  color: var(--sd-gray-90);
-  line-height: 14px;
 }
 
 /* Legenda sebaran kematangan di Analisis mutu: warna swatch sama dengan segmen bar */

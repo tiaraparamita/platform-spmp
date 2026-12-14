@@ -453,7 +453,7 @@
   /* ---------- Ringkasan ---------- */
   function attnItem(v, label, hint, go, aria) {
     return '<div class="bpmp-attn-item"><span class="bpmp-attn-value">' + v + '</span><span class="bpmp-attn-label">' + esc(label) + '</span><span class="bpmp-attn-hint">' + esc(hint) + '</span>' +
-      sdBtn('Lihat', { variant: 'secondary', size: 'sm', onclick: go, attrs: 'aria-label="Cek daftar: ' + esc(aria) + '"' }) + '</div>';
+      sdBtn('Cek', { variant: 'secondary', size: 'sm', onclick: go, attrs: 'aria-label="Cek daftar: ' + esc(aria) + '"' }) + '</div>';
   }
   function attentionPanel(cur, set) {
     var isCur = S.year === CURRENT, items = [], N = cur.N, base = "B.go('daftar',{listTab:'progres',inact:false,gap:''";
@@ -531,19 +531,16 @@
     return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Angka di lingkaran adalah skor kematangan rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang. Daftar di samping menunjukkan persentase satdik pada tiap kategori.</p><div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>', 'bpmp-span-5');
   }
   function progSplit(st) { return [{ label: 'Belum mulai', n: st.sc[0], cls: 'st0' }, { label: 'Sedang berjalan', n: st.N - st.sc[0] - st.sc[8], cls: 'st5' }, { label: 'Selesai siklus', n: st.sc[8], cls: 'st8' }]; }
-  /* Label persentase di dalam bar: selalu di dalam pil putih agar terbaca di semua warna */
-  function pctPill(t) { return t ? '<b class="bpmp-pct">' + t + '</b>' : ''; }
-  var STAGE_BLUE = ['blue-10', 'blue-20', 'blue-30', 'blue-40', 'blue-60', 'blue-80', 'blue-100'];
+  /* Label persentase di dalam bar: teks polos mengikuti warna segmen */
+  function pctPill(t) { return t || ''; }
   function progRow(name, st, sel) {
     var ps = progSplit(st), rp = pctSet(ps.map(function (p) { return p.n; }), st.N);
     var aria = name + ': ' + ps.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' satdik)'; }).join(', ');
-    /* "Sedang berjalan" tetap satu segmen dengan satu persentase; warnanya terbagi menurut jumlah satdik di tiap tahap (M1 sampai Refleksi mutu), sama dengan Status SPMI */
-    var run = ps[1].n, acc = 0, stops = [], detail = [];
+    /* "Sedang berjalan" satu segmen satu warna (biru M5 Mengevaluasi); rincian per tahap ada di tooltip */
+    var detail = [];
     for (var k = 1; k <= 7; k++) {
       var n = st.sc[k];
-      if (!n || !run) continue;
-      var a = acc / run * 100; acc += n; var b = acc / run * 100;
-      stops.push('var(--sd-' + STAGE_BLUE[k - 1] + ') ' + a.toFixed(2) + '% ' + b.toFixed(2) + '%');
+      if (!n) continue;
       detail.push(STATUS[k] + ' ' + n);
     }
     return '<div class="bpmp-jrow' + (sel ? ' is-sel' : '') + '"><span class="bpmp-jrow-l" title="' + esc(name) + '">' + esc(name) + '</span><span class="bpmp-stack bpmp-jrow-bar" role="img" aria-label="' + esc(aria) + '">' +
@@ -551,7 +548,7 @@
         var v = pct(p.n, st.N);
         if (!p.n) return '';
         var lab = v >= 9 ? rp[i] + '%' : '';
-        if (i === 1) return '<span class="bpmp-seg run" style="flex:' + v + ';background:linear-gradient(90deg,' + stops.join(',') + ')" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik (' + detail.join(', ') + ')') + '">' + pctPill(lab) + '</span>';
+        if (i === 1) return '<span class="bpmp-seg st5" style="flex:' + v + '" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik (' + detail.join(', ') + ')') + '">' + pctPill(lab) + '</span>';
         return '<span class="bpmp-seg ' + p.cls + '" style="flex:' + v + '" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik') + '">' + pctPill(lab) + '</span>';
       }).join('') + '</span><span class="bpmp-jrow-v">' + st.N + ' satdik</span></div>';
   }
