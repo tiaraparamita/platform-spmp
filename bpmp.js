@@ -534,8 +534,7 @@
       var pc = Math.round(pct(cur.stage[5], cur.N)), pp = Math.round(pct(prev.stage[5], prev.N)), d = pc - pp;
       hl.push('<b>Satdik sampai M6 ' + (d > 0 ? 'naik ' + d + ' poin' : d < 0 ? 'turun ' + Math.abs(d) + ' poin' : 'tidak berubah') + '</b>, dari ' + pp + '% di ' + esc(prevYear(S.year)) + ' menjadi ' + pc + '%.');
     }
-    var top = hl.length ? '<div class="bpmp-ov-insight" role="note" aria-label="Sorotan"><span class="bpmp-insight-ic" aria-hidden="true">' + sdIcon('lightbulb') + '</span>' +
-      (hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>') + '</div>' : '';
+    var top = hl.length ? sdBanner({ tone: 'info', icon: 'lightbulb', className: 'bpmp-ov-insight', children: hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>' }) : '';
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {

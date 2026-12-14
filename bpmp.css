@@ -2595,29 +2595,9 @@ body.bpmp-lock {
 /* Status SPMI: bar berjarak sama dengan Progres satdik (8px); sorotan menempel di dasar kartu */
 .bpmp-ov-card:has(.bpmp-ov-insight) { display: flex; flex-direction: column; }
 .bpmp-ov-card:has(.bpmp-ov-insight) .bpmp-hbars { gap: 8px; margin-top: 12px; }
-.bpmp-ov-insight {
-  margin: auto 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--sd-gray-20);
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: var(--sd-text-bodysmall-size);
-  line-height: var(--sd-text-bodysmall-line);
-  color: var(--sd-gray-90);
-}
-.bpmp-insight-ic {
-  flex: none;
-  display: inline-flex;
-  color: var(--sd-yellow-70);
-}
-.bpmp-insight-ic .sd-icon { width: 20px; height: 20px; }
+.sd-banner.bpmp-ov-insight { margin-top: auto; }
+.bpmp-ov-insight .sd-banner-body { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
 .bpmp-ov-insight p,
-.bpmp-ov-insight ul { margin: 0; min-width: 0; }
-.bpmp-ov-insight ul {
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
+.bpmp-ov-insight ul { margin: 0; }
+.bpmp-ov-insight ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .bpmp-ov-insight b { font-weight: 600; }

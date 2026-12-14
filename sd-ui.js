@@ -121,8 +121,8 @@
    * Banner statis (bukan entry). tone: info (bawaan) | warning | success | critical | neutral. Pesan penting saja, maksimal 3 baris.
    * critical memakai role="alert"; lainnya role="status". Isi children berupa teks sudah aman (HTML hasil esc()).
    */
-  function sdBanner({ tone = 'info', title = '', children = '', action = '', onClose = '', className = '' }) {
-    const icon = { info: 'info', neutral: 'info', warning: 'warning', success: 'check-circle', critical: 'error' }[tone];
+  function sdBanner({ tone = 'info', title = '', children = '', action = '', onClose = '', className = '', icon: iconOverride = '' }) {
+    const icon = iconOverride || { info: 'info', neutral: 'info', warning: 'warning', success: 'check-circle', critical: 'error' }[tone];
     return `<div class="sd-banner sd-banner-${tone}${className ? ' ' + className : ''}" role="${tone === 'critical' ? 'alert' : 'status'}">${icon ? sdIcon(icon) : ''}<div class="sd-banner-body">${title ? `<p class="sd-banner-title">${e(title)}</p>` : ''}${children}${action ? `<div class="sd-banner-actions">${action}</div>` : ''}</div>${onClose ? `<button type="button" class="sd-banner-close" aria-label="Tutup" onclick="${onClose}">${sdIcon('close')}</button>` : ''}</div>`;
   }
 
