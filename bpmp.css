@@ -2611,3 +2611,45 @@ body.bpmp-lock {
 .bpmp-car-slides { display: grid; }
 .bpmp-car-slide { grid-area: 1 / 1; margin: 0; visibility: hidden; }
 .bpmp-car-slide.is-on { visibility: visible; }
+
+/* Tooltip (Seragam): kontainer gray-90, teks putih 14/20, radius 4, padding 8; muncul saat hover atau fokus, Esc menutup */
+.bpmp-tip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--sd-gray-50);
+}
+.bpmp-tip:focus-visible { outline: 2px solid var(--sd-blue-50); outline-offset: 2px; border-radius: 2px; }
+.bpmp-tip-bubble {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--sd-gray-90);
+  color: var(--sd-white);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.bpmp-tip-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 12px;
+  border: 6px solid transparent;
+  border-bottom-color: var(--sd-gray-90);
+}
+.bpmp-tip:hover > .bpmp-tip-bubble,
+.bpmp-tip:focus-visible > .bpmp-tip-bubble { visibility: visible; opacity: 1; }
+.bpmp-tip.is-closed > .bpmp-tip-bubble { visibility: hidden; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .bpmp-tip-bubble { transition: opacity 0.12s; }
+}

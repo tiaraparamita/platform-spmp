@@ -557,6 +557,12 @@
     var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub bpmp-trend' + (dir > 0 ? ' is-up' : dir < 0 ? ' is-down' : '') + '">' + (dir > 0 ? sdIcon('arrow-up') : dir < 0 ? sdIcon('arrow-down') : '') + '<span><span class="bpmp-trend-dir">' + deltaText(cur.avg, prev.avg) + '</span> dari ' + prevYear(S.year) + '</span></p>' : '';
     return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Angka di lingkaran adalah skor kematangan rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang. Daftar di samping menunjukkan persentase satdik pada tiap kategori.</p><div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>', 'bpmp-span-5');
   }
+  /* Penjelasan tiap kategori progres (tooltip; informasi sekunder, tanpa titik di akhir) */
+  var PROG_HELP = { st0: 'Satdik yang belum memulai siklus SPMP', st5: 'Satdik yang sedang di salah satu tahap, dari M1 sampai Refleksi mutu', st8: 'Satdik yang sudah melewati semua tahap, termasuk Refleksi mutu' };
+  function progTip(p, pre) {
+    var id = 'tip-' + pre + '-' + p.cls;
+    return '<span class="bpmp-tip" tabindex="0" aria-describedby="' + id + '" onkeydown="if(event.key===\'Escape\'&&!this.classList.contains(\'is-closed\')){event.stopPropagation();this.classList.add(\'is-closed\')}" onblur="this.classList.remove(\'is-closed\')" onmouseleave="this.classList.remove(\'is-closed\')">' + esc(p.label) + '<span class="bpmp-tip-bubble" role="tooltip" id="' + id + '">' + esc(PROG_HELP[p.cls]) + '</span></span>';
+  }
   function progSplit(st) { return [{ label: 'Belum mulai', n: st.sc[0], cls: 'st0' }, { label: 'Sedang berjalan', n: st.N - st.sc[0] - st.sc[8], cls: 'st5' }, { label: 'Selesai siklus', n: st.sc[8], cls: 'st8' }]; }
   /* Label persentase di dalam bar: teks polos mengikuti warna segmen */
   function pctPill(t) { return t || ''; }
@@ -600,14 +606,14 @@
     }
     var toggle = '<div class="bpmp-pos-toggle" role="group" aria-label="Rincian progres satdik">' + sdChip({ label: totalKab > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah', pressed: mode === 'wilayah', onclick: "B.ovPos('wilayah')", attrs: 'id="ov-pos-wilayah"' }) + sdChip({ label: 'Per jenjang', pressed: mode === 'jenjang', onclick: "B.ovPos('jenjang')", attrs: 'id="ov-pos-jenjang"' }) + '</div>';
     var tp = pctSet(progSplit(cur).map(function (p) { return p.n; }), cur.N);
-    var top = '<div class="bpmp-prog-top" role="group" aria-label="Ringkasan progres ' + cur.N + ' satdik">' + progSplit(cur).map(function (p, i) { return '<div><span class="bpmp-prog-lab"><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + '</span><span class="bpmp-prog-pct">' + tp[i] + '%</span><span class="bpmp-prog-n">' + p.n + ' satdik</span></div>'; }).join('') + '</div>';
+    var top = '<div class="bpmp-prog-top" role="group" aria-label="Ringkasan progres ' + cur.N + ' satdik">' + progSplit(cur).map(function (p, i) { return '<div><span class="bpmp-prog-lab"><i class="bpmp-swatch ' + p.cls + '"></i>' + progTip(p, 'ov') + '</span><span class="bpmp-prog-pct">' + tp[i] + '%</span><span class="bpmp-prog-n">' + p.n + ' satdik</span></div>'; }).join('') + '</div>';
     var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
     return ovCard('Progres satdik', 'tahap', '', '', '', top + toggle + '<div class="bpmp-jrows">' + rows + '</div>' + moreBtn, 'bpmp-span-6', "B.go('daftar',{})", '', desc, link);
   }
   /* Drawer kanan: seluruh wilayah dengan bar yang sama. Seragam belum punya komponen Drawer; ini dibangun dari token Seragam. */
   function progDrawer() {
     var kk = progKabRanked();
-    var legend = '<p class="bpmp-drawer-legend" aria-hidden="true">' + progSplit({ sc: [0, 0, 0, 0, 0, 0, 0, 0, 0], N: 0 }).map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + '</span>'; }).join('') + '</p>';
+    var legend = '<p class="bpmp-drawer-legend">' + progSplit({ sc: [0, 0, 0, 0, 0, 0, 0, 0, 0], N: 0 }).map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + progTip(p, 'dr') + '</span>'; }).join('') + '</p>';
     return '<div class="bpmp-scrim" onclick="B.drawer(false)"></div>' +
       '<aside class="bpmp-drawer" id="bpmp-drawer" role="dialog" aria-modal="true" aria-labelledby="bpmp-drawer-title" onkeydown="B.drawerKey(event)">' +
       '<div class="bpmp-drawer-head"><h2 id="bpmp-drawer-title">Progres satdik per wilayah</h2><button type="button" class="bpmp-drawer-close" id="bpmp-drawer-close" aria-label="Tutup" onclick="B.drawer(false)">' + sdIcon('close') + '</button></div>' +
