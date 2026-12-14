@@ -2618,7 +2618,9 @@ body.bpmp-lock {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
+  height: 16px;
   margin-left: 4px;
+  line-height: 0;
   color: var(--sd-gray-60);
   cursor: help;
 }
@@ -2628,8 +2630,9 @@ body.bpmp-lock {
 .bpmp-tip-bubble {
   position: absolute;
   z-index: 20;
-  top: calc(100% + 8px);
-  left: -12px;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
   width: max-content;
   max-width: 240px;
   padding: 8px;
@@ -2649,7 +2652,8 @@ body.bpmp-lock {
   content: "";
   position: absolute;
   bottom: 100%;
-  left: 12px;
+  left: 50%;
+  margin-left: -6px;
   border: 6px solid transparent;
   border-bottom-color: var(--sd-gray-90);
 }
