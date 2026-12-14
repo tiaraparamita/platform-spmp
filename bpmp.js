@@ -548,14 +548,32 @@
     }
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
-  function ovRefleksi(cur, prev) {
-    if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-5');
+  function ovRefleksi(cur, prev, ys) {
+    if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-7');
     var v = Math.round(cur.avg / 30 * 100);
     var ring = '<div class="bpmp-ring" role="img" aria-label="Skor kematangan rerata ' + esc(nfs(cur.avg)) + ' dari 30" style="--v:' + v + '"><span><b>' + nfs(cur.avg) + '</b>dari 30</span></div>';
     var lv = plist(LEVELS.map(function (l, k) { return [l, P(cur.dist[k], cur.mats)]; }));
     var dir = prev && prev.avg !== null ? Math.round((cur.avg - prev.avg) * 10) : 0;
     var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub bpmp-trend' + (dir > 0 ? ' is-up' : dir < 0 ? ' is-down' : '') + '">' + (dir > 0 ? sdIcon('arrow-up') : dir < 0 ? sdIcon('arrow-down') : '') + '<span><span class="bpmp-trend-dir">' + deltaText(cur.avg, prev.avg) + '</span> dari ' + prevYear(S.year) + '</span></p>' : '';
-    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Angka di lingkaran adalah skor kematangan rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang. Daftar di samping menunjukkan persentase satdik pada tiap kategori.</p><div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>', 'bpmp-span-5');
+    var left = '<div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>';
+    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Angka di lingkaran adalah skor kematangan rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang. Daftar di samping menunjukkan persentase satdik pada tiap kategori.</p><div class="bpmp-refl-grid">' + left + scoreTrend(ys) + '</div>', 'bpmp-span-7');
+  }
+  /* Tren skor rerata per tahun ajaran (garis); sumbu y mengikuti batas kategori 6, 12, 18, 24, 30 */
+  function scoreTrend(ys) {
+    var W = 320, H = 176, L = 28, R = 12, T = 22, B = 30, iw = W - L - R, ih = H - T - B, pad = 34;
+    var X = function (i) { return L + pad + (YEARS.length === 1 ? (iw - 2 * pad) / 2 : i * (iw - 2 * pad) / (YEARS.length - 1)); };
+    var Y = function (v) { return T + (30 - v) / 24 * ih; };
+    var grid = [6, 12, 18, 24, 30].map(function (v) { return '<line class="bpmp-tr-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="bpmp-tr-ax" x="' + (L - 6) + '" y="' + Y(v).toFixed(1) + '" text-anchor="end" dominant-baseline="central">' + v + '</text>'; }).join('');
+    var pts = YEARS.map(function (y, i) { var a = ys[y] && ys[y].mats ? ys[y].avg : null; return { y: y, i: i, v: a, x: X(i), cy: a === null ? 0 : Y(a) }; });
+    var have = pts.filter(function (p) { return p.v !== null; });
+    var line = have.length > 1 ? '<polyline class="bpmp-tr-line" points="' + have.map(function (p) { return p.x.toFixed(1) + ',' + p.cy.toFixed(1); }).join(' ') + '"/>' : '';
+    var dots = pts.map(function (p) {
+      var cur = p.y === S.year, lab = '<text class="bpmp-tr-x' + (cur ? ' is-cur' : '') + '" x="' + p.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(p.y) + '</text>';
+      if (p.v === null) return lab + '<text class="bpmp-tr-none" x="' + p.x.toFixed(1) + '" y="' + (Y(15) + 4).toFixed(1) + '" text-anchor="middle">Belum ada data</text>';
+      return lab + '<circle class="bpmp-tr-dot' + (cur ? ' is-cur' : '') + '" cx="' + p.x.toFixed(1) + '" cy="' + p.cy.toFixed(1) + '" r="' + (cur ? 6 : 5) + '"><title>' + esc(p.y + ': skor rerata ' + nfs(p.v) + ' dari 30 (' + ys[p.y].mats + ' satdik)') + '</title></circle><text class="bpmp-tr-val' + (cur ? ' is-cur' : '') + '" x="' + p.x.toFixed(1) + '" y="' + (p.cy - 12).toFixed(1) + '" text-anchor="middle">' + nfs(p.v) + '</text>';
+    }).join('');
+    var aria = 'Tren skor kematangan rerata per tahun ajaran: ' + pts.map(function (p) { return p.y + ' ' + (p.v === null ? 'belum ada data' : nfs(p.v) + ' dari 30'); }).join(', ');
+    return '<div class="bpmp-trend-box"><p class="bpmp-trend-title">Tren skor rerata per tahun ajaran</p><svg class="bpmp-trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + grid + line + dots + '</svg></div>';
   }
   /* Penjelasan tiap kategori progres (tooltip; informasi sekunder, tanpa titik di akhir) */
   var PROG_HELP = { st0: 'Satdik yang belum memulai siklus SPMP', st5: 'Satdik yang sedang di salah satu tahap, dari M1 sampai Refleksi mutu', st8: 'Satdik yang sudah melewati semua tahap, termasuk Refleksi mutu' };
@@ -653,7 +671,7 @@
   }
   function ovKegiatan(cur) {
     var a = cur.act;
-    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-7');
+    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-5');
     var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
     var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
     var stats3 = [['Kegiatan direncanakan', String(a.acts), 'dari ' + a.withActs + ' satdik'], ['Butuh anggaran', P(a.budget, a.acts), a.budget + ' kegiatan'], ['Total anggaran', rupiah(a.cost)]];
@@ -662,7 +680,7 @@
     if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') });
     var curV = views.filter(function (v) { return v.key === S.actView; })[0] || views[0];
     var toggle = views.length > 1 ? '<div class="bpmp-pos-toggle" role="group" aria-label="Sebaran kegiatan">' + views.map(function (v) { return sdChip({ label: v.label, pressed: v === curV, onclick: "B.ovAct('" + v.key + "')", attrs: 'id="ov-act-' + v.key + '"' }); }).join('') + '</div>' : '';
-    return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-7');
+    return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-5');
   }
   function ovProfil(cur) {
     if (!cur.started) return ovEmpty('Profil mutu', 'profil', 'Belum ada satdik yang menetapkan prioritas.', 'bpmp-span-8');
@@ -703,10 +721,10 @@
     return ovCard('Profil mutu', 'profil', '', '', '', body, 'bpmp-span-8' + (filtering ? ' is-filtering' : ''), '', reset, filtering ? 'Pilih dimensi, lalu indikator untuk melihat akar masalahnya. Pilih Semua untuk kembali.' : '');
   }
   function ringkasan() {
-    var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null;
+    var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null, ys = {}; YEARS.forEach(function (y) { ys[y] = y === S.year ? cur : stats(y, set); });
     return titleBanner(ringkasanWil(), 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda.', '', '', true) +
       '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-ov">' +
-      ovProfil(cur) + '<div class="bpmp-compact bpmp-span-4">' + attentionPanel(cur, set) + '</div>' + ovSatdik(cur, set) + ovTahap(cur, prev) + ovKegiatan(cur) + ovRefleksi(cur, prev) + '</div></main>';
+      ovProfil(cur) + '<div class="bpmp-compact bpmp-span-4">' + attentionPanel(cur, set) + '</div>' + ovSatdik(cur, set) + ovTahap(cur, prev) + ovKegiatan(cur) + ovRefleksi(cur, prev, ys) + '</div></main>';
   }
   var ANALISIS = { status: 'Status SPMI', kegiatan: 'Kegiatan', matang: 'Kematangan budaya mutu', profil: 'Profil mutu' };
   function analisis() {
