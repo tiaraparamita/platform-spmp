@@ -522,20 +522,20 @@
     /* Sorotan: hal yang tidak terbaca langsung dari bar (titik macet, wilayahnya, dan perubahan dari tahun sebelumnya) */
     var mx = 1; for (var q = 2; q <= 7; q++) if (cur.sc[q] > cur.sc[mx]) mx = q;
     var hl = [];
-    function insight(tone, icon, head, detail) { return '<li class="bpmp-insight is-' + tone + '"><span class="bpmp-insight-ic" aria-hidden="true">' + sdIcon(icon) + '</span><span class="bpmp-insight-tx"><b>' + head + '</b><span>' + detail + '</span></span></li>'; }
     if (cur.sc[mx] > 0) {
       var wil = '';
       if (S.kab === 'all') {
         var top1 = null; progKabRanked().forEach(function (x) { if (x.st.sc[mx] > (top1 ? top1.st.sc[mx] : 0)) top1 = x; });
         if (top1) wil = ', terbanyak di ' + top1.k + ' (' + top1.st.sc[mx] + ' satdik)';
       }
-      hl.push(insight('warn', 'bar-chart', 'Paling banyak berhenti di ' + esc(STATUS[mx]), cur.sc[mx] + ' satdik' + esc(wil)));
+      hl.push('<b>Paling banyak berhenti di ' + esc(STATUS[mx]) + '</b>: ' + cur.sc[mx] + ' satdik' + esc(wil) + '.');
     }
     if (prev && prev.N) {
-      var pc = pct(cur.stage[5], cur.N), pp = pct(prev.stage[5], prev.N), d = Math.round(pc) - Math.round(pp);
-      hl.push(insight(d > 0 ? 'up' : d < 0 ? 'down' : 'flat', d > 0 ? 'arrow-up' : d < 0 ? 'arrow-down' : 'swap-horiz', 'Satdik sampai M6 ' + (d > 0 ? 'naik ' + d + ' poin' : d < 0 ? 'turun ' + Math.abs(d) + ' poin' : 'tidak berubah'), 'Dari ' + Math.round(pp) + '% di ' + esc(prevYear(S.year)) + ' menjadi ' + Math.round(pc) + '%'));
+      var pc = Math.round(pct(cur.stage[5], cur.N)), pp = Math.round(pct(prev.stage[5], prev.N)), d = pc - pp;
+      hl.push('<b>Satdik sampai M6 ' + (d > 0 ? 'naik ' + d + ' poin' : d < 0 ? 'turun ' + Math.abs(d) + ' poin' : 'tidak berubah') + '</b>, dari ' + pp + '% di ' + esc(prevYear(S.year)) + ' menjadi ' + pc + '%.');
     }
-    var top = hl.length ? '<ul class="bpmp-ov-insight" aria-label="Sorotan">' + hl.join('') + '</ul>' : '';
+    var top = hl.length ? '<div class="bpmp-ov-insight" role="note" aria-label="Sorotan"><span class="bpmp-insight-ic" aria-hidden="true">' + sdIcon('lightbulb') + '</span>' +
+      (hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>') + '</div>' : '';
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {
