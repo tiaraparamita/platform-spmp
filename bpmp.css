@@ -2695,3 +2695,18 @@ body.bpmp-lock {
 .bpmp-act-name { color: var(--sd-gray-90); }
 .bpmp-act-n { color: var(--sd-gray-60); text-align: right; }
 .bpmp-act-pct { font-weight: 600; color: var(--sd-gray-90); text-align: right; }
+
+/* Kegiatan: label pendek di atas, angka dan keterangan sebaris di bawah (sama dengan ringkasan Progres satdik) */
+.bpmp-ov-card .bpmp-statrow > div { flex-direction: column; }
+.bpmp-ov-card .bpmp-statrow p { display: flex; align-items: baseline; gap: 8px; margin: 0; }
+.bpmp-ov-card .bpmp-statrow i {
+  font-style: normal;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-60);
+  white-space: nowrap;
+}
+/* Legenda pie: rapat dengan pie dan lebarnya dibatasi agar nama dan angka tidak berjauhan */
+.bpmp-act-legend { flex: 0 1 340px; }
+.bpmp-act-legend li { grid-template-columns: 12px minmax(0, 1fr) 96px 40px; }
+.bpmp-act-row { gap: 32px; }

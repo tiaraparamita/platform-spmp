@@ -508,7 +508,7 @@
     return '<ul class="bpmp-plist">' + items.map(function (t) { return '<li><span title="' + esc(t[0]) + '">' + esc(t[0]) + '</span><b>' + t[1] + '</b></li>'; }).join('') + '</ul>';
   }
   function statRow(items) {
-    return '<div class="bpmp-statrow">' + items.map(function (t) { return '<div><b>' + t[1] + '</b><span>' + esc(t[0]) + '</span></div>'; }).join('') + '</div>';
+    return '<div class="bpmp-statrow">' + items.map(function (t) { return '<div><span>' + esc(t[0]) + '</span><p><b>' + t[1] + '</b>' + (t[2] ? '<i>' + esc(t[2]) + '</i>' : '') + '</p></div>'; }).join('') + '</div>';
   }
   function ovTahap(cur, prev) {
     if (!cur.N) return ovEmpty('Status SPMI', 'tahap', 'Belum ada satdik pada saringan ini.', 'bpmp-span-6');
@@ -656,7 +656,7 @@
     if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-7');
     var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
     var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
-    var stats3 = [['kegiatan direncanakan oleh ' + a.withActs + ' satdik', String(a.acts)], ['kegiatan butuh anggaran', P(a.budget, a.acts)], ['total anggaran kegiatan', rupiah(a.cost)]];
+    var stats3 = [['Kegiatan direncanakan', String(a.acts), 'dari ' + a.withActs + ' satdik'], ['Butuh anggaran', P(a.budget, a.acts), a.budget + ' kegiatan'], ['Total anggaran', rupiah(a.cost)]];
     var views = [];
     if (a.evaluated) views.push({ key: 'evaluasi', label: 'Hasil evaluasi', html: actPie(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Persentase dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi') });
     if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') });
