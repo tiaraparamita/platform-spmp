@@ -561,7 +561,7 @@
   var PROG_HELP = { st0: 'Satdik yang belum memulai siklus SPMP', st5: 'Satdik yang sedang di salah satu tahap, dari M1 sampai Refleksi mutu', st8: 'Satdik yang sudah melewati semua tahap, termasuk Refleksi mutu' };
   function progTip(p, pre) {
     var id = 'tip-' + pre + '-' + p.cls;
-    return '<span class="bpmp-tip" tabindex="0" aria-describedby="' + id + '" onkeydown="if(event.key===\'Escape\'&&!this.classList.contains(\'is-closed\')){event.stopPropagation();this.classList.add(\'is-closed\')}" onblur="this.classList.remove(\'is-closed\')" onmouseleave="this.classList.remove(\'is-closed\')">' + esc(p.label) + '<span class="bpmp-tip-bubble" role="tooltip" id="' + id + '">' + esc(PROG_HELP[p.cls]) + '</span></span>';
+    return esc(p.label) + '<span class="bpmp-tip" tabindex="0" role="button" aria-label="Arti ' + esc(p.label) + '" aria-describedby="' + id + '" onkeydown="if(event.key===\'Escape\'&&!this.classList.contains(\'is-closed\')){event.stopPropagation();this.classList.add(\'is-closed\')}" onblur="this.classList.remove(\'is-closed\')" onmouseleave="this.classList.remove(\'is-closed\')">' + sdIcon('info') + '<span class="bpmp-tip-bubble" role="tooltip" id="' + id + '">' + esc(PROG_HELP[p.cls]) + '</span></span>';
   }
   function progSplit(st) { return [{ label: 'Belum mulai', n: st.sc[0], cls: 'st0' }, { label: 'Sedang berjalan', n: st.N - st.sc[0] - st.sc[8], cls: 'st5' }, { label: 'Selesai siklus', n: st.sc[8], cls: 'st8' }]; }
   /* Label persentase di dalam bar: teks polos mengikuti warna segmen */
