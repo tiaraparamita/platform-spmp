@@ -1,4 +1,4 @@
-/* Dashboard BPMP. Hanya token Seragam (var(--sd-*)); tanpa hex, rgb, atau ukuran huruf angka. */
+/* Dasbor BPMP. Hanya token Seragam (var(--sd-*)); tanpa hex, rgb, atau ukuran huruf angka. */
 
 .wrap.page-bpmp {
   display: flex;

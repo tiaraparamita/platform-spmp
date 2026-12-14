@@ -16,19 +16,19 @@
     '20-nov': ROOT + 'spmp.html',
     bpmp: ROOT + 'bpmp.html'
   };
-  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor', bpmp: 'Dashboard BPMP' };
-  /* Halaman Dashboard BPMP bukan salinan aplikasi sekolah: tampilan sekolah selalu dibuka di Opsi 20 Nov. */
+  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor', bpmp: 'Dasbor BPMP' };
+  /* Halaman Dasbor BPMP bukan salinan aplikasi sekolah: tampilan sekolah selalu dibuka di Opsi 20 Nov. */
   function appTarget() { return VER === 'rapor' || VER === 'bpmp' ? '20-nov' : VER; }
 
   var GROUPS = [
     ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
-    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draf di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draf di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draf di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
+    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
     ['Siklus SPMI dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
     ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
     ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
-    ['Dashboard BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
+    ['Dasbor BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
@@ -275,7 +275,7 @@
   }
 
   /* Tampil atau sembunyikan bar. Pilihan disimpan di peramban (bukan kunci "spmp-", agar tidak terhapus saat reset)
-   * dan hanya berlaku di Dashboard BPMP, tempat tombolnya ada (menu akun). */
+   * dan hanya berlaku di Dasbor BPMP, tempat tombolnya ada (menu akun). */
   var VIS_KEY = 'proto-bar-visible';
   function barVisible() { try { return localStorage.getItem(VIS_KEY) !== '0'; } catch (e) { return true; } }
   function applyVisibility() { if (bar) bar.hidden = VER === 'bpmp' && !barVisible(); }
