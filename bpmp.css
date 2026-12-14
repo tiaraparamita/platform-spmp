@@ -2615,3 +2615,11 @@ body.bpmp-lock {
   color: var(--sd-gray-90);
   line-height: 14px;
 }
+
+/* Legenda sebaran kematangan di Analisis mutu: warna swatch sama dengan segmen bar */
+.bpmp-panel .bpmp-swatch.lv0 { background: var(--sd-blue-10); }
+.bpmp-panel .bpmp-swatch.lv1 { background: var(--sd-blue-30); }
+.bpmp-panel .bpmp-swatch.lv2 { background: var(--sd-blue-60); }
+.bpmp-panel .bpmp-swatch.lv3 { background: var(--sd-blue-80); }
+.bpmp-panel .bpmp-swatch.lv4 { background: var(--sd-blue-100); }
+.bpmp-panel .bpmp-swatch.lv0 { box-shadow: inset 0 0 0 1px var(--sd-blue-30); }
