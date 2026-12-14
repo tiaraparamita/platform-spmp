@@ -634,13 +634,27 @@
     var legend = '<ul class="bpmp-pie-legend">' + parts.map(function (p) { return '<li><i class="bpmp-swatch ' + p.cls + '"></i><span>' + esc(p.label) + '</span><b>' + p.n + ' kegiatan</b></li>'; }).join('') + '</ul>';
     return '<div class="bpmp-pie-box"><p class="bpmp-pie-title">' + esc(label) + '</p><p class="bpmp-pie-unit">' + esc(unitText) + '</p><div class="bpmp-pie-row"><svg class="bpmp-pie" viewBox="0 0 120 120" role="img" aria-label="' + esc(aria) + '">' + shapes + texts + '</svg>' + legend + '</div></div>';
   }
-  /* Sebaran kegiatan sebagai bar bertumpuk (gaya sama dengan Progres satdik), legenda berisi jumlah dan persentase */
-  function actBar(parts, total, label, unitText) {
-    var rp = pctSet(parts.map(function (p) { return p.n; }), total);
-    var aria = label + ': ' + parts.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' kegiatan)'; }).join(', ');
-    var segs = parts.map(function (p, i) { var v = pct(p.n, total); return p.n ? '<span class="bpmp-seg ' + p.cls + '" style="flex:' + v + '" title="' + esc(p.label + ': ' + p.n + ' kegiatan') + '">' + (v >= 9 ? rp[i] + '%' : '') + '</span>' : ''; }).join('');
-    var legend = '<ul class="bpmp-act-legend">' + parts.map(function (p, i) { return '<li><i class="bpmp-swatch ' + p.cls + '"></i><span>' + esc(p.label) + '</span><b>' + p.n + ' kegiatan</b><span class="bpmp-act-pct">' + rp[i] + '%</span></li>'; }).join('') + '</ul>';
-    return '<div class="bpmp-act"><p class="bpmp-pie-title">' + esc(label) + '</p><p class="bpmp-pie-unit">' + esc(unitText) + '</p><div class="bpmp-stack bpmp-act-bar" role="img" aria-label="' + esc(aria) + '">' + segs + '</div>' + legend + '</div>';
+  /* Sebaran kegiatan sebagai donat: irisan diurut dari yang terbesar searah jarum jam dari atas, label hanya di irisan lebar, legenda berisi jumlah dan persentase */
+  function actDonut(parts, total, label, unitText) {
+    var live = parts.filter(function (p) { return p.n > 0; }).sort(function (x, y) { return y.n - x.n; });
+    var rp = pctSet(live.map(function (p) { return p.n; }), total);
+    var cx = 70, cy = 70, ro = 66, ri = 36, a0 = -Math.PI / 2, shapes = '', texts = '';
+    var pt = function (ang, r) { return [(cx + r * Math.cos(ang)).toFixed(2), (cy + r * Math.sin(ang)).toFixed(2)]; };
+    live.forEach(function (p, i) {
+      var f = p.n / total, a1 = a0 + f * 2 * Math.PI, tip = esc(p.label + ': ' + p.n + ' kegiatan (' + rp[i] + '%)');
+      if (live.length === 1) {
+        shapes += '<path class="bpmp-pie-s ' + p.cls + '" fill-rule="evenodd" d="M' + (cx - ro) + ' ' + cy + ' a' + ro + ' ' + ro + ' 0 1 0 ' + (2 * ro) + ' 0 a' + ro + ' ' + ro + ' 0 1 0 ' + (-2 * ro) + ' 0 Z M' + (cx - ri) + ' ' + cy + ' a' + ri + ' ' + ri + ' 0 1 1 ' + (2 * ri) + ' 0 a' + ri + ' ' + ri + ' 0 1 1 ' + (-2 * ri) + ' 0 Z"><title>' + tip + '</title></path>';
+      } else {
+        var o0 = pt(a0, ro), o1 = pt(a1, ro), i1 = pt(a1, ri), i0 = pt(a0, ri), lg = f > 0.5 ? 1 : 0;
+        shapes += '<path class="bpmp-pie-s ' + p.cls + '" d="M' + o0[0] + ' ' + o0[1] + ' A' + ro + ' ' + ro + ' 0 ' + lg + ' 1 ' + o1[0] + ' ' + o1[1] + ' L' + i1[0] + ' ' + i1[1] + ' A' + ri + ' ' + ri + ' 0 ' + lg + ' 0 ' + i0[0] + ' ' + i0[1] + ' Z"><title>' + tip + '</title></path>';
+      }
+      if (f >= 0.12) { var m = pt((a0 + a1) / 2, live.length === 1 ? ri + 0 : (ro + ri) / 2); texts += '<text class="bpmp-pie-t ' + p.cls + '" x="' + (live.length === 1 ? cx : m[0]) + '" y="' + (live.length === 1 ? cy - ri - (ro - ri) / 2 + 0 : m[1]) + '" text-anchor="middle" dominant-baseline="central">' + rp[i] + '%</text>'; }
+      a0 = a1;
+    });
+    var center = '<text class="bpmp-donut-n" x="' + cx + '" y="' + (cy - 5) + '" text-anchor="middle" dominant-baseline="central">' + total + '</text><text class="bpmp-donut-u" x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" dominant-baseline="central">kegiatan</text>';
+    var aria = label + ': ' + live.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' kegiatan)'; }).join(', ');
+    var legend = '<ul class="bpmp-act-legend">' + live.map(function (p, i) { return '<li><i class="bpmp-swatch ' + p.cls + '"></i><span class="bpmp-act-name">' + esc(p.label) + '</span><span class="bpmp-act-sub">' + p.n + ' kegiatan, ' + rp[i] + '%</span></li>'; }).join('') + '</ul>';
+    return '<div class="bpmp-act"><p class="bpmp-pie-title">' + esc(label) + '</p><p class="bpmp-pie-unit">' + esc(unitText) + '</p><div class="bpmp-act-row"><svg class="bpmp-donut" viewBox="0 0 140 140" role="img" aria-label="' + esc(aria) + '">' + shapes + texts + center + '</svg>' + legend + '</div></div>';
   }
   function ovKegiatan(cur) {
     var a = cur.act;
@@ -648,7 +662,7 @@
     var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
     var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
     var stats3 = [['kegiatan direncanakan oleh ' + a.withActs + ' satdik', String(a.acts)], ['kegiatan butuh anggaran', P(a.budget, a.acts)], ['total anggaran kegiatan', rupiah(a.cost)]];
-    var pies = (a.evaluated ? actBar(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Persentase dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi') : '') + (a.followed ? actBar(fu, a.followed, 'Jenis tindak lanjut', 'Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') : '');
+    var pies = (a.evaluated ? actDonut(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Persentase dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi') : '') + (a.followed ? actDonut(fu, a.followed, 'Jenis tindak lanjut', 'Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') : '');
     return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + (pies ? '<div class="bpmp-pies">' + pies + '</div>' : ''), 'bpmp-span-7');
   }
   function ovProfil(cur) {
