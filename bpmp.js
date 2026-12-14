@@ -526,9 +526,10 @@
       var wil = '';
       if (S.kab === 'all') {
         var top1 = null; progKabRanked().forEach(function (x) { if (x.st.sc[mx] > (top1 ? top1.st.sc[mx] : 0)) top1 = x; });
-        if (top1) wil = ' Terbanyak di ' + top1.k + ' (' + top1.st.sc[mx] + ' satdik).';
+        if (top1) wil = ' Terbanyak di ' + top1.k + '.';
       }
-      hl.push('<b>Titik macet di ' + esc(STATUS[mx]) + '.</b> ' + cur.sc[mx] + ' dari ' + cur.N + ' satdik (' + Math.round(pct(cur.sc[mx], cur.N)) + '%) berhenti di tahap ini dan belum lanjut.' + esc(wil));
+      var nxt = mx <= 5 ? 'M' + (mx + 1) : mx === 6 ? 'refleksi mutu' : 'selesai siklus';
+      hl.push('<b>Paling banyak tertahan di ' + esc(STATUS[mx]) + '.</b> ' + cur.sc[mx] + ' satdik (' + Math.round(pct(cur.sc[mx], cur.N)) + '%) sedang di tahap ini, belum lanjut ke ' + nxt + '.' + esc(wil));
     }
     if (prev && prev.N) {
       var pc = Math.round(pct(cur.stage[5], cur.N)), pp = Math.round(pct(prev.stage[5], prev.N)), d = pc - pp;
