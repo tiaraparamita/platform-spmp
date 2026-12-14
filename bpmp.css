@@ -2591,3 +2591,10 @@ body.bpmp-lock {
 .bpmp-panel .bpmp-swatch.lv3 { background: var(--sd-blue-80); }
 .bpmp-panel .bpmp-swatch.lv4 { background: var(--sd-blue-100); }
 .bpmp-panel .bpmp-swatch.lv0 { box-shadow: inset 0 0 0 1px var(--sd-blue-30); }
+
+/* Status SPMI: ringkasan tiga angka tanpa swatch, jadi tanpa indentasi; bar diberi jarak dari ringkasan */
+.bpmp-prog-top.bpmp-prog-top-plain > div:not(.bpmp-prog-all) .bpmp-prog-pct { margin-left: 0; }
+.bpmp-prog-top-plain + .bpmp-hbars { margin-top: 16px; }
+/* Status SPMI: bar mengisi sisa tinggi kartu agar seimbang dengan Progres satdik di sebelahnya */
+.bpmp-ov-card:has(.bpmp-prog-top-plain) { display: flex; flex-direction: column; }
+.bpmp-ov-card:has(.bpmp-prog-top-plain) .bpmp-hbars { flex: 1; justify-content: space-between; gap: 8px; }
