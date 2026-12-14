@@ -519,16 +519,23 @@
           '<span class="bpmp-hbar-t"><i class="st' + (k + 1) + '" style="width:' + p + '%">' + (inside ? pctPill(p + '%') : '') + '</i>' + (inside ? '' : '<b class="bpmp-hbar-out" style="left:calc(' + p + '% + 6px)">' + p + '%</b>') + '</span>' +
           '<span class="bpmp-hbar-v">' + cur.stage[k] + ' satdik</span></div>';
       }).join('') + '</div>';
-    /* Ringkasan tiga angka, sejajar dengan kartu Progres satdik di sebelahnya */
+    /* Sorotan: hal yang tidak terbaca langsung dari bar (titik macet, wilayahnya, dan perubahan dari tahun sebelumnya) */
     var mx = 1; for (var q = 2; q <= 7; q++) if (cur.sc[q] > cur.sc[mx]) mx = q;
-    var sums = [
-      ['Sudah memulai', Math.round(pct(cur.stage[0], cur.N)) + '%', cur.stage[0] + ' satdik'],
-      ['Paling banyak berhenti di', STATUS[mx].split(' ')[0], STATUS[mx].split(' ')[1] + ', ' + cur.sc[mx] + ' satdik'],
-      /* Tanpa aktivitas hanya ada untuk tahun ajaran berjalan; tahun lain memakai satdik yang sampai tahap akhir */
-      S.year === CURRENT ? ['Tanpa aktivitas ' + Math.round(INACTIVE_DAYS / 30) + ' bulan atau lebih', Math.round(pct(cur.inactN, cur.N)) + '%', cur.inactN + ' satdik'] : ['Sudah sampai M6', Math.round(pct(cur.stage[5], cur.N)) + '%', cur.stage[5] + ' satdik']
-    ];
-    var top = '<div class="bpmp-prog-top bpmp-prog-top-plain" role="group" aria-label="Ringkasan status SPMI">' + sums.map(function (x) { return '<div><span class="bpmp-prog-lab">' + esc(x[0]) + '</span><span class="bpmp-prog-pct">' + esc(x[1]) + '</span><span class="bpmp-prog-n">' + esc(x[2]) + '</span></div>'; }).join('') + '</div>';
-    return ovCard('Status SPMI', 'tahap', '', '', '', top + rows, 'bpmp-span-6');
+    var hl = [];
+    if (cur.sc[mx] > 0) {
+      var nm = STATUS[mx], wil = '';
+      if (S.kab === 'all') {
+        var top1 = null; progKabRanked().forEach(function (x) { if (x.st.sc[mx] > (top1 ? top1.st.sc[mx] : 0)) top1 = x; });
+        if (top1) wil = ', terbanyak di ' + top1.k + ' (' + top1.st.sc[mx] + ' satdik)';
+      }
+      hl.push('<b>Paling banyak berhenti di ' + esc(nm) + '</b>: ' + cur.sc[mx] + ' satdik' + esc(wil) + '.');
+    }
+    if (prev && prev.N) {
+      var d = Math.round(pct(cur.stage[5], cur.N) - pct(prev.stage[5], prev.N));
+      hl.push('<b>Sampai M6 ' + (d > 0 ? 'naik ' + d + ' poin' : d < 0 ? 'turun ' + Math.abs(d) + ' poin' : 'tidak berubah') + '</b> dari ' + esc(prevYear(S.year)) + ' (' + Math.round(pct(prev.stage[5], prev.N)) + '% menjadi ' + Math.round(pct(cur.stage[5], cur.N)) + '%).');
+    }
+    var top = hl.length ? '<ul class="bpmp-ov-insight" aria-label="Sorotan">' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '';
+    return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {
     if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-5');
