@@ -2601,3 +2601,4 @@ body.bpmp-lock {
 .bpmp-ov-insight ul { margin: 0; }
 .bpmp-ov-insight ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .bpmp-ov-insight b { font-weight: 600; }
+.bpmp-ov-card:has(.bpmp-ov-insight) .bpmp-hbars { margin-bottom: 16px; }

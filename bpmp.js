@@ -526,15 +526,15 @@
       var wil = '';
       if (S.kab === 'all') {
         var top1 = null; progKabRanked().forEach(function (x) { if (x.st.sc[mx] > (top1 ? top1.st.sc[mx] : 0)) top1 = x; });
-        if (top1) wil = ', terbanyak di ' + top1.k + ' (' + top1.st.sc[mx] + ' satdik)';
+        if (top1) wil = ' Terbanyak di ' + top1.k + ' (' + top1.st.sc[mx] + ' satdik).';
       }
-      hl.push('<b>Paling banyak berhenti di ' + esc(STATUS[mx]) + '</b>: ' + cur.sc[mx] + ' satdik' + esc(wil) + '.');
+      hl.push('<b>Titik macet di ' + esc(STATUS[mx]) + '.</b> ' + cur.sc[mx] + ' dari ' + cur.N + ' satdik (' + Math.round(pct(cur.sc[mx], cur.N)) + '%) berhenti di tahap ini dan belum lanjut.' + esc(wil));
     }
     if (prev && prev.N) {
       var pc = Math.round(pct(cur.stage[5], cur.N)), pp = Math.round(pct(prev.stage[5], prev.N)), d = pc - pp;
-      hl.push('<b>Satdik sampai M6 ' + (d > 0 ? 'naik ' + d + ' poin' : d < 0 ? 'turun ' + Math.abs(d) + ' poin' : 'tidak berubah') + '</b>, dari ' + pp + '% di ' + esc(prevYear(S.year)) + ' menjadi ' + pc + '%.');
+      hl.push('<b>' + (d > 0 ? 'Lebih banyak satdik sampai M6.' : d < 0 ? 'Lebih sedikit satdik sampai M6.' : 'Satdik sampai M6 tidak berubah.') + '</b> ' + (d === 0 ? 'Tetap ' + pc + '%' : (d > 0 ? 'Naik ' : 'Turun ') + Math.abs(d) + ' poin, dari ' + pp + '% menjadi ' + pc + '%') + ' dibanding ' + esc(prevYear(S.year)) + '.');
     }
-    var top = hl.length ? sdBanner({ tone: 'info', icon: 'lightbulb', className: 'bpmp-ov-insight', children: hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>' }) : '';
+    var top = hl.length ? sdBanner({ tone: 'info', icon: 'auto-awesome', title: 'Sorotan', className: 'bpmp-ov-insight', children: hl.length > 1 ? '<ul>' + hl.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' : '<p>' + hl[0] + '</p>' }) : '';
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev) {
