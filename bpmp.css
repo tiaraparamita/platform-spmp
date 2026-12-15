@@ -2732,3 +2732,18 @@ body.bpmp-lock {
 .bpmp-tr-x { font-size: 12px; fill: var(--sd-gray-60); }
 .bpmp-tr-x.is-cur { fill: var(--sd-gray-90); font-weight: 600; }
 .bpmp-tr-none { font-size: 12px; fill: var(--sd-gray-60); }
+
+/* Refleksi mutu 8 kolom: skor dan kategori di kiri, tren di kanan dipisah garis */
+.bpmp-refl-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: stretch; margin-top: 12px; }
+.bpmp-refl-grid > .bpmp-ring-wrap { padding-right: 24px; align-items: center; }
+.bpmp-trend-box { padding-left: 24px; border-left: 1px solid var(--sd-gray-20); }
+.bpmp-trend-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.bpmp-trend-head .bpmp-trend-title { margin: 0; }
+@media (max-width: 1100px) { .bpmp-refl-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bpmp-trend-box { padding-left: 0; border-left: 0; } .bpmp-refl-grid > .bpmp-ring-wrap { padding-right: 0; } }
+
+/* Kegiatan 4 kolom: label, angka, dan keterangan bertumpuk; kolom menyesuaikan isi */
+.bpmp-ov-card .bpmp-statrow { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; }
+.bpmp-ov-card .bpmp-statrow p { flex-direction: column; align-items: flex-start; gap: 0; }
+.bpmp-ov-card .bpmp-statrow b { white-space: nowrap; }
+.bpmp-tr-ax, .bpmp-tr-val, .bpmp-tr-x, .bpmp-tr-none { font-size: 13px; }
+.bpmp-refl-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }

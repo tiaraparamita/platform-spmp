@@ -222,7 +222,7 @@
 
   /* ---------- Agregasi ---------- */
   function roleStored() { try { return localStorage.getItem('bpmp-role') === 'pusat' ? 'pusat' : 'bpmp'; } catch (e) { return 'bpmp'; } }
-  var S = { drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  var S = { trendRange: 'all', drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
   var YEAR0 = S.year;
   function isPusat() { return S.role === 'pusat'; }
   function wilDefaults() { S.wil = isPusat() ? 'nasional' : 'prov'; S.prov = isPusat() ? 'all' : OWN_PROV; S.kab = 'all'; }
@@ -549,22 +549,23 @@
     return ovCard('Status SPMI', 'tahap', '', '', '', rows + top, 'bpmp-span-6');
   }
   function ovRefleksi(cur, prev, ys) {
-    if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-7');
+    if (!cur.mats) return ovEmpty('Refleksi mutu', 'refleksi', 'Belum ada satdik yang mengirim refleksi mutu.', 'bpmp-span-8');
     var v = Math.round(cur.avg / 30 * 100);
     var ring = '<div class="bpmp-ring" role="img" aria-label="Skor kematangan rerata ' + esc(nfs(cur.avg)) + ' dari 30" style="--v:' + v + '"><span><b>' + nfs(cur.avg) + '</b>dari 30</span></div>';
     var lv = plist(LEVELS.map(function (l, k) { return [l, P(cur.dist[k], cur.mats)]; }));
     var dir = prev && prev.avg !== null ? Math.round((cur.avg - prev.avg) * 10) : 0;
     var delta = prev && prev.avg !== null ? '<p class="bpmp-ov-sub bpmp-trend' + (dir > 0 ? ' is-up' : dir < 0 ? ' is-down' : '') + '">' + (dir > 0 ? sdIcon('arrow-up') : dir < 0 ? sdIcon('arrow-down') : '') + '<span><span class="bpmp-trend-dir">' + deltaText(cur.avg, prev.avg) + '</span> dari ' + prevYear(S.year) + '</span></p>' : '';
     var left = '<div class="bpmp-ring-wrap"><div class="bpmp-ring-col">' + ring + delta + '</div><div>' + lv + '</div></div>';
-    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Angka di lingkaran adalah skor kematangan rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang. Daftar di samping menunjukkan persentase satdik pada tiap kategori.</p><div class="bpmp-refl-grid">' + left + scoreTrend(ys) + '</div>', 'bpmp-span-7');
+    return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<p class="bpmp-ov-note">Skor rerata dari ' + cur.mats + ' satdik yang sudah mengirim refleksi. Skor berkisar 6 sampai 30; makin tinggi, makin matang.</p><div class="bpmp-refl-grid">' + left + scoreTrend(ys) + '</div>', 'bpmp-span-8');
   }
   /* Tren skor rerata per tahun ajaran (garis); sumbu y mengikuti batas kategori 6, 12, 18, 24, 30 */
   function scoreTrend(ys) {
-    var W = 320, H = 176, L = 28, R = 12, T = 22, B = 30, iw = W - L - R, ih = H - T - B, pad = 34;
-    var X = function (i) { return L + pad + (YEARS.length === 1 ? (iw - 2 * pad) / 2 : i * (iw - 2 * pad) / (YEARS.length - 1)); };
+    var yi = YEARS.indexOf(S.year), yrs = S.trendRange === 'last2' && yi >= 0 ? YEARS.slice(Math.max(0, yi - 1), yi + 1) : YEARS;
+    var W = 540, H = 190, L = 28, R = 12, T = 22, B = 30, iw = W - L - R, ih = H - T - B, pad = 70;
+    var X = function (i) { return L + pad + (yrs.length === 1 ? (iw - 2 * pad) / 2 : i * (iw - 2 * pad) / (yrs.length - 1)); };
     var Y = function (v) { return T + (30 - v) / 24 * ih; };
     var grid = [6, 12, 18, 24, 30].map(function (v) { return '<line class="bpmp-tr-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="bpmp-tr-ax" x="' + (L - 6) + '" y="' + Y(v).toFixed(1) + '" text-anchor="end" dominant-baseline="central">' + v + '</text>'; }).join('');
-    var pts = YEARS.map(function (y, i) { var a = ys[y] && ys[y].mats ? ys[y].avg : null; return { y: y, i: i, v: a, x: X(i), cy: a === null ? 0 : Y(a) }; });
+    var pts = yrs.map(function (y, i) { var a = ys[y] && ys[y].mats ? ys[y].avg : null; return { y: y, i: i, v: a, x: X(i), cy: a === null ? 0 : Y(a) }; });
     var have = pts.filter(function (p) { return p.v !== null; });
     var line = have.length > 1 ? '<polyline class="bpmp-tr-line" points="' + have.map(function (p) { return p.x.toFixed(1) + ',' + p.cy.toFixed(1); }).join(' ') + '"/>' : '';
     var dots = pts.map(function (p) {
@@ -573,7 +574,8 @@
       return lab + '<circle class="bpmp-tr-dot' + (cur ? ' is-cur' : '') + '" cx="' + p.x.toFixed(1) + '" cy="' + p.cy.toFixed(1) + '" r="' + (cur ? 6 : 5) + '"><title>' + esc(p.y + ': skor rerata ' + nfs(p.v) + ' dari 30 (' + ys[p.y].mats + ' satdik)') + '</title></circle><text class="bpmp-tr-val' + (cur ? ' is-cur' : '') + '" x="' + p.x.toFixed(1) + '" y="' + (p.cy - 12).toFixed(1) + '" text-anchor="middle">' + nfs(p.v) + '</text>';
     }).join('');
     var aria = 'Tren skor kematangan rerata per tahun ajaran: ' + pts.map(function (p) { return p.y + ' ' + (p.v === null ? 'belum ada data' : nfs(p.v) + ' dari 30'); }).join(', ');
-    return '<div class="bpmp-trend-box"><p class="bpmp-trend-title">Tren skor rerata per tahun ajaran</p><svg class="bpmp-trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + grid + line + dots + '</svg></div>';
+    var chips = '<div class="bpmp-pos-toggle" role="group" aria-label="Rentang tahun tren skor">' + sdChip({ label: 'Semua tahun', pressed: S.trendRange !== 'last2', onclick: "B.ovTrend('all')", attrs: 'id="ov-trend-all"' }) + sdChip({ label: '2 tahun terakhir', pressed: S.trendRange === 'last2', onclick: "B.ovTrend('last2')", attrs: 'id="ov-trend-last2"' }) + '</div>';
+    return '<div class="bpmp-trend-box"><div class="bpmp-trend-head"><p class="bpmp-trend-title">Tren skor rerata</p>' + chips + '</div><svg class="bpmp-trend-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + grid + line + dots + '</svg></div>';
   }
   /* Penjelasan tiap kategori progres (tooltip; informasi sekunder, tanpa titik di akhir) */
   var PROG_HELP = { st0: 'Satdik yang belum memulai siklus SPMP', st5: 'Satdik yang sedang di salah satu tahap, dari M1 sampai Refleksi mutu', st8: 'Satdik yang sudah melewati semua tahap, termasuk Refleksi mutu' };
@@ -671,16 +673,16 @@
   }
   function ovKegiatan(cur) {
     var a = cur.act;
-    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-5');
+    if (!a.withActs) return ovEmpty('Kegiatan', 'kegiatan', 'Belum ada kegiatan. Kegiatan muncul setelah rencana satdik disetujui.', 'bpmp-span-4');
     var ev = [{ label: 'Efektif', n: a.evalC[RESULTS[0]], cls: 'ev0' }, { label: 'Perlu penyesuaian', n: a.evalC[RESULTS[1]], cls: 'ev1' }, { label: 'Tidak efektif', n: a.evalC[RESULTS[2]], cls: 'ev2' }];
     var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
-    var stats3 = [['Kegiatan direncanakan', String(a.acts), 'dari ' + a.withActs + ' satdik'], ['Butuh anggaran', P(a.budget, a.acts), a.budget + ' kegiatan'], ['Total anggaran', rupiah(a.cost)]];
+    var stats3 = [['Direncanakan', String(a.acts), 'dari ' + a.withActs + ' satdik'], ['Butuh anggaran', P(a.budget, a.acts), a.budget + ' kegiatan'], ['Total anggaran', rupiah(a.cost), 'semua kegiatan']];
     var views = [];
     if (a.evaluated) views.push({ key: 'evaluasi', label: 'Hasil evaluasi', html: actPie(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Persentase dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi') });
     if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') });
     var curV = views.filter(function (v) { return v.key === S.actView; })[0] || views[0];
     var toggle = views.length > 1 ? '<div class="bpmp-pos-toggle" role="group" aria-label="Sebaran kegiatan">' + views.map(function (v) { return sdChip({ label: v.label, pressed: v === curV, onclick: "B.ovAct('" + v.key + "')", attrs: 'id="ov-act-' + v.key + '"' }); }).join('') + '</div>' : '';
-    return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-5');
+    return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-4');
   }
   function ovProfil(cur) {
     if (!cur.started) return ovEmpty('Profil mutu', 'profil', 'Belum ada satdik yang menetapkan prioritas.', 'bpmp-span-8');
@@ -1333,6 +1335,7 @@
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     },
+    ovTrend: function (v) { S.trendRange = v === 'last2' ? 'last2' : 'all'; render(false); var el = document.getElementById('ov-trend-' + S.trendRange); if (el) el.focus({ preventScroll: true }); },
     ovAct: function (v) { S.actView = v === 'tindak' ? 'tindak' : 'evaluasi'; render(false); var el = document.getElementById('ov-act-' + S.actView); if (el) el.focus({ preventScroll: true }); },
     ovPos: function (v) { S.ovPos = v === 'jenjang' ? 'jenjang' : 'wilayah'; render(false); },
     ovPick: function (kind, val) {
