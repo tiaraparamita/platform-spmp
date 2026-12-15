@@ -2819,3 +2819,4 @@ body.bpmp-lock {
 .bpmp-refl-grid > .bpmp-trend-box .bpmp-trend-hint { margin-top: 0; }
 /* Subjudul daftar kategori memakai gaya label (subheading), diberi jarak dari skor di atasnya */
 .bpmp-refl-detail .bpmp-refl-lvhead { margin: 12px 0 4px; font-size: var(--sd-text-subheading-size); line-height: var(--sd-text-subheading-line); font-weight: var(--sd-text-subheading-weight, 600); color: var(--sd-gray-60); }
+.bpmp-refl-detail .bpmp-refl-lvhead { margin: 12px 0 10px; text-transform: uppercase; letter-spacing: 0.04em; }
