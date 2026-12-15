@@ -3081,3 +3081,6 @@ body.bpmp-lock {
 .bpmp-side-nav ~ .bpmp-content .page-title-banner .page-title-inner { max-width: none; margin: 0; padding-left: 32px; padding-right: 32px; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-fbar-wrap { position: sticky; top: 64px; z-index: 14; margin: 0; padding: 12px 0 0; background: var(--bg); border: 0; box-shadow: none; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-fbar { box-sizing: border-box; width: min(1152px, calc(100% - 64px)); max-width: none; margin: 0 auto; padding: 8px 20px 10px; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-radius: var(--sd-radius-lg); box-shadow: var(--sd-elevation-01); }
+
+/* Hero Opsi 2: padding atas dan bawah sama */
+.bpmp-side-nav ~ .bpmp-content .page-title-banner .page-title-inner { padding-top: 32px; padding-bottom: 32px; }
