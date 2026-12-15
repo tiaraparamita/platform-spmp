@@ -372,6 +372,7 @@
   }
   var OV_JUMP = [['perhatian', 'Perlu perhatian'], ['profil', 'Profil mutu'], ['satdik', 'Progres satdik'], ['tahap', 'Status SPMI'], ['kegiatan', 'Kegiatan'], ['refleksi', 'Refleksi mutu']];
   var spyFn = null, jumpKey = '';
+  function isNoData() { return (S.view === 'ringkasan' || S.view === 'analisis') && S.prov !== 'all' && S.prov !== OWN_PROV; }
   function navCollapsed() { try { return localStorage.getItem('bpmp-nav-collapsed') === '1'; } catch (e) { return false; } }
   /* Beri id tiap bagian Ringkasan dan tandai tautan lompat yang sesuai dengan bagian yang sedang dibaca. */
   function watchJump() {
@@ -397,7 +398,7 @@
   ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (jumpKey) { jumpKey = ''; if (spyFn) spyFn(); } }, { passive: true }); });
   function sideNav() {
     return sdVNav({ label: 'Navigasi utama', tone: 'dark', active: S.view === 'detail' ? 'daftar' : S.view, items: [
-      { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')", sub: S.view === 'ringkasan' ? OV_JUMP.map(function (j) { return { key: j[0], label: j[1], onclick: "B.jump('" + j[0] + "')" }; }) : null },
+      { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')", sub: S.view === 'ringkasan' && !isNoData() ? OV_JUMP.map(function (j) { return { key: j[0], label: j[1], onclick: "B.jump('" + j[0] + "')" }; }) : null },
       { key: 'analisis', label: 'Analisis mutu', icon: 'bar-chart', onclick: "B.go('analisis')" },
       { key: 'daftar', label: 'Daftar Satdik', icon: 'school', onclick: "B.go('daftar')" }],
     additional: [{ key: 'nav-toggle', label: navCollapsed() ? 'Perluas menu' : 'Ciutkan menu', icon: navCollapsed() ? 'chevron-right' : 'chevron-left', onclick: 'B.toggleNav()' }] });
@@ -1330,7 +1331,7 @@
   function render(focusTitle) {
     var active = document.activeElement, activeId = active && active.id, caret = null;
     if (activeId === 'f-q' && active.selectionStart != null) caret = active.selectionStart;
-    var noData = (S.view === 'ringkasan' || S.view === 'analisis') && S.prov !== 'all' && S.prov !== OWN_PROV;
+    var noData = isNoData();
     var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : ringkasan();
     var drawerOn = S.drawer && S.view === 'ringkasan' && !noData;
     document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + (S.navSide && hasFilters() ? filterBar() : '') + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');

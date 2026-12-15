@@ -3060,3 +3060,6 @@ body.bpmp-lock {
 .bpmp-kg-l .bpmp-statrow > div:last-child { padding-bottom: 0; border-bottom: 0; }
 .bpmp-kg-r { min-width: 0; padding-left: 32px; border-left: 1px solid var(--sd-gray-10); }
 @media (max-width: 1180px) { .bpmp-kg-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bpmp-kg-r { padding-left: 0; border-left: 0; } }
+
+/* Tombol Atur ulang nonaktif: tanpa kotak abu agar tidak terbaca sebagai tombol aktif */
+.bpmp-fbar .sd-btn-quiet:disabled { background: transparent; color: var(--sd-text-disabled, var(--sd-gray-40)); }
