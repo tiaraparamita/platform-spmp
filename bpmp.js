@@ -758,6 +758,7 @@
     if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Jenis tindak lanjut pada [[langkah 6 SPMI (Mengendalikan)]], dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut.') });
     var curV = views.filter(function (v) { return v.key === S.actView; })[0] || views[0];
     var toggle = views.length > 1 ? '<div class="bpmp-pos-toggle" role="group" aria-label="Sebaran kegiatan">' + views.map(function (v) { return sdChip({ label: v.label, pressed: v === curV, onclick: "B.ovAct('" + v.key + "')", attrs: 'id="ov-act-' + v.key + '"' }); }).join('') + '</div>' : '';
+    if (S.navSide) return ovCard('Kegiatan', 'kegiatan', '', '', '', '<div class="bpmp-kg-grid"><div class="bpmp-kg-l">' + statRow(stats3) + '</div><div class="bpmp-kg-r">' + toggle + (curV ? curV.html : '') + '</div></div>', 'bpmp-span-5');
     return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-5');
   }
   /* Opsi 2: Perlu perhatian jadi jalur penuh di atas, tiap temuan satu kartu kecil */

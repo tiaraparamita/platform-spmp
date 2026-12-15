@@ -3052,3 +3052,11 @@ body.bpmp-lock {
   .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-compact.bpmp-span-4 { grid-column: span 12; }
   .bpmp-side-nav ~ .bpmp-content .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Kegiatan Opsi 2 (selebar penuh): angka ringkas di kiri, grafik di kanan */
+.bpmp-kg-grid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; margin-top: 8px; }
+.bpmp-kg-l .bpmp-statrow { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; border: 0; }
+.bpmp-kg-l .bpmp-statrow > div { padding: 0 0 16px; border: 0; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-kg-l .bpmp-statrow > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.bpmp-kg-r { min-width: 0; padding-left: 32px; border-left: 1px solid var(--sd-gray-10); }
+@media (max-width: 1180px) { .bpmp-kg-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .bpmp-kg-r { padding-left: 0; border-left: 0; } }
