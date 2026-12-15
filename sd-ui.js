@@ -220,7 +220,7 @@
   function sdVNav({ label = 'Navigasi samping', items, additional = [], active = '', tone = 'dark', slot = '' }) {
     const leaf = (it, icon) => {
       const on = it.key === active;
-      return `<button type="button" class="sd-vnav-row${on ? ' is-active' : ''}"${on ? ' aria-current="page"' : ''} onclick="${it.onclick || ''}">${icon ? sdIcon(icon) : ''}<span>${e(it.label)}</span></button>`;
+      return `<button type="button" class="sd-vnav-row${on ? ' is-active' : ''}" title="${e(it.label)}"${on ? ' aria-current="page"' : ''} onclick="${it.onclick || ''}">${icon ? sdIcon(icon) : ''}<span>${e(it.label)}</span></button>`;
     };
     const list = (arr) => arr.map((it, i) => {
       /* Ekstensi: `sub` = tautan lompat dalam halaman di bawah item yang tetap berpindah halaman (tanpa accordion). */

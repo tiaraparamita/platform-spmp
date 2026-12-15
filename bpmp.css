@@ -2984,11 +2984,56 @@ body.bpmp-lock {
 
 /* Bilah saringan Opsi 2: menempel di bawah navbar, selalu terlihat */
 .bpmp-fbar-wrap { position: sticky; top: 64px; z-index: 14; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); box-shadow: var(--sd-elevation-01); }
-.bpmp-fbar { display: flex; flex-wrap: wrap; /* satu baris bila muat */ align-items: flex-end; gap: 8px 16px; padding: 10px 32px 12px; }
+.bpmp-fbar { display: flex; flex-wrap: wrap; /* satu baris bila muat */ align-items: flex-end; gap: 8px 16px; padding: 8px 32px 10px; }
 .bpmp-fbar .sd-select { display: block; flex: 0 1 176px; min-width: 128px; }
 .bpmp-fbar .sd-field-label { display: block; margin: 0 0 2px; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
 .bpmp-fbar .bpmp-filter-hint { display: none; }
-.bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; padding-bottom: 2px; color: var(--sd-text-subdued); }
+.bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: 4px; padding: 0 0 0 16px; border-left: 1px solid var(--sd-gray-10); align-self: flex-end; height: 28px; color: var(--sd-text-subdued); }
+@media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }
+
+/* Opsi 2, Ringkasan: Perlu perhatian penuh, Profil mutu penuh, lalu dua kartu per baris (6 + 6) agar tepi kolom sejajar */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 6; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-8,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-12,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-5,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-7 { grid-column: span 12; }
+@media (max-width: 1180px) {
+  .bpmp-side-nav:not(.is-collapsed) ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 12; }
+}
+@media (max-width: 950px) {
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 12; }
+}
+.bpmp-side-nav ~ .bpmp-content .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
+
+/* Perlu perhatian: kartu kecil sejajar, angka besar di kiri */
+.bpmp-attn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.bpmp-attn-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-amber-50, #f2b705); border-radius: var(--sd-radius-md, 8px); background: var(--sd-white); }
+.bpmp-attn-num { flex: none; min-width: 3ch; font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--sd-gray-90); }
+.bpmp-attn-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-text-subdued); }
+.bpmp-attn-txt b { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-attn-card .sd-btn { flex: none; }
+
+/* Hero Ringkasan Opsi 2: satu kalimat pengantar menggantikan ulangan saringan */
+.bpmp-content .bpmp-hero-desc { max-width: 720px; margin: 8px 0 0; }
+
+/* Judul kolom Profil mutu: tombol "Tampilkan lainnya" sejajar di dasar kolom */
+.bpmp-side-nav ~ .bpmp-content .bpmp-pcol .bpmp-more { margin-top: auto; align-self: flex-start; }
+.bpmp-ov-head .sd-btn { min-height: 28px; height: 28px; }
+
+/* Sidebar bisa dilipat jadi rail ikon */
+.bpmp-side.bpmp-side-nav.is-collapsed { width: 72px; }
+.bpmp-side-nav.is-collapsed .sd-vnav .sd-vnav-row { justify-content: center; padding: 12px 0; }
+.bpmp-side-nav.is-collapsed .sd-vnav .sd-vnav-row > span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bpmp-side-nav.is-collapsed .sd-vnav .sd-vnav-jump { display: none; }
+.bpmp-side-nav .sd-vnav .sd-vnav-extra { padding: 12px; }
+
+/* Bilah saringan Opsi 2: menempel di bawah navbar, selalu terlihat */
+.bpmp-fbar-wrap { position: sticky; top: 64px; z-index: 14; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); box-shadow: var(--sd-elevation-01); }
+.bpmp-fbar { display: flex; flex-wrap: wrap; /* satu baris bila muat */ align-items: flex-end; gap: 8px 16px; padding: 8px 32px 10px; }
+.bpmp-fbar .sd-select { display: block; flex: 0 1 176px; min-width: 128px; }
+.bpmp-fbar .sd-field-label { display: block; margin: 0 0 2px; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
+.bpmp-fbar .bpmp-filter-hint { display: none; }
+.bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: 4px; padding: 0 0 0 16px; border-left: 1px solid var(--sd-gray-10); align-self: flex-end; height: 28px; color: var(--sd-text-subdued); }
 @media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }
 
 /* Opsi 2: sidebar 300px mengurangi lebar konten, jadi susunan kartu menumpuk lebih awal (1100px + 300px - rail 64px) */
