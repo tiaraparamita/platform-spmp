@@ -674,7 +674,7 @@
     });
     var aria = label + ': ' + live.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' kegiatan)'; }).join(', ');
     var legend = '<ul class="bpmp-act-legend">' + live.map(function (p, i) { return '<li><i class="bpmp-swatch ' + p.cls + '"></i><span class="bpmp-act-name">' + esc(p.label) + '</span><span class="bpmp-act-n">' + p.n + ' kegiatan</span><b class="bpmp-act-pct">' + rp[i] + '%</b></li>'; }).join('') + '</ul>';
-    return '<div class="bpmp-act"><p class="bpmp-act-desc">' + esc(unitText) + '</p><div class="bpmp-act-row"><svg class="bpmp-donut" viewBox="0 0 140 140" role="img" aria-label="' + esc(aria) + '">' + shapes + texts + '</svg>' + legend + '</div></div>';
+    return '<div class="bpmp-act"><p class="bpmp-act-desc">' + esc(unitText).replace(/\[\[(.+?)\]\]/, '<b>$1</b>') + '</p><div class="bpmp-act-row"><svg class="bpmp-donut" viewBox="0 0 140 140" role="img" aria-label="' + esc(aria) + '">' + shapes + texts + '</svg>' + legend + '</div></div>';
   }
   function ovKegiatan(cur) {
     var a = cur.act;
@@ -683,8 +683,8 @@
     var fu = FOLLOW.map(function (f, k) { return { label: f[0], n: a.followC[f[0]], cls: 'fu' + k }; });
     var stats3 = [['Direncanakan', String(a.acts), 'dari ' + a.withActs + ' satdik'], ['Butuh anggaran', P(a.budget, a.acts), a.budget + ' kegiatan'], ['Total anggaran', rupiah(a.cost), 'semua kegiatan']];
     var views = [];
-    if (a.evaluated) views.push({ key: 'evaluasi', label: 'Hasil evaluasi', html: actPie(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Langkah 5 SPMI, Mengevaluasi. Persentase dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi') });
-    if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Langkah 6 SPMI, Mengendalikan. Persentase dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut') });
+    if (a.evaluated) views.push({ key: 'evaluasi', label: 'Hasil evaluasi', html: actPie(ev, a.evaluated, 'Hasil evaluasi kegiatan', 'Hasil evaluasi pada [[langkah 5 SPMI (Mengevaluasi)]], dari ' + a.evaluated + ' kegiatan yang sudah dievaluasi.') });
+    if (a.followed) views.push({ key: 'tindak', label: 'Jenis tindak lanjut', html: actPie(fu, a.followed, 'Jenis tindak lanjut', 'Jenis tindak lanjut pada [[langkah 6 SPMI (Mengendalikan)]], dari ' + a.followed + ' kegiatan yang sudah punya tindak lanjut.') });
     var curV = views.filter(function (v) { return v.key === S.actView; })[0] || views[0];
     var toggle = views.length > 1 ? '<div class="bpmp-pos-toggle" role="group" aria-label="Sebaran kegiatan">' + views.map(function (v) { return sdChip({ label: v.label, pressed: v === curV, onclick: "B.ovAct('" + v.key + "')", attrs: 'id="ov-act-' + v.key + '"' }); }).join('') + '</div>' : '';
     return ovCard('Kegiatan', 'kegiatan', '', '', '', statRow(stats3) + toggle + (curV ? curV.html : ''), 'bpmp-span-5');

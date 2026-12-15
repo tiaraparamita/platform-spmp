@@ -2797,3 +2797,4 @@ body.bpmp-lock {
 .bpmp-score-n b { font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); color: var(--sd-gray-90); font-weight: 600; margin-right: 2px; }
 .bpmp-score-wrap .bpmp-ov-sub { margin: 0 0 4px; text-align: left; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
 .bpmp-score-wrap .bpmp-ov-sub { justify-content: flex-start; }
+.bpmp-act-desc b { color: var(--sd-gray-90); font-weight: 600; }
