@@ -555,11 +555,11 @@
     var sel = S.reflYear && ys[S.reflYear] && ys[S.reflYear].mats ? S.reflYear : (ys[S.year] && ys[S.year].mats ? S.year : withData[withData.length - 1]);
     var d = ys[sel], py = prevYear(sel), pv = py ? ys[py] : null;
     var v = Math.round(d.avg / 30 * 100);
-    var bar = '<div class="bpmp-score"><p class="bpmp-score-n"><b>' + nfs(d.avg) + '</b> dari 30</p>' + sdProgress({ value: v, label: 'Skor kematangan rerata ' + nfs(d.avg) + ' dari 30' }) + '</div>';
+    var bar = '<div class="bpmp-score"><p class="bpmp-score-n"><b>' + nfs(d.avg) + '</b> dari 30' + levelBadge(levelOf(d.avg)) + '</p>' + sdProgress({ value: v, label: 'Skor kematangan rerata ' + nfs(d.avg) + ' dari 30' }) + '</div>';
     var lv = plist(LEVELS.map(function (l, k) { return [l, P(d.dist[k], d.mats)]; }));
     var dir = pv && pv.mats ? Math.round((d.avg - pv.avg) * 10) : 0;
     var delta = pv && pv.mats ? '<p class="bpmp-ov-sub bpmp-trend' + (dir > 0 ? ' is-up' : dir < 0 ? ' is-down' : '') + '">' + (dir > 0 ? sdIcon('arrow-up') : dir < 0 ? sdIcon('arrow-down') : '') + '<span><span class="bpmp-trend-dir">' + deltaText(d.avg, pv.avg) + '</span> dari ' + esc(py) + '</span></p>' : '';
-    var detail = '<div class="bpmp-refl-detail"><div class="bpmp-refl-dhead"><p class="bpmp-trend-title">Rincian ' + esc(sel) + '</p><p class="bpmp-refl-dsub">' + d.mats + ' satdik mengirim refleksi</p></div><div class="bpmp-score-wrap">' + bar + delta + '<div>' + lv + '</div></div></div>';
+    var detail = '<div class="bpmp-refl-detail"><div class="bpmp-refl-dhead"><p class="bpmp-trend-title">Rerata skor ' + esc(sel) + '</p><p class="bpmp-refl-dsub">' + d.mats + ' satdik mengirim refleksi</p></div><div class="bpmp-score-wrap">' + bar + delta + '<div><p class="bpmp-refl-dsub bpmp-refl-lvhead">Rincian satdik per kategori penilaian</p>' + lv + '</div></div></div>';
     return ovCard('Refleksi mutu', 'refleksi', '', '', '', '<div class="bpmp-refl-grid">' + scoreTrend(ys, sel) + detail + '</div>', 'bpmp-span-7');
   }
   /* Tren skor rerata per tahun ajaran (garis); sumbu y mengikuti batas kategori 6, 12, 18, 24, 30. Titik bisa dipilih untuk melihat rinciannya. */

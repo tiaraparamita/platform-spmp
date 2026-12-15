@@ -2808,3 +2808,12 @@ body.bpmp-lock {
 .bpmp-ov-card .bpmp-refl-grid { margin-top: 4px; }
 .bpmp-refl-detail .bpmp-score-wrap { flex: 1; }
 .bpmp-refl-detail .bpmp-score-wrap > div:last-child { margin-top: auto; }
+
+/* Rincian: subjudul dekat judul; lencana kategori di samping skor; subjudul daftar kategori */
+.bpmp-refl-dhead { gap: 2px; }
+.bpmp-score-n { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bpmp-score-n .sd-badge, .bpmp-score-n [class*="badge"] { margin-left: 6px; }
+.bpmp-refl-lvhead { margin: 0 0 4px; }
+.bpmp-refl-grid > .bpmp-trend-box { display: flex; flex-direction: column; }
+.bpmp-refl-grid > .bpmp-trend-box .bpmp-trend-svg { margin: auto 0; }
+.bpmp-refl-grid > .bpmp-trend-box .bpmp-trend-hint { margin-top: 0; }
