@@ -3194,3 +3194,18 @@ body.bpmp-lock {
 .bpmp-solo > i { display: block; height: 100%; border-radius: 999px; background: var(--sd-green-60); }
 .bpmp-solo-total { height: 20px; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px; }
+
+/* Penanda Belum mulai (opsi D) */
+.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row:has(.bpmp-solo-nm) { grid-template-columns: 116px minmax(0, 1fr) 40px 104px; }
+.bpmp-solo-nm { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-gray-90); min-height: 16px; }
+.bpmp-jrows:has(.bpmp-solo-nm) .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px 104px; }
+
+/* Tombol pilihan tampilan Progres satdik: melayang di kanan kartu (khusus prototipe) */
+.bpmp-var-fab { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 40; display: none; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; background: var(--sd-white); border: 1px solid var(--sd-gray-20); border-radius: var(--sd-radius-lg); box-shadow: var(--sd-elevation-01); }
+.bpmp-var-fab.is-on { display: flex; }
+.bpmp-var-cap { font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
+.bpmp-var-fab button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--sd-gray-30); border-radius: 999px; background: var(--sd-white); color: var(--sd-gray-90); font: inherit; font-weight: 600; font-size: var(--sd-text-bodysmall-size); cursor: pointer; }
+.bpmp-var-fab button:hover { background: var(--sd-gray-5); }
+.bpmp-var-fab button[aria-pressed="true"] { background: var(--sd-blue-70); border-color: var(--sd-blue-70); color: var(--sd-white); }
+.bpmp-var-fab button:focus-visible { outline: 2px solid var(--sd-blue-70); outline-offset: 2px; }
