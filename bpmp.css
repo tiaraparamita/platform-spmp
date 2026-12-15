@@ -3171,3 +3171,15 @@ body.bpmp-lock {
 .bpmp-jrow-m { font-weight: 600; color: var(--sd-gray-90); }
 .bpmp-jrow-m.is-zero { font-weight: 400; color: var(--sd-text-subdued); }
 .bpmp-jrow-v { text-align: right; }
+
+/* Progres satdik Opsi 2 (pilihan B): tabel angka */
+.bpmp-prog-table .bpmp-th-sw { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bpmp-prog-table td, .bpmp-prog-table th { font-variant-numeric: tabular-nums; }
+.bpmp-prog-table .bpmp-tcell b { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-prog-table .bpmp-tn { margin-left: 4px; font-size: var(--sd-text-helper-size); color: var(--sd-text-subdued); }
+.bpmp-prog-table .bpmp-tcell.is-zero b { font-weight: 400; color: var(--sd-text-subdued); }
+.bpmp-prog-table .bpmp-trow-all td { background: var(--sd-gray-5); }
+
+.bpmp-prog-table th, .bpmp-prog-table td { padding-top: 8px; padding-bottom: 8px; }
+.bpmp-prog-table .sd-group-row th { padding-top: 6px; padding-bottom: 6px; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-prog-table td { line-height: var(--sd-text-bodysmall-line); }

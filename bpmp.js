@@ -691,6 +691,31 @@
     return kk;
   }
   /* Opsi 2: wilayah dan jenjang tampil berdampingan, tanpa klik tambahan */
+  /* Opsi 2 (pilihan B): satu tabel angka; judul kolom jadi legenda, tanpa batang di baris */
+  function ovSatdikTbl(cur, set, link) {
+    var LIMIT = 5, kk = progKabRanked(), more = kk.length > LIMIT ? kk.length : 0;
+    function cells(name, st, bold) {
+      var ps = progSplit(st), rp = pctSet(ps.map(function (p) { return p.n; }), st.N);
+      var row = [(bold ? '<b>' + esc(name) + '</b>' : esc(name))];
+      ps.forEach(function (p, i) { row.push('<span class="bpmp-tcell' + (p.n ? '' : ' is-zero') + '"><b>' + rp[i] + '%</b> <span class="bpmp-tn">' + p.n + '</span></span>'); });
+      row.push(st.N);
+      return row;
+    }
+    var sp = progSplit(cur);
+    var cols = [{ label: 'Kelompok', srOnly: true }].concat(sp.map(function (p) { return { align: 'right', label: p.label, html: '<span class="bpmp-th-sw"><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + '</span>' }; }), [{ label: 'Jumlah satdik', align: 'right' }]);
+    var rows = [{ cells: cells('Semua satdik', cur, true), attrs: 'class="bpmp-trow-all"' }];
+    var wil = kk.slice(0, LIMIT);
+    if (wil.length) {
+      rows.push({ group: esc(kk.length > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah') });
+      wil.forEach(function (d) { rows.push({ cells: cells(d.k, d.st), selected: S.kab === d.k }); });
+    }
+    var jr = [];
+    JENJANG.forEach(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); if (sub.length) jr.push(cells(jn, stats(S.year, sub))); });
+    if (jr.length) { rows.push({ group: 'Per jenjang' }); jr.forEach(function (r) { rows.push(r); }); }
+    var tbl = sdTable({ caption: 'Progres satdik, ' + S.year, columns: cols, rows: rows, className: 'bpmp-table bpmp-prog-table' });
+    var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
+    return ovCard('Progres satdik', 'tahap', '', '', '', tbl + moreBtn, 'bpmp-span-6', "B.go('daftar',{})", '', 'Persen dari satdik di tiap baris, jumlahnya di sebelah. Wilayah diurutkan dari belum mulai tertinggi.', link);
+  }
   function ovSatdikSide(cur, set, link) {
     var LIMIT = 5, kk = progKabRanked(), more = kk.length > LIMIT ? kk.length : 0;
     var rowsW = kk.slice(0, LIMIT).map(function (d) { return progRow(d.k, d.st, S.kab === d.k, { nolab: true, metric: true }); }).join('');
@@ -710,7 +735,7 @@
     var mode = S.ovPos === 'jenjang' ? 'jenjang' : 'wilayah';
     var desc = mode === 'jenjang' ? 'Progres satdik dalam 1 siklus SPMP, per jenjang.' : 'Progres satdik dalam 1 siklus SPMP. Diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link = 'Cek daftar satdik';
     if (!cur.N) return ovCard('Progres satdik', 'tahap', '', '', 'Belum ada satdik pada saringan ini.', '', 'bpmp-span-6', "B.go('daftar',{})", '', desc, link);
-    if (S.navSide) return ovSatdikSide(cur, set, link);
+    if (S.navSide) return ovSatdikTbl(cur, set, link);
     var rows = '', more = 0, LIMIT = 5, totalKab = progKabRanked().length;
     if (mode === 'jenjang') {
       rows = JENJANG.map(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); return sub.length ? progRow(jn, stats(S.year, sub)) : ''; }).join('');
