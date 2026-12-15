@@ -3082,3 +3082,11 @@ body.bpmp-lock {
 
 /* Hero Opsi 2: padding atas dan bawah sama */
 .bpmp-side-nav ~ .bpmp-content .page-title-banner .page-title-inner { padding-top: 32px; padding-bottom: 32px; }
+
+/* Progres satdik Opsi 2: wilayah dan jenjang berdampingan */
+.bpmp-prog-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 12px; }
+.bpmp-prog-col:first-child { padding-right: 24px; }
+.bpmp-prog-col { min-width: 0; }
+.bpmp-prog-col + .bpmp-prog-col { padding-left: 24px; border-left: 1px solid var(--sd-gray-10); }
+.bpmp-prog-h { margin: 0 0 8px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+@media (max-width: 1100px) { .bpmp-prog-cols { grid-template-columns: minmax(0, 1fr); } .bpmp-prog-col:first-child { padding-right: 0; } .bpmp-prog-col + .bpmp-prog-col { padding-left: 0; border-left: 0; margin-top: 16px; } }
