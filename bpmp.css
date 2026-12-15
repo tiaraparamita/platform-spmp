@@ -3127,3 +3127,15 @@ body.bpmp-lock {
 /* Opsi 2: batang tanpa angka di dalam, lebih tenang */
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-stack.bpmp-jrow-bar { height: 14px; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-jrows { gap: 14px; }
+
+/* Progres satdik Opsi 2: legenda milik bersama di atas ketiga kolom, persen kembali di dalam batang */
+.bpmp-prog-legend { height: auto; margin: 16px 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-prog-cols { margin-top: 16px; }
+.bpmp-prog-stats .bpmp-swatch { display: none; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-stack.bpmp-jrow-bar { height: 20px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-jrows { gap: 10px; }
+.bpmp-prog-stats .bpmp-prog-top .bpmp-prog-pct,
+.bpmp-prog-stats .bpmp-prog-top .bpmp-prog-n { margin-left: 0; }
+.bpmp-prog-stats .bpmp-prog-top > div > span:not(.bpmp-prog-lab) { margin-left: 0; }
+.bpmp-prog-bars { padding-right: 0; }
+.bpmp-prog-bcols > .bpmp-prog-col:last-child { padding-right: 8px; }
