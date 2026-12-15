@@ -91,7 +91,7 @@
   function sdTable({ caption, columns, rows, className = '' }) {
     const cols = columns.length;
     return `<div class="sd-table-wrap" role="region" aria-label="${e(caption)}" tabindex="0"><table class="sd-table ${className}"><caption class="sd-sr-only">${e(caption)}</caption><thead><tr>${columns
-      .map((c) => `<th scope="col"${c.align === 'right' ? ' class="sd-right"' : ''}>${c.eyebrow ? `<span class="sd-th-eyebrow">${e(c.eyebrow)}</span>` : ''}${c.srOnly ? `<span class="sd-sr-only">${e(c.label)}</span>` : e(c.label)}</th>`)
+      .map((c) => `<th scope="col"${c.align === 'right' ? ' class="sd-right"' : ''}>${c.eyebrow ? `<span class="sd-th-eyebrow">${e(c.eyebrow)}</span>` : ''}${c.srOnly ? `<span class="sd-sr-only">${e(c.label)}</span>` : c.html || e(c.label)}</th>`)
       .join('')}</tr></thead><tbody>${rows
       .map((r) => {
         const open = !Array.isArray(r) && r.set ? '</tbody><tbody>' : '', close = !Array.isArray(r) && r.end ? '</tbody><tbody>' : '';

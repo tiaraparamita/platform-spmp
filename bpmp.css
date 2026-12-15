@@ -78,11 +78,17 @@
 
 /* Bagian dan panel */
 #bpmp-tabpanel,
+#bpmp-ptabpanel,
 #bpmp-dpanel,
 #bpmp-list {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+/* Jarak antar kartu sudah diatur gap; spacer lama di antara kartu tidak boleh menambah jarak lagi */
+#bpmp-tabpanel > .bpmp-gap,
+#bpmp-ptabpanel > .bpmp-gap {
+  display: none;
 }
 .bpmp-panel {
   padding: 24px;
@@ -498,7 +504,12 @@
   flex: 1 1 auto;
 }
 .bpmp-subtabs {
-  margin-bottom: 16px;
+  /* Sudah ada gap 24px dari panel induk; sub-tab dirapatkan ke kontennya jadi 16px */
+  margin-bottom: -8px;
+}
+/* Dua tabel berurutan di dalam satu kartu diberi jarak sama dengan jarak antar kartu */
+.bpmp-panel > .sd-table-wrap + .sd-table-wrap {
+  margin-top: 24px;
 }
 
 /* Kerangka dengan menu samping */
@@ -555,6 +566,23 @@ html[data-app="bpmp"] .platform-navbar .navbar-account {
 
 .bpmp-content .sd-table-wrap {
   position: relative;
+}
+
+/* Daftar Satdik: tabel berlatar putih seperti kartu lain, bukan langsung di atas latar halaman */
+#bpmp-list > .sd-table-wrap {
+  background: var(--sd-white);
+  border: 1px solid var(--sd-gray-10);
+  border-radius: var(--sd-radius-lg);
+  box-shadow: var(--sd-elevation-01);
+}
+#bpmp-list > .sd-table-wrap .sd-table tr:last-child td {
+  border-bottom: 0;
+}
+#bpmp-list > .sd-table-wrap .sd-table thead th:first-child {
+  border-top-left-radius: var(--sd-radius-lg);
+}
+#bpmp-list > .sd-table-wrap .sd-table thead th:last-child {
+  border-top-right-radius: var(--sd-radius-lg);
 }
 
 .bpmp-kab-table .bpmp-barcell {
@@ -2554,10 +2582,12 @@ body.bpmp-lock {
   white-space: nowrap;
 }
 
-/* Bar progres di tabel (status siklus, perbandingan kabupaten/kota, daftar satdik): biru yang sama dengan bar Status SPMI di Ringkasan */
+/* Bar progres di luar Ringkasan (tabel dan skor kematangan): biru yang sama dengan "Sedang berjalan" di kartu Progres satdik (blue-60) */
 .bpmp-barcell .sd-progress > span,
-.bpmp-barcell .sd-progress.is-full > span {
-  background: var(--sd-blue-30);
+.bpmp-barcell .sd-progress.is-full > span,
+.bpmp-score .sd-progress > span,
+.bpmp-score .sd-progress.is-full > span {
+  background: var(--sd-blue-60);
 }
 
 /* Status SPMI: tiap tahap berwarna biru dari muda ke tua mengikuti Status siklus (M1 muda sampai M6 tua) */
@@ -2565,13 +2595,6 @@ body.bpmp-lock {
 .bpmp-hbar-t i.st2 {
   box-shadow: inset 0 0 0 1px var(--sd-blue-30);
 }
-.bpmp-barcell[data-st="1"] .sd-progress > span { background: var(--sd-blue-10); }
-.bpmp-barcell[data-st="2"] .sd-progress > span { background: var(--sd-blue-20); }
-.bpmp-barcell[data-st="3"] .sd-progress > span { background: var(--sd-blue-30); }
-.bpmp-barcell[data-st="4"] .sd-progress > span { background: var(--sd-blue-40); }
-.bpmp-barcell[data-st="5"] .sd-progress > span { background: var(--sd-blue-60); }
-.bpmp-barcell[data-st="6"] .sd-progress > span { background: var(--sd-blue-80); }
-.bpmp-barcell[data-st="7"] .sd-progress > span { background: var(--sd-blue-100); }
 .bpmp-hbar-t i.st1 { background: var(--sd-blue-10); color: var(--sd-gray-90); }
 .bpmp-hbar-t i.st2 { background: var(--sd-blue-20); color: var(--sd-gray-90); }
 .bpmp-hbar-t i.st3 { background: var(--sd-blue-30); color: var(--sd-gray-90); }
@@ -2648,6 +2671,10 @@ body.bpmp-lock {
   opacity: 0;
   pointer-events: none;
 }
+.bpmp-tip-col .bpmp-tip-bubble { left: -8px; transform: none; font-weight: 400; text-transform: none; }
+.bpmp-tip-col .bpmp-tip-bubble::before { left: 14px; margin-left: 0; }
+.bpmp-tip-col.is-end .bpmp-tip-bubble { left: auto; right: -8px; }
+.bpmp-tip-col.is-end .bpmp-tip-bubble::before { left: auto; right: 14px; }
 .bpmp-tip-bubble::before {
   content: "";
   position: absolute;
@@ -2848,3 +2875,69 @@ body.bpmp-lock {
 .bpmp-compact .bpmp-attn { border-left: 4px solid var(--sd-yellow-20); padding-left: 16px; }
 .bpmp-compact .bpmp-attn-item,
 .bpmp-compact .bpmp-attn-item:first-child { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; }
+
+/* Hero Analisis mutu dan Daftar Satdik: gap sama dengan Ringkasan (40px di atas judul, 40px dari chip saringan ke konten pertama = 16px padding hero + 24px padding halaman) */
+.bpmp-content .page-title-banner:not(:has(+ .is-hang)) .page-title-inner {
+  padding-top: 40px;
+  padding-bottom: 16px;
+}
+
+/* Analisis mutu dan Daftar Satdik: jarak konten ke ujung halaman 40px, sama dengan jarak atas (chip saringan ke konten) dan dengan Ringkasan */
+.bpmp-content .page-title-banner:not(:has(+ .is-hang)) + .wrap.page-bpmp {
+  padding-bottom: 40px;
+}
+
+/* Baris konteks ringkas yang menempel di bawah navbar saat hero tergulir; satu baris */
+.bpmp-ctxbar-wrap {
+  position: sticky;
+  top: 64px;
+  z-index: 14;
+  height: 0;
+}
+.bpmp-ctxbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 32px;
+  background: var(--sd-white);
+  border-bottom: 1px solid var(--sd-gray-10);
+  box-shadow: var(--sd-elevation-01);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.bpmp-ctxbar.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bpmp-ctxbar { transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+}
+.bpmp-ctxbar-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  color: var(--sd-gray-90);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bpmp-ctxbar-text b {
+  font-weight: 600;
+}
+.bpmp-ctxbar-sep {
+  margin: 0 8px;
+  color: var(--sd-gray-60);
+}
+.bpmp-ctxbar .bpmp-ctxbar-link {
+  flex: none;
+}
