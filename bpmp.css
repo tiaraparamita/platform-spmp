@@ -2887,7 +2887,7 @@ body.bpmp-lock {
   padding-bottom: 40px;
 }
 
-/* Baris konteks ringkas yang menempel di bawah navbar saat hero tergulir; satu baris */
+/* Baris konteks ringkas yang menempel di bawah navbar saat hero tergulir; satu baris, biru seperti hero supaya terlihat sebagai konteks halaman. Hanya tampil saat saringan disembunyikan; teks mulai di tepi konten (sejajar judul hero) */
 .bpmp-ctxbar-wrap {
   position: sticky;
   top: 64px;
@@ -2905,8 +2905,8 @@ body.bpmp-lock {
   height: 40px;
   box-sizing: border-box;
   padding: 0 32px;
-  background: var(--sd-white);
-  border-bottom: 1px solid var(--sd-gray-10);
+  background: var(--sd-surface-dark-blue);
+  color: var(--sd-white);
   box-shadow: var(--sd-elevation-01);
   visibility: hidden;
   opacity: 0;
@@ -2921,23 +2921,50 @@ body.bpmp-lock {
   .bpmp-ctxbar { transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
 }
 .bpmp-ctxbar-text {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   margin: 0;
   overflow: hidden;
   font-size: var(--sd-text-bodysmall-size);
   line-height: var(--sd-text-bodysmall-line);
-  color: var(--sd-gray-90);
+  color: var(--sd-white);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .bpmp-ctxbar-text b {
   font-weight: 600;
 }
+.bpmp-ctxbar-label {
+  color: color-mix(in srgb, var(--sd-white) 80%, transparent);
+}
 .bpmp-ctxbar-sep {
   margin: 0 8px;
-  color: var(--sd-gray-60);
+  color: color-mix(in srgb, var(--sd-white) 60%, transparent);
+}
+.bpmp-ctxbar-div {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  margin: 0 12px;
+  background: color-mix(in srgb, var(--sd-white) 40%, transparent);
+  vertical-align: middle;
 }
 .bpmp-ctxbar .bpmp-ctxbar-link {
   flex: none;
+  height: auto;
+  min-height: 0;
+  padding: 0 4px;
+  color: var(--sd-white);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bpmp-ctxbar .bpmp-ctxbar-link:hover {
+  background: color-mix(in srgb, var(--sd-white) 12%, transparent);
+  color: var(--sd-white);
+}
+@media (max-width: 799px) {
+  .bpmp-ctxbar-label,
+  .bpmp-ctxbar-div { display: none; }
 }
