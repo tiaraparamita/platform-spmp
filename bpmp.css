@@ -2842,3 +2842,9 @@ body.bpmp-lock {
 
 /* Judul kartu Ringkasan satu tingkat lebih besar: heading small (Seragam) */
 .bpmp-ov-head h2 { font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); }
+
+/* Perlu perhatian: garis kuning hanya di daftar baris (bukan di tepi kartu); angka dan teks satu rangkaian */
+.bpmp-compact .bpmp-panel { border-left: 1px solid var(--sd-gray-10); }
+.bpmp-compact .bpmp-attn { border-left: 4px solid var(--sd-yellow-20); padding-left: 16px; }
+.bpmp-compact .bpmp-attn-item,
+.bpmp-compact .bpmp-attn-item:first-child { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; }
