@@ -2771,3 +2771,6 @@ body.bpmp-lock {
 .bpmp-trend-head { align-items: center; }
 .bpmp-trend-head .bpmp-trend-title { white-space: nowrap; }
 .bpmp-trend-hint { margin-top: 4px; text-align: center; }
+
+/* Tren skor: judul di atas, pilihan rentang tahun di bawahnya (tidak berdesakan) */
+.bpmp-trend-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
