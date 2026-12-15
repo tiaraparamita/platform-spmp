@@ -3083,10 +3083,31 @@ body.bpmp-lock {
 /* Hero Opsi 2: padding atas dan bawah sama */
 .bpmp-side-nav ~ .bpmp-content .page-title-banner .page-title-inner { padding-top: 32px; padding-bottom: 32px; }
 
-/* Progres satdik Opsi 2: wilayah dan jenjang berdampingan */
-.bpmp-prog-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 12px; }
-.bpmp-prog-col:first-child { padding-right: 24px; }
-.bpmp-prog-col { min-width: 0; }
-.bpmp-prog-col + .bpmp-prog-col { padding-left: 24px; border-left: 1px solid var(--sd-gray-10); }
+/* Progres satdik Opsi 2: tiga angka ringkas di kolom kiri, lalu wilayah dan jenjang berdampingan */
+.bpmp-prog-cols { display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 12px; }
+.bpmp-prog-col { min-width: 0; padding: 0 24px; }
+.bpmp-prog-col:first-child { padding-left: 0; }
+.bpmp-prog-col:last-child { padding-right: 0; }
+.bpmp-prog-col + .bpmp-prog-col { border-left: 1px solid var(--sd-gray-10); }
 .bpmp-prog-h { margin: 0 0 8px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
-@media (max-width: 1100px) { .bpmp-prog-cols { grid-template-columns: minmax(0, 1fr); } .bpmp-prog-col:first-child { padding-right: 0; } .bpmp-prog-col + .bpmp-prog-col { padding-left: 0; border-left: 0; margin-top: 16px; } }
+.bpmp-prog-stats .bpmp-prog-top { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.bpmp-prog-stats .bpmp-prog-top > div { padding: 12px 0; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-prog-stats .bpmp-prog-top > div:first-child { padding-top: 0; }
+.bpmp-prog-stats .bpmp-prog-top > div:last-child { padding-bottom: 0; border-bottom: 0; }
+@media (max-width: 1100px) {
+  .bpmp-prog-cols { grid-template-columns: minmax(0, 1fr); }
+  .bpmp-prog-col, .bpmp-prog-col:first-child, .bpmp-prog-col:last-child { padding: 0; }
+  .bpmp-prog-col + .bpmp-prog-col { border-left: 0; margin-top: 16px; }
+  .bpmp-prog-stats .bpmp-prog-top { flex-direction: row; gap: 16px; }
+  .bpmp-prog-stats .bpmp-prog-top > div { padding: 0; border: 0; }
+}
+
+/* Batang modern (Opsi 2): pil membulat dengan jeda antar segmen */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-stack.bpmp-jrow-bar { height: 20px; gap: 3px; border-radius: 999px; background: transparent; overflow: visible; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-jrow-bar .bpmp-seg { min-width: 8px; border-left: 0; border-radius: 999px; color: var(--sd-white); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-jrow-bar .bpmp-seg.st0 { color: var(--sd-gray-90); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-jrows { gap: 10px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-jrow { grid-template-columns: 124px minmax(0, 1fr) 56px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-t { height: 20px; border-radius: 999px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-t i { border-radius: 999px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar { grid-template-columns: 132px minmax(0, 1fr) 64px; }
