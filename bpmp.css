@@ -3162,3 +3162,12 @@ body.bpmp-lock {
   .bpmp-prog-two > .bpmp-prog-col + .bpmp-prog-col { padding-left: 0; border-left: 0; margin-top: 16px; }
   .bpmp-prog-all-wrap .bpmp-prog-top { gap: 16px; }
 }
+
+/* Progres satdik Opsi 2 (pilihan A): kalimat temuan, satu angka per baris */
+.bpmp-prog-find { margin: 0 0 16px; font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-90); }
+.bpmp-prog-find strong { font-weight: 600; }
+.bpmp-prog-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.bpmp-prog-hv { font-weight: 400; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); white-space: nowrap; }
+.bpmp-jrow-m { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-jrow-m.is-zero { font-weight: 400; color: var(--sd-text-subdued); }
+.bpmp-jrow-v { text-align: right; }

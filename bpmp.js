@@ -663,7 +663,8 @@
   function progSplit(st) { return [{ label: 'Belum mulai', n: st.sc[0], cls: 'st0' }, { label: 'Sedang berjalan', n: st.N - st.sc[0] - st.sc[8], cls: 'st5' }, { label: 'Selesai siklus', n: st.sc[8], cls: 'st8' }]; }
   /* Label persentase di dalam bar: teks polos mengikuti warna segmen */
   function pctPill(t) { return t || ''; }
-  function progRow(name, st, sel) {
+  function progRow(name, st, sel, opt) {
+    opt = opt || {};
     var ps = progSplit(st), rp = pctSet(ps.map(function (p) { return p.n; }), st.N);
     var aria = name + ': ' + ps.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' satdik)'; }).join(', ');
     /* "Sedang berjalan" satu segmen satu warna (biru M5 Mengevaluasi); rincian per tahap ada di tooltip */
@@ -677,10 +678,10 @@
       ps.map(function (p, i) {
         var v = pct(p.n, st.N);
         if (!p.n) return '';
-        var lab = v >= (S.navSide ? 18 : 9) ? rp[i] + '%' : '';
+        var lab = opt.nolab ? '' : (v >= (S.navSide ? 18 : 9) ? rp[i] + '%' : '');
         if (i === 1) return '<span class="bpmp-seg st5" style="flex:' + v + '" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik (' + detail.join(', ') + ')') + '">' + pctPill(lab) + '</span>';
         return '<span class="bpmp-seg ' + p.cls + '" style="flex:' + v + '" title="' + esc(name + ', ' + p.label + ': ' + p.n + ' satdik') + '">' + pctPill(lab) + '</span>';
-      }).join('') + '</span><span class="bpmp-jrow-v">' + st.N + ' satdik</span></div>';
+      }).join('') + '</span><span class="bpmp-jrow-v"' + (opt.metric ? ' title="' + esc(rp[0] + '% belum mulai (' + ps[0].n + ' dari ' + st.N + ' satdik)') + '"' : '') + '>' + (opt.metric ? '<b class="bpmp-jrow-m' + (ps[0].n ? '' : ' is-zero') + '">' + rp[0] + '%</b>' : st.N + ' satdik') + '</span></div>';
   }
   /* Wilayah berurut: paling banyak belum mulai dulu; bila sama (mis. semua sudah mulai), yang paling sedikit selesai siklus */
   function progKabRanked() {
@@ -692,14 +693,17 @@
   /* Opsi 2: wilayah dan jenjang tampil berdampingan, tanpa klik tambahan */
   function ovSatdikSide(cur, set, link) {
     var LIMIT = 5, kk = progKabRanked(), more = kk.length > LIMIT ? kk.length : 0;
-    var rowsW = kk.slice(0, LIMIT).map(function (d) { return progRow(d.k, d.st, S.kab === d.k); }).join('');
-    var rowsJ = JENJANG.map(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); return sub.length ? progRow(jn, stats(S.year, sub)) : ''; }).join('');
+    var rowsW = kk.slice(0, LIMIT).map(function (d) { return progRow(d.k, d.st, S.kab === d.k, { nolab: true, metric: true }); }).join('');
+    var rowsJ = JENJANG.map(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); return sub.length ? progRow(jn, stats(S.year, sub), false, { nolab: true, metric: true }) : ''; }).join('');
     var tp = pctSet(progSplit(cur).map(function (p) { return p.n; }), cur.N);
     var top = '<div class="bpmp-prog-top" role="group" aria-label="Ringkasan progres ' + cur.N + ' satdik">' + progSplit(cur).map(function (p, i) { return '<div><span class="bpmp-prog-lab"><i class="bpmp-swatch ' + p.cls + '"></i>' + progTip(p, 'ov') + '</span><span class="bpmp-prog-pct">' + tp[i] + '%</span><span class="bpmp-prog-n">' + p.n + ' satdik</span></div>'; }).join('') + '</div>';
     var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
-    var colW = rowsW ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">' + (kk.length > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah') + '</h3><div class="bpmp-jrows">' + rowsW + '</div>' + moreBtn + '</div>' : '';
-    var colJ = rowsJ ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">Per jenjang</h3><div class="bpmp-jrows">' + rowsJ + '</div></div>' : '';
-    var total = '<div class="bpmp-prog-all-wrap"><h3 class="bpmp-prog-h">Semua satdik (' + cur.N + ')</h3><div class="bpmp-prog-totalbar">' + progRow('Semua satdik', cur) + '</div>' + top + '</div>';
+    var colW = rowsW ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">' + (kk.length > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah') + '<span class="bpmp-prog-hv">Belum mulai</span></h3><div class="bpmp-jrows">' + rowsW + '</div>' + moreBtn + '</div>' : '';
+    var colJ = rowsJ ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">Per jenjang<span class="bpmp-prog-hv">Belum mulai</span></h3><div class="bpmp-jrows">' + rowsJ + '</div></div>' : '';
+        var sp = progSplit(cur), doneN = sp[2].n, noN = sp[0].n;
+    var worst = kk.length > 1 ? kk.filter(function (d) { return progSplit(d.st)[0].n > 0; }).sort(function (a, c) { return progSplit(c.st)[0].n / c.st.N - progSplit(a.st)[0].n / a.st.N; }).slice(0, 2).map(function (d) { return d.k; }) : [];
+    var finding = '<p class="bpmp-prog-find"><strong>' + doneN + ' dari ' + cur.N + ' satdik (' + tp[2] + '%)</strong> sudah selesai siklus. ' + (noN ? '<strong>' + noN + ' satdik</strong> belum mulai' + (worst.length ? ', paling tinggi persentasenya di ' + esc(worst.join(' dan ')) : '') + '.' : 'Semua satdik sudah mulai siklus.') + '</p>';
+    var total = '<div class="bpmp-prog-all-wrap">' + finding + '<h3 class="bpmp-prog-h">Semua satdik (' + cur.N + ')</h3><div class="bpmp-prog-totalbar">' + progRow('Semua satdik', cur) + '</div>' + top + '</div>';
     return ovCard('Progres satdik', 'tahap', '', '', '', total + '<div class="bpmp-prog-two">' + colW + colJ + '</div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Progres satdik dalam 1 siklus SPMP. Wilayah diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link);
   }
   function ovSatdik(cur, set) {
