@@ -2990,3 +2990,14 @@ body.bpmp-lock {
 .bpmp-fbar .bpmp-filter-hint { display: none; }
 .bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; padding-bottom: 2px; color: var(--sd-text-subdued); }
 @media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }
+
+/* Opsi 2: sidebar 300px mengurangi lebar konten, jadi susunan kartu menumpuk lebih awal (1100px + 300px - rail 64px) */
+@media (max-width: 1336px) {
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-7,
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-5,
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-4,
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-6,
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-8,
+  .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-compact.bpmp-span-4 { grid-column: span 12; }
+  .bpmp-side-nav ~ .bpmp-content .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
+}

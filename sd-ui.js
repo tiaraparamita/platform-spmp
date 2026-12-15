@@ -223,6 +223,8 @@
       return `<button type="button" class="sd-vnav-row${on ? ' is-active' : ''}"${on ? ' aria-current="page"' : ''} onclick="${it.onclick || ''}">${icon ? sdIcon(icon) : ''}<span>${e(it.label)}</span></button>`;
     };
     const list = (arr) => arr.map((it, i) => {
+      /* Ekstensi: `sub` = tautan lompat dalam halaman di bawah item yang tetap berpindah halaman (tanpa accordion). */
+      if (!it.children && it.sub) return `<li>${leaf(it, it.icon)}<ul class="sd-vnav-sub sd-vnav-jump">${it.sub.map((c) => `<li><button type="button" class="sd-vnav-row" data-jump="${e(c.key)}" onclick="${c.onclick || ''}">${e(c.label)}</button></li>`).join('')}</ul></li>`;
       if (!it.children) return `<li>${leaf(it, it.icon)}</li>`;
       const open = it.children.some((c) => c.key === active), id = `sd-vnav-${it.key}`;
       return `<li><button type="button" class="sd-vnav-row" aria-expanded="${open}" aria-controls="${id}" onclick="sdVNavToggle(this)">${it.icon ? sdIcon(it.icon) : ''}<span>${e(it.label)}</span><span class="sd-vnav-chev">${sdIcon(open ? 'expand-less' : 'expand-more')}</span></button>` +

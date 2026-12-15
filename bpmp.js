@@ -370,9 +370,32 @@
       sdNavItem({ label: 'Analisis mutu', active: S.view === 'analisis', onclick: "B.go('analisis')" }) +
       sdNavItem({ label: 'Daftar Satdik', active: S.view === 'daftar' || S.view === 'detail', current: S.view === 'daftar', onclick: "B.go('daftar')" }) + '</nav>';
   }
+  var OV_JUMP = [['profil', 'Profil mutu'], ['perhatian', 'Perlu perhatian'], ['satdik', 'Progres satdik'], ['tahap', 'Status SPMI'], ['kegiatan', 'Kegiatan'], ['refleksi', 'Refleksi mutu']];
+  var spyFn = null, jumpKey = '';
+  /* Beri id tiap bagian Ringkasan dan tandai tautan lompat yang sesuai dengan bagian yang sedang dibaca. */
+  function watchJump() {
+    if (spyFn) { window.removeEventListener('scroll', spyFn); spyFn = null; }
+    if (!S.navSide || S.view !== 'ringkasan') return;
+    var secs = [];
+    OV_JUMP.forEach(function (j) {
+      var h = [].slice.call(document.querySelectorAll('.bpmp-ov h2')).filter(function (x) { return x.textContent.trim() === j[1]; })[0];
+      var box = h && (h.closest('.bpmp-ov-card') || h.closest('.bpmp-panel'));
+      if (box) { box.id = 'ov-' + j[0]; box.style.scrollMarginTop = '152px'; secs.push([j[0], box]); }
+    });
+    spyFn = function () {
+      var cur = secs.length ? secs[0][0] : '';
+      secs.forEach(function (x) { if (x[1].getBoundingClientRect().top <= 170) cur = x[0]; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && secs.length) cur = secs[secs.length - 1][0];
+      if (jumpKey) cur = jumpKey;
+      [].forEach.call(document.querySelectorAll('[data-jump]'), function (b) { var on = b.getAttribute('data-jump') === cur; b.classList.toggle('is-current', on); if (on) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
+    };
+    jumpKey = '';
+    window.addEventListener('scroll', spyFn, { passive: true }); spyFn();
+  }
+  ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (jumpKey) { jumpKey = ''; if (spyFn) spyFn(); } }, { passive: true }); });
   function sideNav() {
     return sdVNav({ label: 'Navigasi utama', tone: 'dark', active: S.view === 'detail' ? 'daftar' : S.view, items: [
-      { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')" },
+      { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')", sub: S.view === 'ringkasan' ? OV_JUMP.map(function (j) { return { key: j[0], label: j[1], onclick: "B.jump('" + j[0] + "')" }; }) : null },
       { key: 'analisis', label: 'Analisis mutu', icon: 'bar-chart', onclick: "B.go('analisis')" },
       { key: 'daftar', label: 'Daftar Satdik', icon: 'school', onclick: "B.go('daftar')" }] });
   }
@@ -1292,7 +1315,7 @@
     var drawerOn = S.drawer && S.view === 'ringkasan' && !noData;
     document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + (S.navSide && hasFilters() ? filterBar() : '') + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');
     document.body.classList.toggle('bpmp-lock', !!drawerOn);
-    watchCtxBar();
+    watchCtxBar(); watchJump();
     if (focusTitle) { var t = document.getElementById('bpmp-title'); if (t) t.focus({ preventScroll: true }); }
     else if (activeId) {
       var el = document.getElementById(activeId);
@@ -1406,6 +1429,7 @@
     downloadList: downloadList,
     demoId: demoId,
     view: function () { return S.view === 'detail' ? 'bpmp-detail' : S.view === 'daftar' ? 'bpmp-daftar' : S.navSide ? 'bpmp-ringkasan-2' : 'bpmp-ringkasan'; },
+    jump: function (k) { jumpKey = k; if (spyFn) spyFn(); var el = document.getElementById('ov-' + k); if (el) { var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } },
     layout: function (v) { S.navSide = v === 'menu'; S.view = 'ringkasan'; S.drawer = false; render(true); window.scrollTo(0, 0); }
   };
 

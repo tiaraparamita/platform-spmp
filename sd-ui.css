@@ -1007,3 +1007,9 @@
   color: var(--sd-text-subdued);
   cursor: not-allowed;
 }
+
+/* Tautan lompat di bawah item aktif: penanda bagian yang sedang dibaca = label tebal */
+.sd-vnav .sd-vnav-jump { display: flex; flex-direction: column; margin-top: 4px; }
+.sd-vnav .sd-vnav-jump .sd-vnav-row { padding: 8px 12px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.sd-vnav .sd-vnav-jump .sd-vnav-row.is-current { font-weight: 600; }
+.sd-vnav-dark .sd-vnav-jump .sd-vnav-row:not(.is-current) { color: color-mix(in srgb, var(--sd-white) 80%, transparent); }
