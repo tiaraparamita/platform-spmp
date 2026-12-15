@@ -3144,3 +3144,21 @@ body.bpmp-lock {
 .bpmp-prog-totalbar { margin: 0 0 14px; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-prog-totalbar .bpmp-jrow { grid-template-columns: minmax(0, 1fr); }
 .bpmp-prog-totalbar .bpmp-jrow-l, .bpmp-prog-totalbar .bpmp-jrow-v { display: none; }
+
+/* Progres satdik Opsi 2 (pilihan B): total selebar kartu di atas, rincian wilayah dan jenjang di bawah */
+.bpmp-prog-all-wrap { margin: 16px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-prog-all-wrap .bpmp-prog-h { margin-bottom: 10px; }
+.bpmp-prog-all-wrap .bpmp-prog-all-wrapbar { margin: 0 0 16px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-prog-all-wrap .bpmp-ov-card .bpmp-stack.bpmp-jrow-bar,
+.bpmp-side-nav ~ .bpmp-content .bpmp-prog-all-wrapbar .bpmp-stack.bpmp-jrow-bar { height: 24px; }
+.bpmp-prog-all-wrap .bpmp-prog-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
+.bpmp-prog-all-wrap .bpmp-prog-top > div { padding: 0; border: 0; }
+.bpmp-prog-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 20px; }
+.bpmp-prog-two > .bpmp-prog-col:first-child { padding-right: 24px; }
+.bpmp-prog-two > .bpmp-prog-col + .bpmp-prog-col { padding-left: 24px; padding-right: 8px; border-left: 1px solid var(--sd-gray-10); }
+@media (max-width: 1100px) {
+  .bpmp-prog-two { grid-template-columns: minmax(0, 1fr); }
+  .bpmp-prog-two > .bpmp-prog-col:first-child { padding-right: 0; }
+  .bpmp-prog-two > .bpmp-prog-col + .bpmp-prog-col { padding-left: 0; border-left: 0; margin-top: 16px; }
+  .bpmp-prog-all-wrap .bpmp-prog-top { gap: 16px; }
+}

@@ -699,8 +699,8 @@
     var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
     var colW = rowsW ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">' + (kk.length > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah') + '</h3><div class="bpmp-jrows">' + rowsW + '</div>' + moreBtn + '</div>' : '';
     var colJ = rowsJ ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">Per jenjang</h3><div class="bpmp-jrows">' + rowsJ + '</div></div>' : '';
-    var legend = '<div class="bpmp-prog-legend" aria-hidden="true">' + progSplit(cur).map(function (p) { return '<span><i class="bpmp-swatch ' + p.cls + '"></i>' + esc(p.label) + '</span>'; }).join('') + '<em>Persen dari jumlah satdik di tiap baris</em></div>';
-    return ovCard('Progres satdik', 'tahap', '', '', '', legend + '<div class="bpmp-prog-cols"><div class="bpmp-prog-col bpmp-prog-stats"><h3 class="bpmp-prog-h">Semua satdik (' + cur.N + ')</h3><div class="bpmp-prog-totalbar">' + progRow('Semua satdik', cur) + '</div>' + top + '</div><div class="bpmp-prog-bars">' + '<div class="bpmp-prog-bcols">' + colW + colJ + '</div></div></div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Progres satdik dalam 1 siklus SPMP. Wilayah diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link);
+    var total = '<div class="bpmp-prog-all-wrap"><h3 class="bpmp-prog-h">Semua satdik (' + cur.N + ')</h3><div class="bpmp-prog-totalbar">' + progRow('Semua satdik', cur) + '</div>' + top + '</div>';
+    return ovCard('Progres satdik', 'tahap', '', '', '', total + '<div class="bpmp-prog-two">' + colW + colJ + '</div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Progres satdik dalam 1 siklus SPMP. Wilayah diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link);
   }
   function ovSatdik(cur, set) {
     var mode = S.ovPos === 'jenjang' ? 'jenjang' : 'wilayah';
