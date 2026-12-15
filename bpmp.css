@@ -2774,3 +2774,12 @@ body.bpmp-lock {
 
 /* Tren skor: judul di atas, pilihan rentang tahun di bawahnya (tidak berdesakan) */
 .bpmp-trend-head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+
+/* Grafik tren dibuat lebih lebar; kolom rincian menyesuaikan */
+.bpmp-refl-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.bpmp-refl-grid > .bpmp-trend-box { padding-right: 20px; }
+.bpmp-refl-detail { padding-left: 20px; }
+.bpmp-refl-detail .bpmp-ring-wrap { gap: 12px; }
+.bpmp-refl-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.bpmp-refl-detail .bpmp-ring-wrap .bpmp-ring-col { max-width: 104px; }
+.bpmp-refl-detail .bpmp-ring-wrap .bpmp-ov-sub { font-size: var(--sd-text-helper-size, 12px); line-height: var(--sd-text-helper-line, 16px); text-align: center; }
