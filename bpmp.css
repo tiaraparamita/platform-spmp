@@ -3073,3 +3073,9 @@ body.bpmp-lock {
 .bpmp-attn-hint2 { flex: 0 1 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .bpmp-attn-card .sd-btn { margin-top: auto; }
 .bpmp-attn-card { justify-content: flex-start; }
+
+/* Opsi 2: lebar konten dibatasi dan diletakkan di tengah agar kartu tidak terlalu panjang di layar lebar.
+   Hero, bilah saringan, dan kartu memakai lebar yang sama sehingga tepi kirinya sejajar. */
+.bpmp-side-nav ~ .bpmp-content .page-title-inner,
+.bpmp-side-nav ~ .bpmp-content .wrap.page-bpmp,
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar { box-sizing: border-box; max-width: 1216px; margin-left: auto; margin-right: auto; }
