@@ -691,6 +691,26 @@
     return kk;
   }
   /* Opsi 2: wilayah dan jenjang tampil berdampingan, tanpa klik tambahan */
+  /* Opsi 2 (pilihan C): satu ukuran saja, "Selesai siklus", batang satu warna, diurutkan dari terendah */
+  function ovSatdikSolo(cur, set, link) {
+    var LIMIT = 5, all = progKabRanked().slice();
+    function done(st) { return progSplit(st)[2].n / st.N; }
+    all.sort(function (a, c) { return done(a.st) - done(c.st) || a.k.localeCompare(c.k, 'id'); });
+    var more = all.length > LIMIT ? all.length : 0;
+    function row(name, st, sel) {
+      var ps = progSplit(st), rp = pctSet(ps.map(function (p) { return p.n; }), st.N), tip = name + ': ' + ps.map(function (p, i) { return p.label + ' ' + rp[i] + '% (' + p.n + ' satdik)'; }).join(', ');
+      return '<div class="bpmp-jrow bpmp-solo-row' + (sel ? ' is-sel' : '') + '" title="' + esc(tip) + '"><span class="bpmp-jrow-l">' + esc(name) + '</span><span class="bpmp-solo" role="img" aria-label="' + esc(tip) + '"><i style="width:' + rp[2] + '%"></i></span><span class="bpmp-jrow-v"><b class="bpmp-jrow-m">' + rp[2] + '%</b></span></div>';
+    }
+    var sp = progSplit(cur), tp = pctSet(sp.map(function (p) { return p.n; }), cur.N);
+    var head = '<div class="bpmp-solo-head"><span class="bpmp-solo-big">' + tp[2] + '%</span><span class="bpmp-solo-txt"><strong>Selesai siklus</strong> ' + sp[2].n + ' dari ' + cur.N + ' satdik' + (sp[0].n ? '. <span class="bpmp-solo-warn">' + sp[0].n + ' satdik belum mulai.</span>' : '.') + '</span></div><div class="bpmp-solo bpmp-solo-total" role="img" aria-label="Selesai siklus ' + tp[2] + '%"><i style="width:' + tp[2] + '%"></i></div>';
+    var rowsW = all.slice(0, LIMIT).map(function (d) { return row(d.k, d.st, S.kab === d.k); }).join('');
+    var rowsJ = JENJANG.map(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); return sub.length ? { jn: jn, st: stats(S.year, sub) } : null; }).filter(Boolean).sort(function (a, c) { return done(a.st) - done(c.st); }).map(function (d) { return row(d.jn, d.st); }).join('');
+    var hv = '<span class="bpmp-prog-hv">Selesai siklus</span>';
+    var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
+    var colW = rowsW ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">' + (all.length > LIMIT ? LIMIT + ' wilayah dengan penyelesaian terendah' : 'Per wilayah') + hv + '</h3><div class="bpmp-jrows">' + rowsW + '</div>' + moreBtn + '</div>' : '';
+    var colJ = rowsJ ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">Per jenjang' + hv + '</h3><div class="bpmp-jrows">' + rowsJ + '</div></div>' : '';
+    return ovCard('Progres satdik', 'tahap', '', '', '', '<div class="bpmp-all-wrap bpmp-solo-wrap">' + head + '</div><div class="bpmp-prog-two">' + colW + colJ + '</div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Persentase satdik yang sudah selesai siklus. Rincian tiap status ada di tooltip.', link);
+  }
   /* Opsi 2 (pilihan B): satu tabel angka; judul kolom jadi legenda, tanpa batang di baris */
   function ovSatdikTbl(cur, set, link) {
     var LIMIT = 5, kk = progKabRanked(), more = kk.length > LIMIT ? kk.length : 0;
@@ -735,7 +755,7 @@
     var mode = S.ovPos === 'jenjang' ? 'jenjang' : 'wilayah';
     var desc = mode === 'jenjang' ? 'Progres satdik dalam 1 siklus SPMP, per jenjang.' : 'Progres satdik dalam 1 siklus SPMP. Diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link = 'Cek daftar satdik';
     if (!cur.N) return ovCard('Progres satdik', 'tahap', '', '', 'Belum ada satdik pada saringan ini.', '', 'bpmp-span-6', "B.go('daftar',{})", '', desc, link);
-    if (S.navSide) return ovSatdikTbl(cur, set, link);
+    if (S.navSide) return ovSatdikSolo(cur, set, link);
     var rows = '', more = 0, LIMIT = 5, totalKab = progKabRanked().length;
     if (mode === 'jenjang') {
       rows = JENJANG.map(function (jn) { var sub = set.filter(function (x) { return x.jenjang === jn; }); return sub.length ? progRow(jn, stats(S.year, sub)) : ''; }).join('');

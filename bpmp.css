@@ -3183,3 +3183,14 @@ body.bpmp-lock {
 .bpmp-prog-table th, .bpmp-prog-table td { padding-top: 8px; padding-bottom: 8px; }
 .bpmp-prog-table .sd-group-row th { padding-top: 6px; padding-bottom: 6px; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); }
 .bpmp-prog-table td { line-height: var(--sd-text-bodysmall-line); }
+
+/* Progres satdik Opsi 2 (pilihan C): satu ukuran, batang satu warna */
+.bpmp-solo-wrap { margin: 16px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-solo-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.bpmp-solo-big { font-size: var(--sd-text-displaysmall-size, 24px); line-height: var(--sd-text-displaysmall-line, 28px); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-solo-txt { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-90); }
+.bpmp-solo-warn { color: var(--sd-gray-90); font-weight: 600; }
+.bpmp-solo { display: block; height: 14px; border-radius: 999px; background: var(--sd-gray-10); overflow: hidden; }
+.bpmp-solo > i { display: block; height: 100%; border-radius: 999px; background: var(--sd-green-60); }
+.bpmp-solo-total { height: 20px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px; }
