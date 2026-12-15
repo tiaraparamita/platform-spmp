@@ -2789,3 +2789,11 @@ body.bpmp-lock {
 .bpmp-refl-detail .bpmp-ring-wrap .bpmp-ring-col { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; max-width: none; }
 .bpmp-refl-detail .bpmp-ring-wrap .bpmp-ov-sub { text-align: left; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
 .bpmp-refl-detail .bpmp-ring-wrap > div:last-child { flex: none; width: 100%; }
+
+/* Rincian refleksi: skor sebagai bar horizontal (sama dengan bar skor di web SPMI), bukan lingkaran */
+.bpmp-score-wrap { display: flex; flex-direction: column; gap: 8px; }
+.bpmp-score { display: grid; gap: 8px; }
+.bpmp-score-n { margin: 0; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-60); }
+.bpmp-score-n b { font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); color: var(--sd-gray-90); font-weight: 600; margin-right: 2px; }
+.bpmp-score-wrap .bpmp-ov-sub { margin: 0 0 4px; text-align: left; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-score-wrap .bpmp-ov-sub { justify-content: flex-start; }
