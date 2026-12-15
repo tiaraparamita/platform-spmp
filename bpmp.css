@@ -2833,3 +2833,8 @@ body.bpmp-lock {
 .bpmp-ov-head .bpmp-ov-actions { margin-block: -4px; align-self: center; }
 .bpmp-ov-titlebox .bpmp-ov-desc { margin-top: 4px; }
 .bpmp-ov-head { row-gap: 0; }
+
+/* Header kartu dua kolom: judul + deskripsi di kiri, "Cek detail" atau chip filter di kanan (sejajar tengah terhadap keduanya) */
+.bpmp-ov-titlebox .bpmp-ov-desc { grid-column: 1; grid-row: 2; }
+.bpmp-ov-head .bpmp-ov-actions { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-block: 0; }
+.bpmp-ov-head { column-gap: 16px; }
