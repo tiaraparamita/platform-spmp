@@ -2839,3 +2839,6 @@ body.bpmp-lock {
 .bpmp-ov-head .bpmp-ov-actions { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-block: 0; }
 .bpmp-ov-head { column-gap: 16px; }
 .bpmp-ov-head .bpmp-ov-actions { align-self: start; }
+
+/* Judul kartu Ringkasan satu tingkat lebih besar: heading small (Seragam) */
+.bpmp-ov-head h2 { font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); }
