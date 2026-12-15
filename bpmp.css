@@ -2969,13 +2969,10 @@ body.bpmp-lock {
   .bpmp-ctxbar-div { display: none; }
 }
 
-/* Opsi 2: semua menu utama di sidebar kiri, saringan di bawahnya */
-.bpmp-side.bpmp-side-nav { flex-direction: column; width: 300px; box-sizing: border-box; background: var(--sd-white); border-right: 1px solid var(--sd-gray-10); }
-.bpmp-side-nav .bpmp-filter-panel { min-height: 0; border-right: 0; border-top: 1px solid var(--sd-gray-10); }
-.bpmp-side-nav .bpmp-filter-panel.is-collapsed { width: 100%; padding: 12px; box-sizing: border-box; }
-.bpmp-side-nav .bpmp-filter-panel.is-collapsed .sd-btn { width: 100%; justify-content: flex-start; }
+/* Opsi 2: sidebar hanya menu utama (Seragam Vertical Navigation, setinggi layar); saringan jadi bilah di atas konten */
+.bpmp-side.bpmp-side-nav { width: 300px; box-sizing: border-box; background: var(--sd-surface-dark-blue); }
 /* Menu samping memakai komponen Seragam sdVNav (tone dark); nav di style.css memberi tinggi dan tombol sendiri */
-.bpmp-side-nav .sd-vnav { flex: none; height: auto; width: 100%; min-width: 0; }
+.bpmp-side-nav .sd-vnav { flex: 1; height: auto; width: 100%; min-width: 0; box-shadow: none; }
 .bpmp-side-nav .sd-vnav .sd-vnav-row { width: 100%; height: auto; }
 .bpmp-side-nav .sd-vnav .sd-vnav-row::after { display: none; }
 @media (max-width: 799px) {
@@ -2984,3 +2981,12 @@ body.bpmp-lock {
 
 /* Label indikator dan akar masalah dipotong 2 baris; aturan span di .bpmp-pcol tadinya membuka overflow sehingga baris ketiga menimpa item di bawahnya */
 .bpmp-pcol .bpmp-plist li span.bpmp-pitem-l { overflow: hidden; text-overflow: ellipsis; }
+
+/* Bilah saringan Opsi 2: menempel di bawah navbar, selalu terlihat */
+.bpmp-fbar-wrap { position: sticky; top: 64px; z-index: 14; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); box-shadow: var(--sd-elevation-01); }
+.bpmp-fbar { display: flex; flex-wrap: wrap; /* satu baris bila muat */ align-items: flex-end; gap: 8px 16px; padding: 10px 32px 12px; }
+.bpmp-fbar .sd-select { display: block; flex: 0 1 176px; min-width: 128px; }
+.bpmp-fbar .sd-field-label { display: block; margin: 0 0 2px; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
+.bpmp-fbar .bpmp-filter-hint { display: none; }
+.bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; padding-bottom: 2px; color: var(--sd-text-subdued); }
+@media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }

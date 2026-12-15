@@ -376,14 +376,19 @@
       { key: 'analisis', label: 'Analisis mutu', icon: 'bar-chart', onclick: "B.go('analisis')" },
       { key: 'daftar', label: 'Daftar Satdik', icon: 'school', onclick: "B.go('daftar')" }] });
   }
+  /* Opsi 2: sidebar hanya berisi menu utama; saringan jadi bilah di atas konten */
+  function filterBar() {
+    var n = filtered().length;
+    return '<div class="bpmp-fbar-wrap"><div class="bpmp-fbar" id="bpmp-filters" role="group" aria-label="Saring data">' +
+      sdSelect({ label: 'Tahun ajaran', id: 'f-year', size: 'sm', options: YEARS.map(function (y) { return { value: y, label: yLabel(y) }; }), value: S.year, onchange: "B.set('year',this.value)" }) +
+      wilayahFilters().replace(/size="md"/g, '').replace(/sd-select-md/g, 'sd-select-sm') +
+      sdSelect({ label: 'Jenjang', id: 'f-jenjang', size: 'sm', options: opts(JENJANG, 'Semua jenjang'), value: S.jenjang, onchange: "B.set('jenjang',this.value)" }) +
+      '<span class="bpmp-fbar-end"><span class="bpmp-count" aria-live="polite"><b>' + n + '</b> satdik</span>' + sdBtn('Atur ulang', { variant: 'quiet', size: 'sm', onclick: 'B.reset()' }) + '</span></div></div>';
+  }
   function sidePanel() {
-    if (S.navSide) {
-      var ns = activeFilters(), fp = '';
-      if (hasFilters()) fp = filterOpen() ? '<div class="bpmp-filter-panel">' + filters(true) + '</div>' :
-        '<div class="bpmp-filter-panel is-collapsed">' + sdBtn('Tampilkan saringan' + (ns ? ' (' + ns + ' aktif)' : ''), { variant: 'quiet', size: 'md', leadingIcon: 'filter-list', onclick: 'B.toggleFilter()', id: 'f-side-toggle', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' }) + '</div>';
-      return '<aside class="bpmp-side bpmp-side-nav">' + sideNav() + fp + '</aside>';
-    }
+    if (S.navSide) return '<aside class="bpmp-side bpmp-side-nav">' + sideNav() + '</aside>';
     if (!hasFilters()) return '';
+
     if (filterOpen()) return '<aside class="bpmp-side"><div class="bpmp-filter-panel">' + filters(true) + '</div></aside>';
     var n = activeFilters();
     return '<aside class="bpmp-side"><div class="bpmp-filter-panel is-min">' + sdBtn('Tampilkan saringan' + (n ? ', ' + n + ' aktif' : ''), { variant: 'quiet', size: 'md', icon: 'filter-list', onclick: 'B.toggleFilter()', id: 'f-side-toggle', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' }) + (n ? '<span class="bpmp-filter-badge" aria-hidden="true">' + n + '</span>' : '') + '</div></aside>';
@@ -420,12 +425,12 @@
   function activeChips(noWil) {
     var items = [S.jenjang === 'all' ? 'Semua jenjang' : 'Jenjang ' + S.jenjang, 'Tahun Ajaran ' + yLabel(S.year)];
     if (!noWil) items.unshift(wilLabel());
-    return '<p class="bpmp-active" aria-label="Saringan aktif">' + items.map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(', ') + (filterOpen() ? '' : sdBtn('Ubah', { variant: 'quiet', size: 'sm', onclick: 'B.toggleFilter()', className: 'bpmp-active-link', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' })) + '</p>';
+    return '<p class="bpmp-active" aria-label="Saringan aktif">' + items.map(function (t) { return '<b>' + esc(t) + '</b>'; }).join(', ') + (filterOpen() || S.navSide ? '' : sdBtn('Ubah', { variant: 'quiet', size: 'sm', onclick: 'B.toggleFilter()', className: 'bpmp-active-link', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' })) + '</p>';
   }
   /* Baris konteks ringkas: menempel di bawah navbar saat chip saringan di hero sudah tergulir keluar, supaya wilayah, jenjang, dan tahun ajaran aktif tetap terlihat */
   var ctxObs = null;
   function ctxBar() {
-    if (filterOpen()) return ''; /* saringan terbuka: sidebar sudah menampilkan saringan aktif */
+    if (S.navSide || filterOpen()) return ''; /* saringan terbuka: sidebar sudah menampilkan saringan aktif */
     var items = [wilLabel(), S.jenjang === 'all' ? 'Semua jenjang' : 'Jenjang ' + S.jenjang, 'Tahun Ajaran ' + yLabel(S.year)];
     return '<div class="bpmp-ctxbar-wrap"><div class="bpmp-ctxbar" id="bpmp-ctxbar" role="group" aria-label="Saringan aktif"><p class="bpmp-ctxbar-text"><span class="bpmp-ctxbar-label">Saringan aktif</span><span class="bpmp-ctxbar-div" aria-hidden="true"></span> ' + items.map(function (t) { return '<b>' + esc(t) + '</b>'; }).join('<span class="bpmp-ctxbar-sep" aria-hidden="true">·</span>') + '</p>' +
       sdBtn('Ubah', { variant: 'quiet', size: 'sm', onclick: 'B.toggleFilter()', className: 'bpmp-ctxbar-link', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' }) + '</div></div>';
@@ -1285,7 +1290,7 @@
     var noData = (S.view === 'ringkasan' || S.view === 'analisis') && S.prov !== 'all' && S.prov !== OWN_PROV;
     var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : ringkasan();
     var drawerOn = S.drawer && S.view === 'ringkasan' && !noData;
-    document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');
+    document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + (S.navSide && hasFilters() ? filterBar() : '') + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');
     document.body.classList.toggle('bpmp-lock', !!drawerOn);
     watchCtxBar();
     if (focusTitle) { var t = document.getElementById('bpmp-title'); if (t) t.focus({ preventScroll: true }); }
