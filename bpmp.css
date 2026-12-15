@@ -866,8 +866,8 @@ html[data-app="bpmp"] .platform-navbar .navbar-account {
 }
 .bpmp-gsearch-item span,
 .bpmp-gsearch-more {
-  font-size: var(--sd-text-body-small-size);
-  line-height: var(--sd-text-body-small-line);
+  font-size: var(--sd-text-bodysmall-size);
+  line-height: var(--sd-text-bodysmall-line);
   color: var(--sd-text-subdued);
 }
 .bpmp-gsearch-more {
@@ -1822,7 +1822,7 @@ button.bpmp-pitem.is-on .sd-icon {
   padding-top: 8px;
   padding-bottom: 8px;
   border-left-color: transparent;
-  border-radius: 0 var(--sd-radius-md, 8px) var(--sd-radius-md, 8px) 0;
+  border-radius: 0 var(--sd-radius-md) var(--sd-radius-md) 0;
   background: var(--sd-blue-5);
 }
 .bpmp-pcol.is-dep:not(:last-child) {
@@ -1914,13 +1914,13 @@ button.bpmp-pitem.is-on .sd-icon {
 .bpmp-pcol.is-dep {
   margin-top: -12px;
   padding-top: 12px;
-  border-radius: var(--sd-radius-md, 8px) 0 0 var(--sd-radius-md, 8px);
+  border-radius: var(--sd-radius-md) 0 0 var(--sd-radius-md);
 }
 .bpmp-pcol.is-dep:last-child {
-  border-radius: 0 var(--sd-radius-md, 8px) var(--sd-radius-md, 8px) 0;
+  border-radius: 0 var(--sd-radius-md) var(--sd-radius-md) 0;
 }
 .bpmp-pcol.is-dep:first-child {
-  border-radius: var(--sd-radius-md, 8px);
+  border-radius: var(--sd-radius-md);
 }
 .bpmp-pcol.is-dep:not(:last-child) {
   border-radius: var(--sd-radius-md) 0 0 var(--sd-radius-md);
@@ -3007,7 +3007,7 @@ body.bpmp-lock {
 
 /* Perlu perhatian: kartu kecil sejajar, angka besar di kiri */
 .bpmp-attn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
-.bpmp-attn-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-amber-50, #f2b705); border-radius: var(--sd-radius-md, 8px); background: var(--sd-white); }
+.bpmp-attn-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-yellow-20); border-radius: var(--sd-radius-md); background: var(--sd-white); }
 .bpmp-attn-head { display: flex; align-items: baseline; gap: 10px; }
 .bpmp-attn-head b { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
 .bpmp-attn-num { flex: none; font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sd-gray-90); }
