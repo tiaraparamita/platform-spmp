@@ -2828,3 +2828,8 @@ body.bpmp-lock {
 .bpmp-tr-val { font-size: var(--sd-text-helper-bold-size); font-weight: 600; }
 .bpmp-donut { width: 140px; height: 140px; }
 .bpmp-pie-t { font-size: var(--sd-text-helper-bold-size); font-weight: 600; }
+
+/* Judul ke keterangan kartu: baris judul tidak ikut meninggi karena tombol "Cek detail" atau chip di sisi kanan */
+.bpmp-ov-head .bpmp-ov-actions { margin-block: -4px; align-self: center; }
+.bpmp-ov-titlebox .bpmp-ov-desc { margin-top: 4px; }
+.bpmp-ov-head { row-gap: 0; }
