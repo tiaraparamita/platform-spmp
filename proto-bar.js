@@ -28,7 +28,7 @@
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
     ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
     ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
-    ['Dasbor BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
+    ['Dasbor BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah, Opsi 1 (kartu)'], ['bpmp-ringkasan-2', 'BPMP: ringkasan wilayah, Opsi 2 (menu samping)'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
     ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
@@ -211,7 +211,7 @@
 
   function goBpmp(view) {
     if (VER === 'bpmp' && window.B) {
-      if (view === 'detail') { window.B.open(window.B.demoId()); } else { window.B.go(view); }
+      if (view === 'detail') { window.B.open(window.B.demoId()); } else if (view === 'ringkasan' || view === 'ringkasan-2') { window.B.layout(view === 'ringkasan-2' ? 'menu' : 'kartu'); } else { window.B.go(view); }
       sync();
       return;
     }
