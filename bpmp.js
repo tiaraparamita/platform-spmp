@@ -699,7 +699,7 @@
     var moreBtn = more ? '<div class="bpmp-jrows-more">' + sdBtn('Cek semua ' + more + ' wilayah', { variant: 'quiet', size: 'sm', trailingIcon: 'chevron-right', onclick: 'B.drawer(true)', attrs: 'id="ov-drawer-trigger" aria-haspopup="dialog"' }) + '</div>' : '';
     var colW = rowsW ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">' + (kk.length > LIMIT ? LIMIT + ' wilayah paling perlu perhatian' : 'Per wilayah') + '</h3><div class="bpmp-jrows">' + rowsW + '</div>' + moreBtn + '</div>' : '';
     var colJ = rowsJ ? '<div class="bpmp-prog-col"><h3 class="bpmp-prog-h">Per jenjang</h3><div class="bpmp-jrows">' + rowsJ + '</div></div>' : '';
-    return ovCard('Progres satdik', 'tahap', '', '', '', '<div class="bpmp-prog-cols"><div class="bpmp-prog-col bpmp-prog-stats">' + top + '</div>' + colW + colJ + '</div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Progres satdik dalam 1 siklus SPMP. Wilayah diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link);
+    return ovCard('Progres satdik', 'tahap', '', '', '', '<div class="bpmp-prog-cols"><div class="bpmp-prog-col bpmp-prog-stats"><h3 class="bpmp-prog-h">Semua satdik (' + cur.N + ')</h3>' + top + '</div>' + colW + colJ + '</div>', 'bpmp-span-6', "B.go('daftar',{})", '', 'Progres satdik dalam 1 siklus SPMP. Wilayah diurutkan dari belum mulai tertinggi, lalu selesai siklus terendah.', link);
   }
   function ovSatdik(cur, set) {
     var mode = S.ovPos === 'jenjang' ? 'jenjang' : 'wilayah';
