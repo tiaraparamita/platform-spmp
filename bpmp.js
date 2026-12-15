@@ -222,7 +222,7 @@
 
   /* ---------- Agregasi ---------- */
   function roleStored() { try { return localStorage.getItem('bpmp-role') === 'pusat' ? 'pusat' : 'bpmp'; } catch (e) { return 'bpmp'; } }
-  var S = { reflYear: '', trendRange: 'all', drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', ovLayout: 'kartu', ovSec: 'profil', year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  var S = { reflYear: '', trendRange: 'all', drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', navSide: false, year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
   var YEAR0 = S.year;
   function isPusat() { return S.role === 'pusat'; }
   function wilDefaults() { S.wil = isPusat() ? 'nasional' : 'prov'; S.prov = isPusat() ? 'all' : OWN_PROV; S.kab = 'all'; }
@@ -339,7 +339,7 @@
   function navbar() {
     return '<header class="platform-navbar"><div class="navbar-identity"><div class="navbar-identity-row"><span class="emblem" aria-hidden="true"><img src="assets/nav/logo-kemendikbud.png" alt=""></span>' +
       '<span class="navbar-brand-copy"><b>Dasbor SPMP</b><span>' + esc(orgName()) + '</span></span></div></div>' +
-      mainNav() + globalSearch() +
+      (S.navSide ? '' : mainNav()) + globalSearch() +
       '<details class="navbar-account"><summary aria-label="Menu akun"><span class="avatar">' + (isPusat() ? 'AP' : 'BP') + '</span><img class="navbar-chevron" src="assets/nav/arrow-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>' +
       '<div class="navbar-dropdown"><b>' + (isPusat() ? 'Akun admin pusat' : 'Akun pemantau BPMP') + '</b><p>' + esc(orgName()) + '</p><span>Peran pemantau, hanya baca</span>' + sdBtn('Istilah', { variant: 'quiet', leadingIcon: 'help', onclick: "B.go('istilah')", className: 'bpmp-menu-link' }) + '<div class="bpmp-proto-toggle">' + sdSelect({ label: 'Peran (prototipe)', id: 'f-role', size: 'sm', options: [{ value: 'bpmp', label: 'BPMP Prov. Jawa Barat' }, { value: 'pusat', label: 'Admin pusat' }], value: S.role, onchange: 'B.setRole(this.value)' }) + '<div class="bpmp-proto-gap"></div>' + sdSwitch({ label: 'Tampilkan kontrol prototipe', id: 'f-proto', checked: protoVisible(), onchange: 'ProtoBar.set(this.checked)' }) + '</div></div></details></header>';
   }
@@ -370,7 +370,19 @@
       sdNavItem({ label: 'Analisis mutu', active: S.view === 'analisis', onclick: "B.go('analisis')" }) +
       sdNavItem({ label: 'Daftar Satdik', active: S.view === 'daftar' || S.view === 'detail', current: S.view === 'daftar', onclick: "B.go('daftar')" }) + '</nav>';
   }
+  function sideNav() {
+    var items = [['ringkasan', 'Ringkasan', S.view === 'ringkasan'], ['analisis', 'Analisis mutu', S.view === 'analisis'], ['daftar', 'Daftar Satdik', S.view === 'daftar' || S.view === 'detail']];
+    return '<nav class="bpmp-vnav" aria-label="Navigasi utama">' + items.map(function (x) {
+      return '<button type="button" class="bpmp-vnav-item' + (x[2] ? ' is-active' : '') + '"' + (x[2] && (x[0] !== 'daftar' || S.view === 'daftar') ? ' aria-current="page"' : '') + ' onclick="B.go(\'' + x[0] + '\')">' + esc(x[1]) + '</button>';
+    }).join('') + '</nav>';
+  }
   function sidePanel() {
+    if (S.navSide) {
+      var ns = activeFilters(), fp = '';
+      if (hasFilters()) fp = filterOpen() ? '<div class="bpmp-filter-panel">' + filters(true) + '</div>' :
+        '<div class="bpmp-filter-panel is-collapsed">' + sdBtn('Tampilkan saringan' + (ns ? ' (' + ns + ' aktif)' : ''), { variant: 'quiet', size: 'md', leadingIcon: 'filter-list', onclick: 'B.toggleFilter()', id: 'f-side-toggle', attrs: 'aria-expanded="false" aria-controls="bpmp-filters"' }) + '</div>';
+      return '<aside class="bpmp-side bpmp-side-nav">' + sideNav() + fp + '</aside>';
+    }
     if (!hasFilters()) return '';
     if (filterOpen()) return '<aside class="bpmp-side"><div class="bpmp-filter-panel">' + filters(true) + '</div></aside>';
     var n = activeFilters();
@@ -754,22 +766,9 @@
   }
   function ringkasan() {
     var set = filtered(), cur = stats(S.year, set), py = prevYear(S.year), prev = py ? stats(py, set) : null, ys = {}; YEARS.forEach(function (y) { ys[y] = y === S.year ? cur : stats(y, set); });
-    if (S.ovLayout === 'menu') return ringkasanMenu(cur, prev, ys, set);
     return titleBanner(ringkasanWil(), 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda.', '', '', true) +
       '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-ov">' +
       ovProfil(cur) + '<div class="bpmp-compact bpmp-span-4">' + attentionPanel(cur, set) + '</div>' + ovSatdik(cur, set) + ovTahap(cur, prev) + ovKegiatan(cur) + ovRefleksi(cur, prev, ys) + '</div></main>';
-  }
-  /* Ringkasan Opsi 2: menu vertikal di kiri, satu bagian tampil selebar penuh. */
-  var OV_SECS = [['profil', 'Profil mutu'], ['perhatian', 'Perlu perhatian'], ['satdik', 'Progres satdik'], ['tahap', 'Status SPMI'], ['kegiatan', 'Kegiatan'], ['refleksi', 'Refleksi mutu']];
-  function ringkasanMenu(cur, prev, ys, set) {
-    if (!OV_SECS.some(function (x) { return x[0] === S.ovSec; })) S.ovSec = 'profil';
-    var body = { profil: function () { return ovProfil(cur); }, perhatian: function () { return attentionPanel(cur, set); }, satdik: function () { return ovSatdik(cur, set); }, tahap: function () { return ovTahap(cur, prev); }, kegiatan: function () { return ovKegiatan(cur); }, refleksi: function () { return ovRefleksi(cur, prev, ys); } }[S.ovSec]();
-    var nav = '<div class="bpmp-vnav" role="navigation" aria-label="Bagian ringkasan">' + OV_SECS.map(function (x) {
-      var on = x[0] === S.ovSec;
-      return '<button type="button" class="bpmp-vnav-item' + (on ? ' is-active' : '') + '"' + (on ? ' aria-current="page"' : '') + ' onclick="B.set(\'ovSec\',\'' + x[0] + '\')">' + esc(x[1]) + '</button>';
-    }).join('') + '</div>';
-    return titleBanner(ringkasanWil(), 'Pantau progres SPMI, kematangan budaya mutu, dan profil mutu satdik di wilayah Anda.', '', '', true) +
-      '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-ovm">' + nav + '<div class="bpmp-ovm-body bpmp-ov">' + body + '</div></div></main>';
   }
   var ANALISIS = { status: 'Status SPMI', kegiatan: 'Kegiatan', matang: 'Kematangan budaya mutu', profil: 'Profil mutu' };
   function analisis() {
@@ -1401,8 +1400,8 @@
     download: download,
     downloadList: downloadList,
     demoId: demoId,
-    view: function () { return S.view === 'detail' ? 'bpmp-detail' : S.view === 'daftar' ? 'bpmp-daftar' : S.ovLayout === 'menu' ? 'bpmp-ringkasan-2' : 'bpmp-ringkasan'; },
-    layout: function (v) { S.ovLayout = v === 'menu' ? 'menu' : 'kartu'; S.view = 'ringkasan'; render(true); window.scrollTo(0, 0); }
+    view: function () { return S.view === 'detail' ? 'bpmp-detail' : S.view === 'daftar' ? 'bpmp-daftar' : S.navSide ? 'bpmp-ringkasan-2' : 'bpmp-ringkasan'; },
+    layout: function (v) { S.navSide = v === 'menu'; S.view = 'ringkasan'; S.drawer = false; render(true); window.scrollTo(0, 0); }
   };
 
   /* Pintu masuk dari Kontrol Prototipe: ?tampilan=ringkasan|daftar|detail */
@@ -1410,7 +1409,7 @@
     var qs = new URLSearchParams(location.search), q = qs.get('tampilan'), ty = qs.get('tahun');
     if (ty && YEARS.indexOf(ty) >= 0) S.year = ty;
     if (qs.get('tab')) { S.tab = qs.get('tab'); if (!q) S.view = 'analisis'; }
-    if (q === 'ringkasan-2') S.ovLayout = 'menu';
+    if (q === 'ringkasan-2') S.navSide = true;
     if (q === 'daftar') S.view = 'daftar';
     else if (q === 'detail') {
       S.id = demoId(); S.view = 'detail';

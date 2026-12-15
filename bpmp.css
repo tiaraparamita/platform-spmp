@@ -2969,21 +2969,20 @@ body.bpmp-lock {
   .bpmp-ctxbar-div { display: none; }
 }
 
-/* Ringkasan Opsi 2: menu vertikal di kiri */
-.bpmp-ovm { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: start; }
-.bpmp-vnav { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--sd-white); border: 1px solid var(--sd-border-default, #dfe1e3); border-radius: var(--sd-radius-lg, 12px); box-shadow: var(--sd-elevation-01); }
-.bpmp-vnav-item { appearance: none; border: 0; background: transparent; text-align: left; padding: 10px 12px; border-radius: var(--sd-radius-md, 8px); font: inherit; font-size: 14px; line-height: 20px; color: var(--sd-text-default, #1f2123); cursor: pointer; border-left: 3px solid transparent; }
-.bpmp-vnav-item:hover { background: var(--sd-gray-10, #f3f4f5); }
-.bpmp-vnav-item.is-active { font-weight: 600; color: var(--sd-blue-70, #1c4fa8); background: var(--sd-blue-10, #eaf1fc); border-left-color: var(--sd-blue-60); }
-.bpmp-vnav-item:focus-visible { outline: 2px solid var(--sd-blue-60); outline-offset: 2px; }
-.bpmp-ovm-body.bpmp-ov { display: block; }
-.bpmp-ovm-body > * { width: 100%; }
-@media (max-width: 899px) {
-  .bpmp-ovm { grid-template-columns: minmax(0, 1fr); }
-  .bpmp-vnav { position: static; flex-direction: row; overflow-x: auto; }
-  .bpmp-vnav-item { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
-  .bpmp-vnav-item.is-active { border-bottom-color: var(--sd-blue-60); }
-}
-
-.bpmp-vnav .bpmp-vnav-item { display: block; width: 100%; height: auto; min-height: 40px; margin: 0; }
+/* Opsi 2: semua menu utama di sidebar kiri, saringan di bawahnya */
+.bpmp-side.bpmp-side-nav { flex-direction: column; width: 300px; box-sizing: border-box; background: var(--sd-white); border-right: 1px solid var(--sd-gray-10); }
+.bpmp-side-nav .bpmp-filter-panel { min-height: 0; border-right: 0; border-top: 1px solid var(--sd-gray-10); }
+.bpmp-side-nav .bpmp-filter-panel.is-collapsed { width: 100%; padding: 12px; box-sizing: border-box; }
+.bpmp-side-nav .bpmp-filter-panel.is-collapsed .sd-btn { width: 100%; justify-content: flex-start; }
+.bpmp-vnav { flex: none; height: auto; align-self: stretch; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; }
+.bpmp-vnav .bpmp-vnav-item { appearance: none; display: block; width: 100%; height: auto; min-height: 40px; margin: 0; padding: 10px 12px; border: 0; border-left: 3px solid transparent; border-radius: var(--sd-radius-md, 8px); background: transparent; text-align: left; font: inherit; font-size: 14px; line-height: 20px; color: var(--sd-gray-90); cursor: pointer; }
 .bpmp-vnav .bpmp-vnav-item::after { display: none; }
+.bpmp-vnav .bpmp-vnav-item:hover { background: var(--sd-gray-10); }
+.bpmp-vnav .bpmp-vnav-item.is-active { font-weight: 600; color: var(--sd-blue-70); background: var(--sd-blue-10, #eaf1fc); border-left-color: var(--sd-blue-60); }
+.bpmp-vnav .bpmp-vnav-item:focus-visible { outline: 2px solid var(--sd-blue-60); outline-offset: 2px; }
+@media (max-width: 799px) {
+  .bpmp-side.bpmp-side-nav { width: 100%; border-right: 0; }
+  .bpmp-vnav { flex-direction: row; overflow-x: auto; padding: 8px 12px; }
+  .bpmp-vnav .bpmp-vnav-item { width: auto; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+  .bpmp-vnav .bpmp-vnav-item.is-active { border-bottom-color: var(--sd-blue-60); }
+}
