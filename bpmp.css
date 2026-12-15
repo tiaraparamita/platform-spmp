@@ -2805,3 +2805,6 @@ body.bpmp-lock {
 .bpmp-trend-head { min-height: 62px; margin-bottom: 0; }
 .bpmp-refl-dhead { min-height: 62px; display: flex; flex-direction: column; gap: 8px; }
 .bpmp-refl-dhead { min-height: 54px; }
+.bpmp-ov-card .bpmp-refl-grid { margin-top: 4px; }
+.bpmp-refl-detail .bpmp-score-wrap { flex: 1; }
+.bpmp-refl-detail .bpmp-score-wrap > div:last-child { margin-top: auto; }
