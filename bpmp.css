@@ -3139,3 +3139,8 @@ body.bpmp-lock {
 .bpmp-prog-stats .bpmp-prog-top > div > span:not(.bpmp-prog-lab) { margin-left: 0; }
 .bpmp-prog-bars { padding-right: 0; }
 .bpmp-prog-bcols > .bpmp-prog-col:last-child { padding-right: 8px; }
+
+/* Batang total di kolom Semua satdik: hanya batang, tanpa label dan jumlah */
+.bpmp-prog-totalbar { margin: 0 0 14px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-prog-totalbar .bpmp-jrow { grid-template-columns: minmax(0, 1fr); }
+.bpmp-prog-totalbar .bpmp-jrow-l, .bpmp-prog-totalbar .bpmp-jrow-v { display: none; }
