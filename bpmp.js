@@ -222,7 +222,7 @@
 
   /* ---------- Agregasi ---------- */
   function roleStored() { try { return localStorage.getItem('bpmp-role') === 'pusat' ? 'pusat' : 'bpmp'; } catch (e) { return 'bpmp'; } }
-  var S = { reflYear: '', trendRange: 'all', drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', navSide: false, year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
+  var S = { reflYear: '', trendRange: 'all', drawer: false, ovMode: '', ovPos: 'wilayah', actView: 'evaluasi', ovDim: '', ovInd: '', ovRoot: '', view: 'ringkasan', navSide: true, year: '2025/2026', kab: 'all', jenjang: 'all', rootInd: 'all', gap: '', gapDim: 'all', gapSrc: 'all', inact: false, tab: 'status', role: roleStored(), wil: 'prov', prov: 'Jawa Barat', ptab: 'kesenjangan', trend: false, listTab: 'progres', q: '', sort: 'butuh', pg: 1, id: null, dtab: 'profil' };
   var YEAR0 = S.year;
   function isPusat() { return S.role === 'pusat'; }
   function wilDefaults() { S.wil = isPusat() ? 'nasional' : 'prov'; S.prov = isPusat() ? 'all' : OWN_PROV; S.kab = 'all'; }
@@ -1476,6 +1476,7 @@
     if (ty && YEARS.indexOf(ty) >= 0) S.year = ty;
     if (qs.get('tab')) { S.tab = qs.get('tab'); if (!q) S.view = 'analisis'; }
     if (q === 'ringkasan-2') S.navSide = true;
+    if (q === 'ringkasan') S.navSide = false;
     if (q === 'daftar') S.view = 'daftar';
     else if (q === 'detail') {
       S.id = demoId(); S.view = 'detail';
