@@ -3006,12 +3006,18 @@ body.bpmp-lock {
 .bpmp-side-nav ~ .bpmp-content .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
 
 /* Perlu perhatian: kartu kecil sejajar, angka besar di kiri */
-.bpmp-attn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
-.bpmp-attn-card { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-amber-50, #f2b705); border-radius: var(--sd-radius-md, 8px); background: var(--sd-white); }
-.bpmp-attn-num { flex: none; min-width: 3ch; font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--sd-gray-90); }
-.bpmp-attn-txt { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-text-subdued); }
-.bpmp-attn-txt b { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-attn-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+.bpmp-attn-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-amber-50, #f2b705); border-radius: var(--sd-radius-md, 8px); background: var(--sd-white); }
+.bpmp-attn-head { display: flex; align-items: baseline; gap: 10px; }
+.bpmp-attn-head b { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-attn-num { flex: none; font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sd-gray-90); }
+.bpmp-attn-hint2 { flex: 1; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-text-subdued); }
 .bpmp-attn-card .sd-btn { flex: none; }
+
+/* Batang mini di daftar Profil mutu (hanya Opsi 2) */
+.bpmp-pbar { display: none; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-pbar { display: block; height: 4px; margin-top: 4px; border-radius: 2px; background: var(--sd-gray-10); overflow: hidden; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-pbar u { display: block; height: 100%; background: var(--sd-blue-40); text-decoration: none; }
 
 /* Hero Ringkasan Opsi 2: satu kalimat pengantar menggantikan ulangan saringan */
 .bpmp-content .bpmp-hero-desc { max-width: 720px; margin: 8px 0 0; }

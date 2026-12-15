@@ -767,7 +767,7 @@
     if (!raw.length) return ovEmpty('Perlu perhatian', 'tahap', 'Belum ada satdik yang perlu perhatian khusus. Satdik yang belum memulai, berhenti di tengah siklus, atau belum menyelesaikan siklus akan muncul di sini.', 'bpmp-span-12 bpmp-attn-strip').replace('<span class="bpmp-ov-actions', '<span hidden class="bpmp-ov-actions');
     return '<section class="bpmp-ov-card bpmp-attn-strip bpmp-span-12"><div class="bpmp-ov-head"><div class="bpmp-ov-titlebox"><h2>Perlu perhatian</h2><p class="bpmp-ov-desc">Satdik yang sebaiknya didampingi lebih dahulu.</p></div></div><ul class="bpmp-attn-cards">' +
       raw.map(function (a) {
-        return '<li class="bpmp-attn-card"><span class="bpmp-attn-num">' + a.v + '</span><span class="bpmp-attn-txt"><b>' + esc(a.label) + '</b><span>' + esc(a.hint) + '</span></span>' +
+        return '<li class="bpmp-attn-card"><span class="bpmp-attn-head"><span class="bpmp-attn-num">' + a.v + '</span><b>' + esc(a.label) + '</b></span><span class="bpmp-attn-hint2">' + esc(a.hint) + '</span>' +
           sdBtn('Lihat daftar', { variant: 'secondary', size: 'sm', onclick: a.go, attrs: 'aria-label="Lihat daftar: ' + esc(a.aria) + '"' }) + '</li>';
       }).join('') + '</ul></section>';
   }
@@ -789,8 +789,8 @@
       return '<ul class="bpmp-plist bpmp-plist-bars">' + rows.map(function (t) {
         var pc = Math.round(pct(t.n, cur.started));
         var inner = '<span class="bpmp-pitem-top"><span class="bpmp-pitem-l" title="' + esc(t.label) + '">' + esc(t.label) + '</span><b>' + pc + '%</b>' + (t.pick ? (t.on ? sdIcon('check') : sdIcon('chevron-right')) : '') + '</span>';
-        if (!t.pick) return '<li><div class="bpmp-pitem is-static' + (t.on ? ' is-on' : '') + '">' + inner + '</div></li>';
-        return '<li><button type="button" class="bpmp-pitem' + (t.on ? ' is-on' : '') + '" id="ov-' + kind + '-' + t.i + '" aria-pressed="' + (t.on ? 'true' : 'false') + '" onclick="B.ovPick(\'' + kind + '\',' + (kind === 'root' ? 'decodeURIComponent(\'' + encK(t.pick) + '\')' : '\'' + esc(t.pick) + '\'') + ')">' + inner + '</button></li>';
+        if (!t.pick) return '<li><div class="bpmp-pitem is-static' + (t.on ? ' is-on' : '') + '">' + inner + '<i class="bpmp-pbar" aria-hidden="true"><u style="width:' + pc + '%"></u></i>' + '</div></li>';
+        return '<li><button type="button" class="bpmp-pitem' + (t.on ? ' is-on' : '') + '" id="ov-' + kind + '-' + t.i + '" aria-pressed="' + (t.on ? 'true' : 'false') + '" onclick="B.ovPick(\'' + kind + '\',' + (kind === 'root' ? 'decodeURIComponent(\'' + encK(t.pick) + '\')' : '\'' + esc(t.pick) + '\'') + ')">' + inner + '<i class="bpmp-pbar" aria-hidden="true"><u style="width:' + pc + '%"></u></i>' + '</button></li>';
       }).join('') + '</ul>';
     };
     var more = function (n, goto, label) { return n > 3 ? sdBtn('Tampilkan lainnya', { variant: 'quiet', size: 'sm', className: 'bpmp-more', onclick: goto, attrs: 'aria-label="Tampilkan lainnya: ' + esc(label) + '"' }) : ''; };
