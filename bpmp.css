@@ -2970,7 +2970,7 @@ body.bpmp-lock {
 }
 
 /* Opsi 2: sidebar hanya menu utama (Seragam Vertical Navigation, setinggi layar); saringan jadi bilah di atas konten */
-.bpmp-side.bpmp-side-nav { width: 300px; box-sizing: border-box; background: var(--sd-surface-dark-blue); }
+.bpmp-side.bpmp-side-nav { width: 300px; box-sizing: border-box; background: var(--sd-white); border-right: 1px solid var(--sd-gray-10); }
 /* Menu samping memakai komponen Seragam sdVNav (tone dark); nav di style.css memberi tinggi dan tombol sendiri */
 .bpmp-side-nav .sd-vnav { flex: 1; height: auto; width: 100%; min-width: 0; box-shadow: none; }
 .bpmp-side-nav .sd-vnav .sd-vnav-row { width: 100%; height: auto; }
@@ -2993,6 +2993,8 @@ body.bpmp-lock {
 
 /* Opsi 2, Ringkasan: Perlu perhatian penuh, Profil mutu penuh, lalu dua kartu per baris (6 + 6) agar tepi kolom sejajar */
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 6; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-6:nth-of-type(3) { grid-column: span 7; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-6:nth-of-type(4) { grid-column: span 5; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-8,
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-12,
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-5,
@@ -3042,16 +3044,7 @@ body.bpmp-lock {
 .bpmp-fbar-end { display: inline-flex; align-items: center; gap: 12px; margin-left: 4px; padding: 0 0 0 16px; border-left: 1px solid var(--sd-gray-10); align-self: flex-end; height: 28px; color: var(--sd-text-subdued); }
 @media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }
 
-/* Opsi 2: sidebar 300px mengurangi lebar konten, jadi susunan kartu menumpuk lebih awal (1100px + 300px - rail 64px) */
-@media (max-width: 1336px) {
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-7,
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-5,
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-4,
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-6,
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov-card.bpmp-span-8,
-  .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-compact.bpmp-span-4 { grid-column: span 12; }
-  .bpmp-side-nav ~ .bpmp-content .bpmp-pies { grid-template-columns: minmax(0, 1fr); }
-}
+
 
 /* Kegiatan Opsi 2 (selebar penuh): angka ringkas di kiri, grafik di kanan */
 .bpmp-kg-grid { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr); gap: 32px; align-items: start; margin-top: 8px; }
@@ -3063,3 +3056,20 @@ body.bpmp-lock {
 
 /* Tombol Atur ulang nonaktif: tanpa kotak abu agar tidak terbaca sebagai tombol aktif */
 .bpmp-fbar .sd-btn-quiet:disabled { background: transparent; color: var(--sd-text-disabled, var(--sd-gray-40)); }
+
+/* Sidebar terang: tidak menyatu dengan hero biru */
+.sd-vnav-light .sd-vnav-jump .sd-vnav-row:not(.is-current) { color: var(--sd-text-subdued); }
+.sd-vnav-light .sd-vnav-jump .sd-vnav-row.is-current { color: var(--sd-blue-70); }
+.bpmp-side-nav .sd-vnav-light, .bpmp-side-nav .sd-vnav.sd-vnav-light { background: transparent; }
+/* Bilah saringan di bawah hero */
+.bpmp-fbar-wrap + .wrap.page-bpmp { margin-top: 0; padding-top: 24px; }
+
+/* Perlu perhatian: tanpa kartu pembungkus (hindari kartu di dalam kartu), kartu kecil lebih padat */
+.bpmp-ov-card.bpmp-attn-strip { padding: 0; background: transparent; border: 0; box-shadow: none; gap: 0; }
+.bpmp-attn-strip .bpmp-ov-head { margin-bottom: 0; padding-bottom: 8px; border-bottom: 0; }
+.bpmp-attn-strip .bpmp-ov-desc { margin-bottom: 0; }
+.bpmp-attn-strip .bpmp-attn-cards { margin-top: 0; }
+.bpmp-attn-card { gap: 4px; padding: 12px 16px; box-shadow: var(--sd-elevation-01); border-radius: var(--sd-radius-lg); }
+.bpmp-attn-hint2 { flex: 0 1 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.bpmp-attn-card .sd-btn { margin-top: auto; }
+.bpmp-attn-card { justify-content: flex-start; }

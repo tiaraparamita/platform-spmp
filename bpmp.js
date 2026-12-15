@@ -397,7 +397,7 @@
   }
   ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { if (jumpKey) { jumpKey = ''; if (spyFn) spyFn(); } }, { passive: true }); });
   function sideNav() {
-    return sdVNav({ label: 'Navigasi utama', tone: 'dark', active: S.view === 'detail' ? 'daftar' : S.view, items: [
+    return sdVNav({ label: 'Navigasi utama', tone: 'light', active: S.view === 'detail' ? 'daftar' : S.view, items: [
       { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')", sub: S.view === 'ringkasan' && !isNoData() ? OV_JUMP.map(function (j) { return { key: j[0], label: j[1], onclick: "B.jump('" + j[0] + "')" }; }) : null },
       { key: 'analisis', label: 'Analisis mutu', icon: 'bar-chart', onclick: "B.go('analisis')" },
       { key: 'daftar', label: 'Daftar Satdik', icon: 'school', onclick: "B.go('daftar')" }],
@@ -769,7 +769,7 @@
     if (!raw.length) return ovEmpty('Perlu perhatian', 'tahap', 'Belum ada satdik yang perlu perhatian khusus. Satdik yang belum memulai, berhenti di tengah siklus, atau belum menyelesaikan siklus akan muncul di sini.', 'bpmp-span-12 bpmp-attn-strip').replace('<span class="bpmp-ov-actions', '<span hidden class="bpmp-ov-actions');
     return '<section class="bpmp-ov-card bpmp-attn-strip bpmp-span-12"><div class="bpmp-ov-head"><div class="bpmp-ov-titlebox"><h2>Perlu perhatian</h2><p class="bpmp-ov-desc">Satdik yang sebaiknya didampingi lebih dahulu.</p></div></div><ul class="bpmp-attn-cards">' +
       raw.map(function (a) {
-        return '<li class="bpmp-attn-card"><span class="bpmp-attn-head"><span class="bpmp-attn-num">' + a.v + '</span><b>' + esc(a.label) + '</b></span><span class="bpmp-attn-hint2">' + esc(a.hint) + '</span>' +
+        return '<li class="bpmp-attn-card"><span class="bpmp-attn-head"><span class="bpmp-attn-num">' + a.v + '</span><b>' + esc(a.label) + '</b></span><span class="bpmp-attn-hint2" title="' + esc(a.hint) + '">' + esc(a.hint) + '</span>' +
           sdBtn('Lihat daftar', { variant: 'secondary', size: 'sm', onclick: a.go, attrs: 'aria-label="Lihat daftar: ' + esc(a.aria) + '"' }) + '</li>';
       }).join('') + '</ul></section>';
   }
@@ -1333,8 +1333,9 @@
     if (activeId === 'f-q' && active.selectionStart != null) caret = active.selectionStart;
     var noData = isNoData();
     var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : ringkasan();
+    if (S.navSide && hasFilters()) { var cut = html.indexOf('</section><main'); if (cut >= 0) html = html.slice(0, cut + 10) + filterBar() + html.slice(cut + 10); }
     var drawerOn = S.drawer && S.view === 'ringkasan' && !noData;
-    document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + (S.navSide && hasFilters() ? filterBar() : '') + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');
+    document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? ctxBar() : '') + html + '</div></div>' + (drawerOn ? progDrawer() : '');
     document.body.classList.toggle('bpmp-lock', !!drawerOn);
     watchCtxBar(); watchJump();
     if (focusTitle) { var t = document.getElementById('bpmp-title'); if (t) t.focus({ preventScroll: true }); }
