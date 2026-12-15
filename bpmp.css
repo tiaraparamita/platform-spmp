@@ -2992,9 +2992,7 @@ body.bpmp-lock {
 @media (max-width: 799px) { .bpmp-fbar { padding: 10px 16px 12px; } .bpmp-fbar-end { margin-left: 0; } }
 
 /* Opsi 2, Ringkasan: Perlu perhatian penuh, Profil mutu penuh, lalu dua kartu per baris (6 + 6) agar tepi kolom sejajar */
-.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 6; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-6:nth-of-type(3) { grid-column: span 7; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-6:nth-of-type(4) { grid-column: span 5; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { grid-column: span 12; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-8,
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-12,
 .bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card.bpmp-span-5,
