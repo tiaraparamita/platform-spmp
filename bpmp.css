@@ -2838,3 +2838,4 @@ body.bpmp-lock {
 .bpmp-ov-titlebox .bpmp-ov-desc { grid-column: 1; grid-row: 2; }
 .bpmp-ov-head .bpmp-ov-actions { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-block: 0; }
 .bpmp-ov-head { column-gap: 16px; }
+.bpmp-ov-head .bpmp-ov-actions { align-self: start; }
