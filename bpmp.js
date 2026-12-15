@@ -565,7 +565,7 @@
   /* Tren skor rerata per tahun ajaran (garis); sumbu y mengikuti batas kategori 6, 12, 18, 24, 30. Titik bisa dipilih untuk melihat rinciannya. */
   function scoreTrend(ys, sel) {
     var yi = YEARS.indexOf(S.year), yrs = S.trendRange === 'last2' && yi >= 0 ? YEARS.slice(Math.max(0, yi - 1), yi + 1) : YEARS;
-    var W = 440, H = 214, L = 28, R = 12, T = 26, B = 32, iw = W - L - R, ih = H - T - B, pad = 56;
+    var W = 410, H = 214, L = 28, R = 12, T = 26, B = 32, iw = W - L - R, ih = H - T - B, pad = 50;
     var X = function (i) { return L + pad + (yrs.length === 1 ? (iw - 2 * pad) / 2 : i * (iw - 2 * pad) / (yrs.length - 1)); };
     var Y = function (v) { return T + (30 - v) / 24 * ih; };
     var grid = [6, 12, 18, 24, 30].map(function (v) { return '<line class="bpmp-tr-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text class="bpmp-tr-ax" x="' + (L - 6) + '" y="' + Y(v).toFixed(1) + '" text-anchor="end" dominant-baseline="central">' + v + '</text>'; }).join('');

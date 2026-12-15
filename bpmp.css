@@ -2821,3 +2821,10 @@ body.bpmp-lock {
 .bpmp-refl-detail .bpmp-refl-lvhead { margin: 12px 0 4px; font-size: var(--sd-text-subheading-size); line-height: var(--sd-text-subheading-line); font-weight: var(--sd-text-subheading-weight, 600); color: var(--sd-gray-60); }
 .bpmp-refl-detail .bpmp-refl-lvhead { margin: 12px 0 10px; text-transform: uppercase; letter-spacing: 0.04em; }
 .bpmp-refl-detail .bpmp-refl-lvhead { font-size: var(--sd-type-mobile-subheading-size); line-height: var(--sd-type-mobile-subheading-line); letter-spacing: 0.5px; color: var(--sd-gray-60); }
+
+/* Teks di dalam grafik memakai skala Seragam (helper 12/16) dan ditampilkan 1:1 (tanpa pengecilan SVG) */
+.bpmp-trend-svg { width: 100%; max-width: 410px; margin-left: auto; margin-right: auto; }
+.bpmp-tr-ax, .bpmp-tr-x, .bpmp-tr-none { font-size: var(--sd-text-helper-size); }
+.bpmp-tr-val { font-size: var(--sd-text-helper-bold-size); font-weight: 600; }
+.bpmp-donut { width: 140px; height: 140px; }
+.bpmp-pie-t { font-size: var(--sd-text-helper-bold-size); font-weight: 600; }
