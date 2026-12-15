@@ -2981,3 +2981,6 @@ body.bpmp-lock {
 @media (max-width: 799px) {
   .bpmp-side.bpmp-side-nav { width: 100%; border-right: 0; }
 }
+
+/* Label indikator dan akar masalah dipotong 2 baris; aturan span di .bpmp-pcol tadinya membuka overflow sehingga baris ketiga menimpa item di bawahnya */
+.bpmp-pcol .bpmp-plist li span.bpmp-pitem-l { overflow: hidden; text-overflow: ellipsis; }
