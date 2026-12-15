@@ -371,10 +371,10 @@
       sdNavItem({ label: 'Daftar Satdik', active: S.view === 'daftar' || S.view === 'detail', current: S.view === 'daftar', onclick: "B.go('daftar')" }) + '</nav>';
   }
   function sideNav() {
-    var items = [['ringkasan', 'Ringkasan', S.view === 'ringkasan'], ['analisis', 'Analisis mutu', S.view === 'analisis'], ['daftar', 'Daftar Satdik', S.view === 'daftar' || S.view === 'detail']];
-    return '<nav class="bpmp-vnav" aria-label="Navigasi utama">' + items.map(function (x) {
-      return '<button type="button" class="bpmp-vnav-item' + (x[2] ? ' is-active' : '') + '"' + (x[2] && (x[0] !== 'daftar' || S.view === 'daftar') ? ' aria-current="page"' : '') + ' onclick="B.go(\'' + x[0] + '\')">' + esc(x[1]) + '</button>';
-    }).join('') + '</nav>';
+    return sdVNav({ label: 'Navigasi utama', tone: 'dark', active: S.view === 'detail' ? 'daftar' : S.view, items: [
+      { key: 'ringkasan', label: 'Ringkasan', icon: 'dashboard', onclick: "B.go('ringkasan')" },
+      { key: 'analisis', label: 'Analisis mutu', icon: 'bar-chart', onclick: "B.go('analisis')" },
+      { key: 'daftar', label: 'Daftar Satdik', icon: 'school', onclick: "B.go('daftar')" }] });
   }
   function sidePanel() {
     if (S.navSide) {
