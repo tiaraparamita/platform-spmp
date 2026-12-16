@@ -3569,7 +3569,7 @@ body.bpmp-lock {
 .bpmp-side-nav ~ .bpmp-content .bpmp-lead + .sd-banner.bpmp-find { margin-top: 0; }
 
 /* Pesan utama dalam satu baris: angka dan penjelasan sama-sama besar */
-.bpmp-side-nav ~ .bpmp-content .bpmp-lead-h { font-size: calc(var(--sd-text-headingmedium-size) * 1.5); line-height: 1.3; font-weight: 400; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-h { font-size: var(--sd-text-displaymedium-size); line-height: 1.3; font-weight: 400; }
 .bpmp-side-nav ~ .bpmp-content .bpmp-lead-h b { font-weight: 600; }
 
 /* Jarak pesan utama lebih longgar */
@@ -3775,4 +3775,257 @@ body.bpmp-lock {
   .bpmp-side-nav .sd-vnav-extra { display: flex; flex-direction: row; flex-wrap: nowrap; padding: 0 12px 8px; }
   .bpmp-side-nav .sd-vnav-extra .sd-vnav-row { width: auto; white-space: nowrap; }
 }
-.bpmp-hero-upd { align-self: center; color: var(--sd-white); font-size: var(--sd-text-helper-size); margin-left: 4px; }
+.bpmp-hero-upd { color: var(--sd-white); opacity: .85; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 400; }
+
+/* Kegiatan Opsi 2: alur dari rencana sampai tindak lanjut, batang dan legenda satu gaya, anggaran sebagai baris sekunder */
+.bpmp-kg-flow { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.bpmp-kg-flow li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bpmp-kg-fl { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-kg-flow b { font-size: var(--sd-text-displaysmall-size, 24px); line-height: var(--sd-text-displaysmall-line, 32px); font-weight: 600; color: var(--sd-gray-90); font-variant-numeric: tabular-nums; }
+.bpmp-kg-fs { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-kg-fb { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--sd-gray-10); overflow: hidden; }
+.bpmp-kg-fb i { display: block; height: 100%; min-width: 3px; border-radius: 2px; background: var(--sd-blue-60); }
+.bpmp-kg-leg { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bpmp-kg-leg li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: start; gap: 8px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-90); }
+.bpmp-kg-leg .bpmp-swatch { margin-top: 4px; }
+.bpmp-kg-leg-t { display: flex; flex-direction: column; min-width: 0; }
+.bpmp-kg-leg-t small { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-kg-leg b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bpmp-kg-none { margin: 8px 0 0; }
+.bpmp-kg-none span[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
+.bpmp-kg-bud { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid var(--sd-gray-10); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-kg-bud b { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-kg-bar .bpmp-seg + .bpmp-seg { margin-left: 2px; }
+@media (max-width: 720px) { .bpmp-kg-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.bpmp-kg-v { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.bpmp-kg-v small { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+
+/* Keterangan di legenda satu baris dengan labelnya */
+.bpmp-kg-leg-t { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+
+/* Tren Budaya mutu di dalam lipatan: tanpa judul ganda dan tanpa garis tepi sisa tata letak dua kolom */
+.bpmp-more .bpmp-trend-box { padding: 0; border: 0; }
+.bpmp-more .bpmp-trend-box .bpmp-trend-title { display: none; }
+
+/* Perlu perhatian: satu baris per sinyal, semua tampil. Angka di kiri, temuan dan saran di tengah, status dan tombol di kanan */
+.bpmp-attn-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bpmp-attn-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 16px; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-left: 4px solid var(--sd-gray-30); border-radius: var(--sd-radius-lg); }
+.bpmp-attn-row.is-urgent { border-left-color: var(--sd-red-50); }
+.bpmp-attn-row.is-warn { border-left-color: var(--sd-yellow-50, var(--sd-yellow-60)); }
+.bpmp-attn-rn { display: flex; flex-direction: column; }
+.bpmp-attn-rn b { font-size: var(--sd-text-displaysmall-size, 24px); line-height: var(--sd-text-displaysmall-line, 32px); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--sd-gray-90); }
+.bpmp-attn-rn small { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-attn-rt { display: flex; flex-direction: column; min-width: 0; }
+.bpmp-attn-rt b { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-attn-rt span { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-attn-ra { display: flex; align-items: center; gap: 12px; }
+@media (max-width: 720px) { .bpmp-attn-row { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+
+/* Cek satdik: tombol telusur di bawah angka atau di ujung baris legenda */
+.bpmp-kg-fd { display: block; margin-top: 4px; }
+.bpmp-kg-fd .sd-btn, .bpmp-prog-leg-d .sd-btn, .bpmp-top-d .sd-btn { margin-left: -8px; }
+.bpmp-kg-leg li.has-drill { grid-template-columns: 12px minmax(0, 1fr) auto auto; align-items: center; }
+.bpmp-kg-leg li.has-drill .sd-btn { margin-right: -8px; }
+.bpmp-prog-leg-d { display: block; margin-top: 2px; }
+.bpmp-top-d { margin: 8px 0 0; }
+
+/* Profil mutu: tombol Cek satdik di samping tiap baris indikator */
+.bpmp-top-row { display: flex; align-items: center; gap: 8px; }
+.bpmp-top-row .bpmp-top-btn { flex: 1; min-width: 0; }
+.bpmp-top-row > .sd-btn { flex: none; margin-right: 8px; }
+.bpmp-prog-cap { margin: 12px 0 8px; }
+.bpmp-kg-fs { min-height: var(--sd-text-bodysmall-line); }
+
+.bpmp-attn-rt .bpmp-attn-act { display: block; color: var(--sd-gray-90); }
+.bpmp-attn-rt .bpmp-attn-act strong { font-weight: 600; }
+
+.bpmp-tr-pt[role="img"] { cursor: default; }
+.bpmp-tr-pt[role="img"]:hover .bpmp-tr-dot { stroke-width: inherit; }
+
+/* Progres satdik: sebaran per tahap siklus (M1 sampai M6 dari terang ke gelap, lalu refleksi dan selesai) */
+.bpmp-ov-card .bpmp-seg.pm1, .bpmp-ov-card .bpmp-swatch.pm1 { background: var(--sd-blue-10); box-shadow: inset 0 0 0 1px var(--sd-blue-30); }
+.bpmp-ov-card .bpmp-seg.pm2, .bpmp-ov-card .bpmp-swatch.pm2 { background: color-mix(in srgb, var(--sd-blue-30), var(--sd-blue-60) 40%); }
+.bpmp-ov-card .bpmp-seg.pm3, .bpmp-ov-card .bpmp-swatch.pm3 { background: color-mix(in srgb, var(--sd-blue-30), var(--sd-blue-60) 80%); }
+.bpmp-ov-card .bpmp-seg.pm4, .bpmp-ov-card .bpmp-swatch.pm4 { background: var(--sd-blue-60); }
+.bpmp-ov-card .bpmp-seg.pm5, .bpmp-ov-card .bpmp-swatch.pm5 { background: var(--sd-blue-80); }
+.bpmp-ov-card .bpmp-seg.pm6, .bpmp-ov-card .bpmp-swatch.pm6 { background: var(--sd-blue-100); }
+.bpmp-ov-card .bpmp-seg.pm7, .bpmp-ov-card .bpmp-swatch.pm7 { background: hsl(268 48% 42%); }
+.bpmp-ov-card .bpmp-seg.pm8, .bpmp-ov-card .bpmp-swatch.pm8 { background: var(--sd-green-60); }
+
+.bpmp-side-nav ~ .bpmp-content .bpmp-kg-blk + .bpmp-rinci { margin-top: 24px; }
+
+/* Profil mutu di Ringkasan: baris indikator statis (rincian akar masalah ada di menu) */
+.bpmp-top-static { cursor: default; }
+.bpmp-top-static:hover { background: none; }
+
+/* Perlu perhatian: teks keterangan di atas latar kuning perlu kontras minimal 4,5 */
+.bpmp-attn-strip .bpmp-ov-desc { color: var(--sd-gray-70); }
+
+/* Baris yang bisa dibaca sepanjang lebar kartu: sorotan saat kursor di atas baris dan garis tipis antar baris */
+.bpmp-kg-leg li { padding: 6px 8px; margin: 0 -8px; border-radius: 4px; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-kg-leg li:last-child { border-bottom: 0; }
+.bpmp-kg-leg li:hover, .bpmp-top-item:hover, .bpmp-attn-row:hover { background: var(--sd-gray-10); }
+.bpmp-attn-row:hover { box-shadow: none; }
+.bpmp-kg-leg li.has-drill .sd-btn-icon, .bpmp-top-row > .sd-btn-icon { margin: 0 0 0 4px; }
+.bpmp-top-item:hover .bpmp-top-btn:hover { background: none; }
+
+/* Kartu Ringkasan (Opsi 2): dua zona. Temuan di kiri, bukti di kanan; baris terpanjang sekitar 650 px */
+.bpmp-split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px; align-items: start; }
+.bpmp-split-l, .bpmp-split-r { min-width: 0; }
+.bpmp-split-l > .bpmp-lead:first-child { margin-top: 0; }
+.bpmp-split-r > .bpmp-kg-blk:first-child, .bpmp-split-r > .bpmp-top:first-child, .bpmp-split-r > .bpmp-stack:first-child { margin-top: 4px; }
+.bpmp-split-r .bpmp-prog-leg { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+.bpmp-split-r .bpmp-kg-flow { margin: 4px 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-split-r .bpmp-kg-blk { margin-top: 0; }
+@media (max-width: 1023px) { .bpmp-split { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+
+.bpmp-kg-flow li { display: flex; flex-direction: column; }
+.bpmp-kg-flow .bpmp-kg-fd { margin-top: auto; padding-top: 4px; }
+
+/* Perlu perhatian: tabel sejajar per kolom. Satu penanda prioritas (lencana), tanpa kotak per baris, dan satu baris teks per kolom */
+.bpmp-ov-card.bpmp-attn-strip { background: var(--sd-white); border-color: var(--sd-gray-20); }
+.bpmp-attn-strip .bpmp-ov-head { border-bottom-color: var(--sd-gray-10); }
+.bpmp-attn-list { margin: 4px 0 0; gap: 0; }
+.bpmp-attn-colhead, .bpmp-attn-row { display: grid; grid-template-columns: 96px minmax(0, 1.3fr) minmax(0, 1fr) 112px 128px; align-items: center; gap: 16px; }
+.bpmp-attn-colhead { padding: 10px 12px 8px; border-bottom: 1px solid var(--sd-gray-20); font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); font-weight: 600; color: var(--sd-gray-70); }
+.bpmp-attn-row { padding: 12px; background: none; border: 0; border-bottom: 1px solid var(--sd-gray-10); border-radius: 0; }
+.bpmp-attn-row.is-urgent, .bpmp-attn-row.is-warn { border-left: 0; }
+.bpmp-attn-row:last-child { border-bottom: 0; }
+.bpmp-attn-rs { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-90); }
+.bpmp-attn-rp { display: flex; }
+.bpmp-attn-ra { justify-content: flex-end; }
+.bpmp-attn-ra .sd-btn { margin-right: -8px; }
+@media (max-width: 1100px) {
+  .bpmp-attn-colhead { display: none; }
+  .bpmp-attn-row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 16px; }
+  .bpmp-attn-rn { grid-row: 1 / span 2; }
+  .bpmp-attn-rt { grid-column: 2; }
+  .bpmp-attn-rs { grid-column: 2; grid-row: 2; }
+  .bpmp-attn-rp { grid-column: 3; grid-row: 1; }
+  .bpmp-attn-ra { grid-column: 3; grid-row: 2; }
+}
+
+/* Penyelarasan Seragam dan satu tata bahasa kartu Ringkasan (Opsi 2) */
+/* Kartu: radius 8px sesuai Seragam */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov > .bpmp-ov-card { border-radius: 8px; }
+/* Temuan utama: satu berat huruf (600), tidak ada satu kata yang ditonjolkan */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-h { font-size: var(--sd-text-displaysmall-size); line-height: var(--sd-text-displaysmall-line); font-weight: 600; }
+/* Legenda Progres: baris seperti legenda Kegiatan dan Budaya mutu (penanda, label, angka, persen, panah) */
+.bpmp-split-r .bpmp-prog-leg { display: block; margin: 8px 0 0; }
+.bpmp-split-r .bpmp-prog-leg li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 -8px; border-bottom: 1px solid var(--sd-gray-10); border-radius: 4px; }
+.bpmp-split-r .bpmp-prog-leg li:last-child { border-bottom: 0; }
+.bpmp-split-r .bpmp-prog-leg li:hover { background: var(--sd-gray-10); }
+.bpmp-split-r .bpmp-prog-leg-l { flex: 1; min-width: 0; margin: 0; color: var(--sd-gray-90); }
+.bpmp-split-r .bpmp-prog-leg li > b { margin: 0; }
+.bpmp-split-r .bpmp-prog-leg-p { min-width: 40px; text-align: right; }
+.bpmp-split-r .bpmp-prog-leg-d { margin: 0; flex: none; width: 28px; }
+.bpmp-split-r .bpmp-prog-leg-d .sd-btn { margin: 0; }
+.bpmp-split-r .bpmp-prog-comp { margin-bottom: 8px; }
+/* Garis pemisah baris sejajar dengan batang; sorotan hover tetap melebar 8px */
+.bpmp-kg-leg li, .bpmp-split-r .bpmp-prog-leg li { position: relative; border-bottom: 0; }
+.bpmp-kg-leg li::after, .bpmp-split-r .bpmp-prog-leg li::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-kg-leg li:last-child::after, .bpmp-split-r .bpmp-prog-leg li:last-child::after { display: none; }
+/* Penanda legenda: persegi kecil di semua kartu */
+.bpmp-prog-leg .bpmp-swatch { border-radius: 2px; }
+
+/* Baris bukti: seluruh baris bisa diklik (panah tetap tombol yang bisa difokus), panah selalu di kolom yang sama */
+.bpmp-kg-leg li.has-drill, .bpmp-split-r .bpmp-prog-leg li, .bpmp-top-item, .bpmp-attn-row { position: relative; }
+.bpmp-kg-leg li.has-drill, .bpmp-split-r .bpmp-prog-leg li:has(.sd-btn), .bpmp-top-item, .bpmp-attn-row { cursor: pointer; }
+.bpmp-kg-leg li.has-drill .sd-btn-icon, .bpmp-split-r .bpmp-prog-leg-d .sd-btn, .bpmp-top-row > .sd-btn-icon, .bpmp-attn-ra .sd-btn { position: static; }
+.bpmp-kg-leg li.has-drill .sd-btn-icon::after, .bpmp-split-r .bpmp-prog-leg-d .sd-btn::after, .bpmp-top-row > .sd-btn-icon::after, .bpmp-attn-ra .sd-btn::after { content: ""; position: absolute; inset: 0; }
+.bpmp-kg-leg li:has(.sd-btn:focus-visible), .bpmp-split-r .bpmp-prog-leg li:has(.sd-btn:focus-visible), .bpmp-top-item:has(.sd-btn:focus-visible), .bpmp-attn-row:has(.sd-btn:focus-visible) { outline: 2px solid var(--sd-blue-70); outline-offset: -2px; border-radius: 4px; }
+.bpmp-kg-slot { flex: none; width: 28px; margin-left: 4px; }
+.bpmp-kg-leg li:not(.has-drill) .bpmp-kg-slot { display: block; }
+/* Legenda: penanda bulat di semua kartu */
+.bpmp-prog-leg .bpmp-swatch, .bpmp-kg-leg .bpmp-swatch { border-radius: 50%; }
+
+/* Progres: baris tanpa batang. Sebaran status bukan kemajuan menuju 100%, jadi tidak diberi jalur yang terbaca sebagai progress bar */
+.bpmp-split-r .bpmp-prog-leg li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 28px; align-items: center; column-gap: 8px; padding: 10px 8px; }
+.bpmp-split-r .bpmp-prog-leg-l { grid-column: 1; }
+.bpmp-split-r .bpmp-prog-leg li > b { grid-column: 2; }
+.bpmp-split-r .bpmp-prog-leg-p { grid-column: 3; }
+.bpmp-split-r .bpmp-prog-leg-d { grid-column: 4; align-self: center; }
+
+/* Progres: kembali ke batang komposisi (bagian dari satu total, bukan kemajuan). Ujung persegi dan lebar minimum supaya segmen kecil tetap terbaca, bukan titik bulat */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov .bpmp-prog-comp { height: 16px; border-radius: 4px; margin: 8px 0 8px; }
+.bpmp-prog-comp .bpmp-seg { min-width: 6px; border-radius: 0; }
+
+/* Profil mutu: daftar peringkat bernomor dengan dua angka (jumlah satdik dan persen), tanpa batang */
+.bpmp-split-r .bpmp-top-btn { display: grid; grid-template-columns: 24px minmax(0, 1fr) 72px 52px; align-items: center; column-gap: 12px; }
+.bpmp-top-rank { font-weight: 600; color: var(--sd-gray-70); font-variant-numeric: tabular-nums; }
+.bpmp-top-n { text-align: right; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); font-variant-numeric: tabular-nums; }
+.bpmp-split-r .bpmp-top-pct { text-align: right; }
+.bpmp-top-head { list-style: none; }
+.bpmp-top-head .bpmp-top-btn { padding: 0 17px 4px; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); font-weight: 600; color: var(--sd-gray-70); }
+.bpmp-top-head .bpmp-top-btn > * { font-size: inherit; line-height: inherit; font-weight: 600; color: inherit; text-align: left; }
+.bpmp-top-head .bpmp-top-n, .bpmp-top-head .bpmp-top-pct { text-align: right; }
+.bpmp-top-head .bpmp-top-row { cursor: default; }
+.bpmp-top-item.bpmp-top-head { pointer-events: none; background: none; }
+.bpmp-top-ph { flex: none; width: 28px; margin: 0 0 0 4px; }
+.bpmp-split-r .bpmp-top-l { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* Profil mutu: tabel bergaris tipis, satu idiom dengan "Perlu perhatian" dan legenda kartu lain. Tanpa kotak per baris dan tanpa lingkaran nomor */
+.bpmp-split-r ol.bpmp-top { gap: 0; margin-top: 0; }
+.bpmp-split-r .bpmp-top-item { position: relative; margin: 0 -8px; border: 0; border-radius: 4px; background: none; box-shadow: none; }
+.bpmp-split-r .bpmp-top-item::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-split-r .bpmp-top-item:last-child::after { display: none; }
+.bpmp-split-r .bpmp-top-btn { padding: 12px 8px; }
+.bpmp-split-r .bpmp-top-rank { width: auto; height: auto; display: block; border-radius: 0; background: none; text-align: left; font-weight: 400; color: var(--sd-gray-70); }
+.bpmp-split-r .bpmp-top-pct { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); font-weight: 600; }
+.bpmp-split-r .bpmp-top-row > .sd-btn-icon { margin-right: 8px; }
+.bpmp-split-r .bpmp-top-head { margin: 0 -8px; border-bottom: 1px solid var(--sd-gray-20); }
+.bpmp-split-r .bpmp-top-head::after { display: none; }
+.bpmp-split-r .bpmp-top-head .bpmp-top-btn { padding: 0 8px 8px; }
+.bpmp-split-r .bpmp-top-head .bpmp-top-ph { margin-right: 8px; }
+.bpmp-split-r .bpmp-top-item:last-child { margin-bottom: 4px; }
+.bpmp-split-r .bpmp-top-head .bpmp-top-pct { font-size: inherit; line-height: inherit; }
+.bpmp-split-r .bpmp-top-head { border-bottom: 0; }
+.bpmp-split-r .bpmp-top-head::after { display: block; border-bottom: 1px solid var(--sd-gray-20); }
+.bpmp-split-r .bpmp-top-head { position: relative; padding-bottom: 0; }
+.bpmp-split-r .bpmp-top-head::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; }
+
+/* Satu skema angka di semua daftar Ringkasan: jumlah 14px abu-abu, persen 14px semibold; baris setinggi sama; hover di semua baris */
+.bpmp-split-r .bpmp-prog-leg li > b { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 400; color: var(--sd-gray-70); }
+.bpmp-split-r .bpmp-prog-leg-p { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-split-r .bpmp-top-pct { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-split-r .bpmp-prog-leg li, .bpmp-kg-leg li { padding-top: 10px; padding-bottom: 10px; }
+.bpmp-split-r .bpmp-top-item:hover { background: var(--sd-gray-10); }
+
+/* Ikon info di baris yang seluruhnya bisa diklik: di atas lapisan klik baris supaya bisa disorot, difokus, dan diklik sendiri */
+.bpmp-kg-leg .bpmp-tip, .bpmp-prog-leg .bpmp-tip { z-index: 3; }
+.bpmp-kg-leg-t .bpmp-tip { margin-left: 6px; }
+.bpmp-kg-leg .bpmp-tip:hover, .bpmp-kg-leg .bpmp-tip:focus, .bpmp-prog-leg .bpmp-tip:hover, .bpmp-prog-leg .bpmp-tip:focus { z-index: 10; }
+
+/* Zona kanan: teks utama memakai body 16px (aturan Seragam); 14px hanya untuk keterangan pendukung di bawah label */
+.bpmp-split-r .bpmp-prog-h,
+.bpmp-split-r .bpmp-prog-leg-l, .bpmp-split-r .bpmp-prog-leg li > b, .bpmp-split-r .bpmp-prog-leg-p,
+.bpmp-split-r .bpmp-kg-leg li, .bpmp-split-r .bpmp-kg-leg-t > span, .bpmp-split-r .bpmp-kg-v small, .bpmp-split-r .bpmp-kg-v b,
+.bpmp-split-r .bpmp-top-l, .bpmp-split-r .bpmp-top-n, .bpmp-split-r .bpmp-top-pct, .bpmp-split-r .bpmp-top-rank { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); }
+.bpmp-split-r .bpmp-kg-leg-t small, .bpmp-split-r .bpmp-top-name small, .bpmp-split-r .bpmp-top-foot, .bpmp-split-r .bpmp-refl-dsub { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+
+/* Keadaan kosong kartu (Seragam EmptyState): rata tengah di desktop, lebar isi 295 sampai 520px */
+.bpmp-nodata { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 520px; margin: 0 auto; padding: 32px 16px 24px; text-align: center; }
+.bpmp-nodata-t { margin: 0; font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-nodata-d { margin: 0 0 8px; font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-70); }
+
+/* Isi hero menyisakan ruang untuk ilustrasi di kanan (152px + jarak), supaya info pembaruan data tidak tertimpa saat membungkus */
+@media (min-width: 900px) {
+  .bpmp-side-nav ~ .bpmp-content .bpmp-hero-pills, .bpmp-side-nav ~ .bpmp-content .bpmp-hero-more { max-width: calc(100% - 240px); }
+}
+
+/* Blok kedua di zona kanan: beri jarak. Daftar wilayah satu baris per wilayah, jumlah ditulis "N dari M satdik" */
+.bpmp-split-r .bpmp-kg-blk + .bpmp-kg-blk { margin-top: 24px; }
+.bpmp-split-r .bpmp-top-wil .bpmp-top-btn { grid-template-columns: 24px minmax(0, 1fr) 128px 52px; }
+.bpmp-split-r .bpmp-top-wil .bpmp-top-n { white-space: nowrap; }
+
+/* Kotak pembanding: tautan ke tren tiga tahun di baris sendiri, rata dengan teks */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t { flex-wrap: wrap; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t .sd-btn { flex-basis: 100%; justify-content: flex-start; margin: 2px 0 -4px 22px; padding-left: 0; width: max-content; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t > span { flex: 1 1 calc(100% - 24px); min-width: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t > .sd-icon + span + .sd-btn { margin-left: 22px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t > span + .sd-btn { margin-left: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t > .sd-icon + span + .sd-btn { margin-left: 22px; }
+
+/* Perlu perhatian: baris "Terbanyak di ..." di bawah temuan menjawab di mana masalahnya */
+.bpmp-attn-rt .bpmp-attn-where { display: block; margin-top: 2px; color: var(--sd-gray-70); font-weight: 600; }
