@@ -1629,10 +1629,6 @@ html[data-app="bpmp"] .platform-navbar .navbar-account {
 
 /* Kegiatan selebar penuh: angka di kiri, dua bilah di kanan */
 
-@media (max-width: 1100px) {
-  
-}
-
 .bpmp-ov-card .bpmp-plist .bpmp-swatch {
   display: inline-block;
   width: 12px;
@@ -3063,10 +3059,6 @@ body.bpmp-lock {
 .bpmp-fbar-wrap + .wrap.page-bpmp { margin-top: 0; padding-top: 24px; }
 
 /* Perlu perhatian: tanpa kartu pembungkus (hindari kartu di dalam kartu), kartu kecil lebih padat */
-.bpmp-ov-card.bpmp-attn-strip { padding: 0; background: transparent; border: 0; box-shadow: none; gap: 0; }
-.bpmp-attn-strip .bpmp-ov-head { margin-bottom: 0; padding-bottom: 8px; border-bottom: 0; }
-.bpmp-attn-strip .bpmp-ov-desc { margin-bottom: 0; }
-.bpmp-attn-strip .bpmp-attn-cards { margin-top: 0; }
 .bpmp-attn-card { gap: 4px; padding: 12px 16px; box-shadow: var(--sd-elevation-01); border-radius: var(--sd-radius-lg); }
 .bpmp-attn-hint2 { flex: 0 1 auto; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .bpmp-attn-card .sd-btn { margin-top: auto; }
@@ -3140,19 +3132,7 @@ body.bpmp-lock {
 .bpmp-prog-bars { padding-right: 0; }
 .bpmp-prog-bcols > .bpmp-prog-col:last-child { padding-right: 8px; }
 
-/* Batang total di kolom Semua satdik: hanya batang, tanpa label dan jumlah */
-.bpmp-prog-totalbar { margin: 0 0 14px; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-prog-totalbar .bpmp-jrow { grid-template-columns: minmax(0, 1fr); }
-.bpmp-prog-totalbar .bpmp-jrow-l, .bpmp-prog-totalbar .bpmp-jrow-v { display: none; }
 
-/* Progres satdik Opsi 2 (pilihan B): total selebar kartu di atas, rincian wilayah dan jenjang di bawah */
-.bpmp-prog-all-wrap { margin: 16px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--sd-gray-10); }
-.bpmp-prog-all-wrap .bpmp-prog-h { margin-bottom: 10px; }
-.bpmp-prog-all-wrap .bpmp-prog-all-wrapbar { margin: 0 0 16px; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-prog-all-wrap .bpmp-ov-card .bpmp-stack.bpmp-jrow-bar,
-.bpmp-side-nav ~ .bpmp-content .bpmp-prog-all-wrapbar .bpmp-stack.bpmp-jrow-bar { height: 24px; }
-.bpmp-prog-all-wrap .bpmp-prog-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
-.bpmp-prog-all-wrap .bpmp-prog-top > div { padding: 0; border: 0; }
 .bpmp-prog-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 20px; }
 .bpmp-prog-two > .bpmp-prog-col:first-child { padding-right: 24px; }
 .bpmp-prog-two > .bpmp-prog-col + .bpmp-prog-col { padding-left: 24px; padding-right: 8px; border-left: 1px solid var(--sd-gray-10); }
@@ -3160,52 +3140,639 @@ body.bpmp-lock {
   .bpmp-prog-two { grid-template-columns: minmax(0, 1fr); }
   .bpmp-prog-two > .bpmp-prog-col:first-child { padding-right: 0; }
   .bpmp-prog-two > .bpmp-prog-col + .bpmp-prog-col { padding-left: 0; border-left: 0; margin-top: 16px; }
-  .bpmp-prog-all-wrap .bpmp-prog-top { gap: 16px; }
 }
 
-/* Progres satdik Opsi 2 (pilihan A): kalimat temuan, satu angka per baris */
-.bpmp-prog-find { margin: 0 0 16px; font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-90); }
-.bpmp-prog-find strong { font-weight: 600; }
 .bpmp-prog-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .bpmp-prog-hv { font-weight: 400; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); white-space: nowrap; }
 .bpmp-jrow-m { font-weight: 600; color: var(--sd-gray-90); }
 .bpmp-jrow-m.is-zero { font-weight: 400; color: var(--sd-text-subdued); }
 .bpmp-jrow-v { text-align: right; }
 
-/* Progres satdik Opsi 2 (pilihan B): tabel angka */
-.bpmp-prog-table .bpmp-th-sw { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.bpmp-prog-table td, .bpmp-prog-table th { font-variant-numeric: tabular-nums; }
-.bpmp-prog-table .bpmp-tcell b { font-weight: 600; color: var(--sd-gray-90); }
-.bpmp-prog-table .bpmp-tn { margin-left: 4px; font-size: var(--sd-text-helper-size); color: var(--sd-text-subdued); }
-.bpmp-prog-table .bpmp-tcell.is-zero b { font-weight: 400; color: var(--sd-text-subdued); }
-.bpmp-prog-table .bpmp-trow-all td { background: var(--sd-gray-5); }
 
-.bpmp-prog-table th, .bpmp-prog-table td { padding-top: 8px; padding-bottom: 8px; }
-.bpmp-prog-table .sd-group-row th { padding-top: 6px; padding-bottom: 6px; background: var(--sd-white); border-bottom: 1px solid var(--sd-gray-10); }
-.bpmp-prog-table td { line-height: var(--sd-text-bodysmall-line); }
 
 /* Progres satdik Opsi 2 (pilihan C): satu ukuran, batang satu warna */
-.bpmp-solo-wrap { margin: 16px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--sd-gray-10); }
-.bpmp-solo-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-.bpmp-solo-big { font-size: var(--sd-text-displaysmall-size, 24px); line-height: var(--sd-text-displaysmall-line, 28px); font-weight: 600; color: var(--sd-gray-90); }
-.bpmp-solo-txt { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-90); }
-.bpmp-solo-warn { color: var(--sd-gray-90); font-weight: 600; }
-.bpmp-solo { display: block; height: 14px; border-radius: 999px; background: var(--sd-gray-10); overflow: hidden; }
-.bpmp-solo > i { display: block; height: 100%; border-radius: 999px; background: var(--sd-green-60); }
-.bpmp-solo-total { height: 20px; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px; }
 
-/* Penanda Belum mulai (opsi D) */
-.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px; }
-.bpmp-side-nav ~ .bpmp-content .bpmp-solo-row:has(.bpmp-solo-nm) { grid-template-columns: 116px minmax(0, 1fr) 40px 104px; }
-.bpmp-solo-nm { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-gray-90); min-height: 16px; }
-.bpmp-jrows:has(.bpmp-solo-nm) .bpmp-solo-row { grid-template-columns: 116px minmax(0, 1fr) 40px 104px; }
 
-/* Tombol pilihan tampilan Progres satdik: melayang di kanan kartu (khusus prototipe) */
-.bpmp-var-fab { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 40; display: none; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; background: var(--sd-white); border: 1px solid var(--sd-gray-20); border-radius: var(--sd-radius-lg); box-shadow: var(--sd-elevation-01); }
-.bpmp-var-fab.is-on { display: flex; }
-.bpmp-var-cap { font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
-.bpmp-var-fab button { width: 32px; height: 32px; padding: 0; border: 1px solid var(--sd-gray-30); border-radius: 999px; background: var(--sd-white); color: var(--sd-gray-90); font: inherit; font-weight: 600; font-size: var(--sd-text-bodysmall-size); cursor: pointer; }
-.bpmp-var-fab button:hover { background: var(--sd-gray-5); }
-.bpmp-var-fab button[aria-pressed="true"] { background: var(--sd-blue-70); border-color: var(--sd-blue-70); color: var(--sd-white); }
-.bpmp-var-fab button:focus-visible { outline: 2px solid var(--sd-blue-70); outline-offset: 2px; }
+
+/* Opsi 2, audit awam: temuan Status SPMI selalu tampak, satu angka per baris */
+.bpmp-side-nav ~ .bpmp-content .sd-banner.bpmp-find { margin: 0 0 16px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-find .sd-banner-body { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-find p { margin: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-find p + p { margin-top: 6px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-find b { font-weight: 600; }
+
+/* Refleksi mutu: kategori dalam kata di depan */
+.bpmp-refl-lead { margin: 0; font-size: var(--sd-text-bodylarge-size, 16px); line-height: var(--sd-text-bodylarge-line, 24px); color: var(--sd-gray-90); }
+.bpmp-refl-lead b { font-size: var(--sd-text-headinglarge-size); line-height: var(--sd-text-headinglarge-line); font-weight: 600; display: block; }
+
+/* Kegiatan: dua rincian berdampingan */
+.bpmp-kg-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.bpmp-kg-blk { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.bpmp-kg-blk .bpmp-prog-h { margin: 0; }
+.bpmp-kg-blk .bpmp-refl-dsub { margin: 0; }
+@media (max-width: 1180px) { .bpmp-kg-two { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+
+/* Profil mutu: lima indikator teratas, akar masalah terbuka di bawah yang diklik */
+.bpmp-top-lead { margin: 0 0 12px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-90); }
+.bpmp-top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bpmp-top-item { border: 1px solid var(--sd-gray-10); border-radius: var(--sd-radius-md); background: var(--sd-white); }
+.bpmp-top-item.is-on { border-color: var(--sd-blue-40); }
+.bpmp-top-btn { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 20px; align-items: center; gap: 12px; width: 100%; padding: 12px 16px 16px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; border-radius: var(--sd-radius-md); color: var(--sd-gray-90); }
+.bpmp-top-btn:hover { background: var(--sd-gray-10); }
+.bpmp-top-btn:focus-visible { outline: 2px solid var(--sd-blue-60); outline-offset: 2px; }
+.bpmp-top-rank { width: 24px; height: 24px; border-radius: 50%; background: var(--sd-gray-10); font-size: var(--sd-text-bodysmall-size); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.bpmp-top-name { display: flex; flex-direction: column; min-width: 0; }
+.bpmp-top-l { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bpmp-top-name small { font-size: var(--sd-text-helper-size, 12px); line-height: var(--sd-text-helper-line, 16px); color: var(--sd-text-subdued); }
+.bpmp-top-pct { font-size: var(--sd-text-headingsmall-size, 18px); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bpmp-top-btn .sd-icon { color: var(--sd-gray-60); }
+.bpmp-top-btn .bpmp-pbar, .bpmp-top-roots .bpmp-pbar { display: block; }
+.bpmp-top-btn > .bpmp-pbar { position: absolute; left: 16px; right: 16px; bottom: 8px; height: 4px; margin: 0; border-radius: 2px; background: var(--sd-gray-10); overflow: hidden; }
+.bpmp-top-btn > .bpmp-pbar u, .bpmp-top-roots .bpmp-pbar u { display: block; height: 100%; background: var(--sd-blue-40); text-decoration: none; }
+.bpmp-top-roots { padding: 4px 16px 16px 52px; border-top: 1px solid var(--sd-gray-10); }
+.bpmp-top-roots .bpmp-refl-dsub { margin: 8px 0; }
+.bpmp-top-roots ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bpmp-top-roots li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-top-roots li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bpmp-top-roots li .bpmp-pbar { grid-column: 1 / -1; height: 4px; margin: 0; border-radius: 2px; background: var(--sd-gray-10); overflow: hidden; }
+.bpmp-top-foot { margin: 12px 0 0; }
+
+/* Putaran kedua audit awam */
+.bpmp-attn-of { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-top-btn { grid-template-columns: minmax(0, 1fr) auto 20px; }
+.bpmp-top-roots { padding-left: 16px; }
+/* Sebaran kategori Refleksi mutu: batang dan kotak legenda satu palet, sama dengan Analisis mutu */
+.bpmp-ov-card .bpmp-seg.lv0, .bpmp-ov-card .bpmp-swatch.lv0 { background: var(--sd-blue-10); box-shadow: inset 0 0 0 1px var(--sd-blue-30); }
+.bpmp-ov-card .bpmp-seg.lv1, .bpmp-ov-card .bpmp-swatch.lv1 { background: var(--sd-blue-30); }
+.bpmp-ov-card .bpmp-seg.lv2, .bpmp-ov-card .bpmp-swatch.lv2 { background: var(--sd-blue-60); }
+.bpmp-ov-card .bpmp-seg.lv3, .bpmp-ov-card .bpmp-swatch.lv3 { background: var(--sd-blue-80); }
+.bpmp-ov-card .bpmp-seg.lv4, .bpmp-ov-card .bpmp-swatch.lv4 { background: var(--sd-blue-100); }
+.bpmp-kg-def { margin-top: 4px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar { grid-template-columns: 148px minmax(0, 1fr) 64px; }
+
+/* Putaran ketiga audit awam: jumlah satdik per baris, gambaran singkat, urgensi, teks lebih besar */
+.bpmp-jrow-n { text-align: right; white-space: nowrap; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+
+.bpmp-attn-card { position: relative; }
+.bpmp-attn-card.is-urgent { border-left-color: var(--sd-red-50); }
+.bpmp-attn-tag { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-red-60); }
+
+/* Teks penjelasan di kartu Ringkasan Opsi 2: ukuran body kecil, bukan helper */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-refl-dsub,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-ov-cap,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-top-name small,
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-prog-hv { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+
+/* Persen di dalam batang (Progres satdik dan Tahapan SPMI); batang pendek memakai angka di kanan ujung isi */
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-t { height: 24px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-t i { justify-content: flex-end; padding-right: 10px; box-sizing: border-box; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-out { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hbar-v { font-weight: 400; color: var(--sd-gray-70); }
+
+/* Perlu perhatian: dua keadaan saja (merah = utamakan, lainnya netral) dan isi kartu lebih lapang */
+.bpmp-attn-card { gap: 12px; padding: 16px 20px; border-left-color: var(--sd-gray-30); }
+.bpmp-attn-card.is-urgent { border-left-color: var(--sd-red-50); }
+.bpmp-attn-card .sd-btn { margin-top: auto; }
+.bpmp-attn-cards { gap: 16px; }
+.bpmp-attn-card.is-urgent .bpmp-attn-num { color: var(--sd-red-60); }
+.bpmp-attn-card .bpmp-attn-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+.bpmp-attn-card .bpmp-attn-num { font-size: var(--sd-text-displaysmall-size, 24px); line-height: var(--sd-text-displaysmall-line, 32px); }
+
+/* Perlu perhatian: angka dan "dari N satdik" satu rangkaian, label di bawahnya */
+.bpmp-attn-card .bpmp-attn-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.bpmp-attn-card .bpmp-attn-of { font-weight: 400; color: var(--sd-gray-70); }
+.bpmp-attn-card .bpmp-attn-lbl { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); margin-top: -4px; }
+
+/* Perlu perhatian: jarak judul, subjudul, dan kartu lebih lapang */
+.bpmp-attn-cards { gap: 20px; }
+.bpmp-attn-card { gap: 16px; padding: 20px 24px; }
+.bpmp-attn-card .bpmp-attn-head { gap: 4px 10px; }
+.bpmp-attn-card .bpmp-attn-lbl { margin-top: 0; }
+.bpmp-attn-card .bpmp-attn-lbl + .bpmp-attn-hint2 { margin-top: -8px; }
+
+/* Judul dan subjudul semua kartu Ringkasan Opsi 2: jarak sama dengan Perlu perhatian */
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-ov-titlebox .bpmp-ov-desc { margin-top: 8px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-ov-card .bpmp-ov-head { padding-bottom: 16px; }
+
+/* Perlu perhatian jadi segmen berkotak seperti yang lain; kartu kecil di dalamnya tanpa bayangan agar tidak berat */
+.bpmp-attn-strip .bpmp-attn-cards { margin-top: 4px; gap: 16px; }
+.bpmp-attn-card { box-shadow: none; }
+
+/* Opsi 2: hero dan filter satu blok. Lebar sama, tanpa jarak, sudut membulat hanya di sisi luar; kontrol filter ukuran standar. */
+.bpmp-side-nav ~ .bpmp-content .page-title-banner:has(+ .bpmp-fbar-wrap) { border-radius: var(--sd-radius-lg) var(--sd-radius-lg) 0 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar-wrap { padding: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar { padding: 16px 32px 20px; gap: 12px 16px; border-top: 0; border-radius: 0 0 var(--sd-radius-lg) var(--sd-radius-lg); align-items: flex-end; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar .sd-select { flex: 0 1 208px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar .sd-field-label { margin: 0 0 4px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar-end { align-self: flex-end; min-height: 40px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar .bpmp-count { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); }
+
+/* Judul hero Opsi 2 memuat semua saringan aktif: wilayah tebal, jenjang dan tahun ajaran lebih ringan */
+/* Jenjang dan tahun ajaran di baris sendiri di bawah wilayah */
+
+/* Saringan aktif di hero: Badge Seragam (nada biru), supaya beda dari paragraf pengantar di bawahnya */
+.bpmp-side-nav ~ .bpmp-content .bpmp-hero-desc { margin-top: 12px; }
+
+/* Opsi 2: badge filter aktif dan tombol buka filter di hero; bilah filter tampil hanya saat dibuka */
+.bpmp-hero-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.bpmp-hero-pills .bpmp-active { margin: 0; }
+.bpmp-hero-fbtn { margin-left: 4px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-hero-desc { margin-top: 12px; }
+
+/* Opsi 2: tanpa bilah filter, hero berdiri sendiri; kartu pertama tidak lagi menimpa hero */
+.bpmp-side-nav ~ .bpmp-content .page-title-banner + .wrap.bpmp-ov-page { margin-top: 24px; }
+.bpmp-side-nav ~ .bpmp-content .page-title-banner:has(+ .bpmp-ov-page) .page-title-inner { padding-top: 32px; padding-bottom: 32px; }
+.bpmp-side-nav ~ .bpmp-content .page-title-banner + .wrap.page-bpmp.is-hang.bpmp-ov-page { margin-top: 24px; }
+.bpmp-side-nav ~ .bpmp-content .page-title-banner:has(+ .bpmp-fbar-wrap) + .bpmp-fbar-wrap + .wrap.page-bpmp.bpmp-ov-page,
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar-wrap + .wrap.page-bpmp.bpmp-ov-page { margin-top: 24px; }
+/* Pemicu filter: teks tautan dengan panah (akordeon), di bawah deskripsi hero */
+.bpmp-hero-more { margin-top: 8px; }
+.bpmp-hero-more .bpmp-hero-fbtn { min-height: 0; height: auto; padding: 4px 0; background: transparent; color: var(--sd-white); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bpmp-hero-more .bpmp-hero-fbtn:hover { background: transparent; text-decoration-thickness: 2px; }
+.bpmp-hero-more .bpmp-hero-fbtn .sd-icon { width: 20px; height: 20px; }
+
+/* Opsi 2: bilah filter kecil yang menempel saat hero tergulir keluar; bilah filter penuh tidak lagi menempel */
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar-wrap { position: static; }
+.bpmp-sbar-wrap { position: sticky; top: 64px; z-index: 14; height: 0; }
+.bpmp-sbar { position: absolute; top: 0; left: 50%; transform: translate(-50%, -8px); box-sizing: border-box; width: min(1152px, calc(100% - 64px)); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 12px; padding: 6px 20px 8px; background: var(--sd-white); border: 1px solid var(--sd-gray-10); border-top: 0; border-radius: 0 0 var(--sd-radius-lg) var(--sd-radius-lg); box-shadow: var(--sd-elevation-01); visibility: hidden; opacity: 0; }
+.bpmp-sbar.is-on { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: no-preference) { .bpmp-sbar { transition: opacity 0.15s, transform 0.15s, visibility 0.15s; } }
+.bpmp-sbar .sd-select { display: block; flex: 0 1 176px; min-width: 128px; }
+.bpmp-sbar .sd-field-label { display: block; margin: 0 0 2px; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-text-subdued); }
+.bpmp-sbar .bpmp-filter-hint { display: none; }
+.bpmp-sbar .bpmp-fbar-end { align-self: flex-end; min-height: 32px; }
+
+/* Filter sticky: selebar area konten, lebih lega, dengan bayangan agar terpisah dari konten yang tergulir di bawahnya; isi sejajar dengan kolom konten */
+.bpmp-sbar { left: 0; right: 0; width: auto; transform: translateY(-8px); gap: 8px 16px; padding: 12px max(32px, calc((100% - 1152px) / 2 + 20px)) 14px; border: 0; border-bottom: 1px solid var(--sd-gray-20, var(--sd-gray-10)); border-radius: 0; box-shadow: var(--sd-elevation-04); }
+.bpmp-sbar.is-on { transform: none; }
+.bpmp-sbar .sd-field-label { margin: 0 0 4px; }
+.bpmp-sbar .bpmp-fbar-end { min-height: 32px; }
+/* Filter sticky memakai ukuran normal, sama dengan bilah filter di hero */
+.bpmp-sbar .sd-select { flex: 0 1 208px; }
+.bpmp-sbar .sd-field-label { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
+.bpmp-sbar .bpmp-fbar-end { min-height: 40px; }
+.bpmp-sbar .bpmp-count { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); }
+/* Jarak hero ke kartu pertama sama dengan jarak antarkartu (24px): margin saja, padding atas wrap dinolkan */
+.bpmp-side-nav ~ .bpmp-content .page-title-banner + .wrap.page-bpmp.bpmp-ov-page,
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar-wrap + .wrap.page-bpmp.bpmp-ov-page { margin-top: 24px; padding-top: 0; }
+
+/* Ilustrasi Seragam (spot dari Galeri) di kanan hero Opsi 2, di atas lingkaran terang agar terbaca pada latar biru gelap */
+.bpmp-side-nav ~ .bpmp-content .page-title-banner .page-title-inner { position: relative; }
+.bpmp-hero-art { position: absolute; top: 50%; right: 40px; transform: translateY(-50%); display: grid; place-items: center; width: 152px; height: 152px; border-radius: 50%; background: var(--sd-blue-5); }
+.bpmp-hero-art img { display: block; width: 120px; height: 120px; }
+@media (max-width: 899px) { .bpmp-hero-art { display: none; } }
+.bpmp-hero-art { background: transparent; width: 140px; height: 140px; right: 48px; }
+.bpmp-hero-art img { width: 140px; height: 140px; }
+
+/* Perlu perhatian: segmen bernada peringatan (ikon, latar dan garis atas kuning muda), angka diwarnai sesuai urgensi */
+.bpmp-ov-card.bpmp-attn-strip { background: color-mix(in srgb, var(--sd-yellow-5) 38%, var(--sd-white)); border-color: var(--sd-yellow-20); box-shadow: inset 0 4px 0 var(--sd-yellow-20), var(--sd-elevation-01); }
+.bpmp-attn-strip .bpmp-ov-head { border-bottom-color: color-mix(in srgb, var(--sd-yellow-20) 55%, var(--sd-white)); }
+.bpmp-attn-title { display: flex; align-items: center; gap: 8px; }
+.bpmp-attn-title .sd-icon { width: 24px; height: 24px; color: var(--sd-text-warning); flex: none; }
+.bpmp-attn-card.is-warn { border-left-color: var(--sd-yellow-20); }
+.bpmp-attn-card.is-warn .bpmp-attn-num { color: var(--sd-text-warning); }
+.bpmp-attn-strip .bpmp-attn-card { background: var(--sd-white); }
+
+/* Ilustrasi hero berdiri di atas pita terang di sudut kanan bawah hero */
+.bpmp-hero-art { top: auto; bottom: 20px; right: 64px; transform: none; width: 140px; height: 140px; background: transparent; z-index: 1; }
+.bpmp-hero-art::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -20px; transform: translateX(-50%); width: 232px; height: 72px; border-radius: var(--sd-radius-lg) var(--sd-radius-lg) 0 0; background: var(--sd-blue-5); }
+
+/* Pita terang dihapus: ilustrasi langsung di atas hero, tengah vertikal */
+.bpmp-hero-art::before { content: none; }
+.bpmp-hero-art { top: 50%; bottom: auto; right: 48px; transform: translateY(-50%); }
+/* Perlu perhatian memakai token nada peringatan Seragam, bukan campuran warna kuning buatan */
+.bpmp-ov-card.bpmp-attn-strip { background: var(--sd-warning-surface); border-color: var(--sd-warning-border); box-shadow: var(--sd-elevation-01); }
+.bpmp-attn-strip .bpmp-ov-head { border-bottom-color: var(--sd-warning-border); }
+.bpmp-attn-card.is-warn { border-left-color: var(--sd-warning-border); }
+/* Perlu perhatian kembali ke kuning dari palet Seragam (--sd-yellow-5 dan -20): lebih hidup daripada token banner peringatan */
+.bpmp-ov-card.bpmp-attn-strip { background: color-mix(in srgb, var(--sd-yellow-5) 38%, var(--sd-white)); border-color: var(--sd-yellow-20); box-shadow: inset 0 4px 0 var(--sd-yellow-20), var(--sd-elevation-01); }
+.bpmp-attn-strip .bpmp-ov-head { border-bottom-color: color-mix(in srgb, var(--sd-yellow-20) 55%, var(--sd-white)); }
+.bpmp-attn-card.is-warn { border-left-color: var(--sd-yellow-20); }
+/* Tanpa garis kuning tebal di atas segmen Perlu perhatian */
+.bpmp-ov-card.bpmp-attn-strip { box-shadow: var(--sd-elevation-01); }
+/* Label tingkat urgensi di tiap kartu Perlu perhatian (badge Seragam), di atas angka agar sejajar antarkartu */
+.bpmp-attn-card > .sd-badge { align-self: flex-start; margin-bottom: -4px; }
+/* Label urgensi di pojok kanan atas kartu, supaya kartu tidak bertambah tinggi */
+.bpmp-attn-card > .sd-badge { position: absolute; top: 20px; right: 24px; margin: 0; }
+
+/* Drawer daftar singkat dari kartu Perlu perhatian */
+.bpmp-dr-list { list-style: none; margin: 0; padding: 0; }
+.bpmp-dr-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--sd-gray-10); }
+.bpmp-dr-name { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bpmp-dr-name b { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-dr-meta { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); white-space: nowrap; }
+.bpmp-dr-count { margin: 12px 0 0; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-dr-foot { padding: 16px 24px; border-top: 1px solid var(--sd-gray-10); }
+/* Layar sempit: navbar dua baris dan bilah sticky terlalu tinggi, jadi bilah sticky dimatikan; filter tetap lewat tautan di hero */
+@media (max-width: 767px) { .bpmp-sbar-wrap { display: none; } }
+
+/* Perlu perhatian: jumlah kolom mengikuti lebar segmen (3, 2, atau 1), bukan auto-fit. Kartu ke-4 dan seterusnya turun ke baris berikut dengan lebar sama, dan label urgensi tidak pernah menimpa teks. */
+.bpmp-attn-strip { container-type: inline-size; container-name: attn; }
+.bpmp-attn-strip .bpmp-attn-cards { grid-template-columns: minmax(0, 1fr); }
+@container attn (min-width: 644px) { .bpmp-attn-strip .bpmp-attn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container attn (min-width: 954px) { .bpmp-attn-strip .bpmp-attn-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Carousel Perlu perhatian: gulir horizontal dengan snap, 3, 2, atau 1 kartu terlihat sesuai lebar segmen */
+.bpmp-attn-strip .bpmp-attn-cards.is-car { display: flex; gap: 20px; padding: 2px; margin: 2px -2px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bpmp-attn-strip .bpmp-attn-cards.is-car::-webkit-scrollbar { display: none; }
+.bpmp-attn-cards.is-car > li { flex: 0 0 100%; scroll-snap-align: start; }
+@container attn (min-width: 644px) { .bpmp-attn-cards.is-car > li { flex-basis: calc((100% - 20px) / 2); } }
+@container attn (min-width: 954px) { .bpmp-attn-cards.is-car > li { flex-basis: calc((100% - 40px) / 3); } }
+.bpmp-attn-nav { display: inline-flex; align-items: center; gap: 4px; }
+.bpmp-attn-pos { margin-right: 8px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); white-space: nowrap; }
+/* Tombol sebelumnya/berikutnya carousel yang nonaktif: tanpa latar dan border, ikon pudar, sama dengan pola tombol quiet nonaktif di bilah filter */
+.bpmp-attn-nav .sd-btn-quiet:disabled { background: transparent; border-color: transparent; color: var(--sd-text-disabled, var(--sd-gray-40)); opacity: 0.6; cursor: default; }
+
+/* Perlu perhatian: angka netral (urgensi cukup lewat label dan garis kiri), baris tren, kondisi kosong, */
+.bpmp-attn-card.is-urgent .bpmp-attn-num, .bpmp-attn-card.is-warn .bpmp-attn-num { color: var(--sd-gray-90); }
+.bpmp-attn-card .bpmp-attn-trend { flex-basis: 100%; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-70); }
+.bpmp-attn-card .bpmp-attn-trend.is-good { color: var(--sd-text-success); }
+.bpmp-attn-card .bpmp-attn-trend.is-bad { color: var(--sd-text-critical); }
+.bpmp-attn-card .bpmp-attn-trend.is-na { font-weight: 400; color: var(--sd-gray-60); }
+.bpmp-ov-card.bpmp-attn-strip.is-empty { background: var(--sd-white); border-color: var(--sd-gray-10); }
+
+.bpmp-attn-strip.is-empty .bpmp-ov-actions { display: none; }
+.bpmp-attn-strip.is-empty .bpmp-ov-head { border-bottom-color: var(--sd-gray-10); }
+
+/* Drawer: dua tombol di kaki, unduh di kiri dan lanjut di kanan */
+.bpmp-dr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* Tren di bawah penjelasan agar alur baca angka, label, dan penjelasan tidak terputus */
+.bpmp-attn-card .bpmp-attn-trend { flex-basis: auto; display: block; }
+/* Jarak isi kartu dikelompokkan: angka, label, dan tren rapat (satu data); penjelasan lebih renggang; tombol terpisah */
+.bpmp-attn-card { gap: 0; }
+.bpmp-attn-card .bpmp-attn-lbl { margin-top: 4px; }
+.bpmp-attn-card .bpmp-attn-trend { margin-top: 2px; }
+.bpmp-attn-card .bpmp-attn-hint2 { margin-top: 12px; margin-bottom: 16px; }
+/* Tren lebih kecil dari label kartu: pakai ukuran helper Seragam (12px) */
+.bpmp-attn-card .bpmp-attn-trend { font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); }
+.bpmp-attn-card .bpmp-attn-trend { margin-top: 4px; }
+
+/* Progres satdik: catatan wilayah dengan angka sama */
+.bpmp-prog-note { margin: 8px 0 0; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); color: var(--sd-gray-70); }
+
+/* Perlu perhatian tanpa baris tren: label dan penjelasan berdekatan, tombol terpisah */
+.bpmp-attn-card .bpmp-attn-hint2 { margin-top: 8px; }
+.bpmp-attn-card .bpmp-attn-lbl + .bpmp-attn-hint2 { margin-top: 8px; }
+
+/* Pilihan tahun ajaran cukup lebar untuk "2026/2027 (berjalan)" */
+.bpmp-side-nav ~ .bpmp-content .bpmp-fbar .sd-select:has(#f-year), .bpmp-sbar .sd-select:has(#fs-year) { flex: 0 1 240px; }
+
+/* Tahun berjalan: dua ukuran (sudah memulai, selesai) berdampingan */
+
+/* Progres satdik: bar bertingkat tiga status di bawah ringkasan angka */
+.bpmp-stack.bpmp-stack-total { height: 28px; margin-top: 12px; border-radius: 6px; }
+.bpmp-stack-total .bpmp-seg { display: flex; align-items: center; justify-content: center; font-size: var(--sd-text-bodysmall-size); font-weight: 600; }
+
+.bpmp-stack.bpmp-stack-total { margin: 0 0 14px; }
+
+/* Progres satdik: jarak vertikal seragam (insight 16, bar 12, angka 20, pembatas 20) */
+
+/* Tahun berjalan: batang "Belum mulai" berwarna abu, sama dengan status di ringkasan */
+
+/* Tab status di Progres satdik */
+.bpmp-prog-empty { margin: 0; color: var(--sd-gray-70); }
+
+/* Progres satdik: tiga status sekaligus ringkasan dan tab (satu baris, tanpa legenda ganda) */
+.bpmp-pst { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--sd-gray-20); }
+.bpmp-pst-cell { position: relative; }
+.bpmp-pst-tab { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; width: 100%; padding: 12px 16px 12px 12px; margin: 0; text-align: left; font: inherit; color: var(--sd-gray-90); background: transparent; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+.bpmp-pst-tab:hover { background: var(--sd-gray-10); }
+.bpmp-pst-tab:focus-visible { outline: 2px solid var(--sd-blue-60); outline-offset: -2px; }
+.bpmp-pst-lab { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); }
+.bpmp-pst-pct { font-size: var(--sd-text-headinglarge-size, var(--sd-text-headingsmall-size)); line-height: var(--sd-text-headinglarge-line, var(--sd-text-headingsmall-line)); font-weight: 600; }
+.bpmp-pst-n { align-self: end; color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); padding-bottom: 3px; }
+.bpmp-pst-cell.is-on .bpmp-pst-lab { color: var(--sd-gray-90); font-weight: 600; }
+.bpmp-pst-cell.s0.is-on .bpmp-pst-tab { border-bottom-color: var(--sd-gray-50); }
+.bpmp-pst-cell.s1.is-on .bpmp-pst-tab { border-bottom-color: var(--sd-blue-60); }
+.bpmp-pst-cell.s2.is-on .bpmp-pst-tab { border-bottom-color: var(--sd-green-60); }
+.bpmp-pst-tip { position: absolute; top: 10px; right: 8px; }
+.bpmp-pst .bpmp-swatch { flex: none; width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.bpmp-pst .bpmp-swatch.st0 { background: var(--sd-gray-20); box-shadow: inset 0 0 0 1px var(--sd-gray-40); }
+.bpmp-pst .bpmp-swatch.st5 { background: var(--sd-blue-60); }
+.bpmp-pst .bpmp-swatch.st8 { background: var(--sd-green-60); }
+.bpmp-pst + [role=tabpanel] { padding-top: 16px; }
+@media (max-width: 767px) { .bpmp-pst-n { grid-column: 1 / -1; } }
+.bpmp-pst-tab { border-radius: 0; }
+
+/* Status sebagai tab: tampil seperti kartu yang bisa dipilih (garis tepi jelas, kursor tangan, hover, terpilih bertanda) */
+.bpmp-pst { gap: 12px; border-bottom: 0; margin-top: 4px; }
+.bpmp-pst-tab { padding: 12px 40px 12px 14px; border: 1px solid var(--sd-gray-30); border-radius: 8px; background: var(--sd-white); transition: border-color .15s, background-color .15s; }
+.bpmp-pst-tab:hover { background: var(--sd-gray-10); border-color: var(--sd-gray-50); }
+.bpmp-pst-cell.is-on .bpmp-pst-tab { border-width: 2px; padding: 11px 39px 11px 13px; background: var(--sd-gray-10); }
+.bpmp-pst-cell.s0.is-on .bpmp-pst-tab { border-color: var(--sd-gray-60); }
+.bpmp-pst-cell.s1.is-on .bpmp-pst-tab { border-color: var(--sd-blue-60); background: var(--sd-blue-10); }
+.bpmp-pst-cell.s2.is-on .bpmp-pst-tab { border-color: var(--sd-green-60); background: var(--sd-green-10); }
+.bpmp-pst-cell:not(.is-on) .bpmp-pst-pct { color: var(--sd-gray-70); }
+.bpmp-pst + [role=tabpanel] { padding-top: 20px; }
+
+/* Progres satdik: angka status polos (data utama) di atas bar; tab hanya mengatur rincian */
+.bpmp-rinci { display: flex; align-items: center; gap: 16px; margin: 20px 0 0; border-bottom: 1px solid var(--sd-gray-20); }
+.bpmp-rinci-l { flex: none; color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); }
+.bpmp-rinci .sd-tabs { border-bottom: 0; margin: 0; }
+.bpmp-rinci + [role=tabpanel] { padding-top: 16px; }
+@media (max-width: 767px) { .bpmp-rinci { flex-direction: column; align-items: flex-start; gap: 0; } }
+.bpmp-rinci + [role=tabpanel] { padding-top: 4px; }
+
+/* Rincian menurut status: subjudul + chip pilihan (bukan tab) */
+.bpmp-rinci { display: block; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--sd-gray-20); border-bottom: 0; }
+.bpmp-rinci-h { margin: 0 0 8px; }
+.bpmp-rinci + #bpmp-prpanel { padding-top: 16px; }
+
+/* Garis rujukan rata-rata di batang wilayah dan jenjang */
+
+/* Peta panas wilayah x tahap */
+.bpmp-heat-c { display: block; padding: 6px 8px; border-radius: 6px; text-align: right; font-variant-numeric: tabular-nums; color: var(--sd-gray-90); background: color-mix(in srgb, var(--sd-blue-60) var(--h, 0%), var(--sd-white)); }
+.bpmp-heat td { padding-top: 4px; padding-bottom: 4px; }
+.bpmp-heat th, .bpmp-heat td { padding-left: 4px; padding-right: 4px; }
+.bpmp-heat th:first-child, .bpmp-heat td:first-child { padding-left: 12px; min-width: 128px; }
+.bpmp-heat-c { padding: 6px 4px; }
+
+/* Keadaan data: memuat, gagal, sebagian */
+.bpmp-state-banner { grid-column: 1 / -1; }
+.bpmp-skel-card { min-height: 160px; display: flex; flex-direction: column; gap: 12px; }
+.bpmp-skel { display: block; height: 12px; border-radius: 6px; background: var(--sd-gray-10); animation: bpmp-skel 1.4s ease-in-out infinite; }
+.bpmp-skel-h { width: 28%; height: 16px; }
+.bpmp-skel-b { height: 56px; width: 100%; margin-top: auto; }
+@keyframes bpmp-skel { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .bpmp-skel { animation: none; } }
+.bpmp-card-fail { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px 0; }
+.bpmp-card-fail p { margin: 0; }
+
+/* Tabel Tahapan SPMI: Sudah, Sedang, Belum */
+/* Grafik titik tahun ini dan tahun lalu (Kegiatan) */
+.bpmp-db { margin-top: 12px; }
+.bpmp-db-key { display: flex; gap: 16px; margin: 0 0 8px; }
+.bpmp-db-key span { display: inline-flex; align-items: center; gap: 6px; }
+.bpmp-db-r { display: grid; grid-template-columns: 120px minmax(0, 1fr) 84px; align-items: center; gap: 12px; padding: 6px 0; }
+.bpmp-db-l { font-size: var(--sd-text-bodysmall-size); }
+.bpmp-db-t { position: relative; height: 12px; background: linear-gradient(var(--sd-gray-20), var(--sd-gray-20)) center / 100% 1px no-repeat; }
+.bpmp-db-line { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--sd-gray-40); }
+.bpmp-db-d { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; display: inline-block; }
+.bpmp-db-key .bpmp-db-d { position: static; margin: 0; width: 10px; height: 10px; }
+.bpmp-db-d.is-cur { background: var(--sd-blue-60); }
+.bpmp-db-d.is-prev { background: var(--sd-white); box-shadow: inset 0 0 0 2px var(--sd-gray-50); }
+.bpmp-db-v { text-align: right; }
+.bpmp-db-v small { display: block; color: var(--sd-gray-70); font-size: var(--sd-text-helper-size); }
+/* Grafik garis tren indikator (Profil mutu) */
+.bpmp-lc-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--sd-gray-20); }
+.bpmp-lc-svg { width: 100%; height: auto; display: block; }
+.bpmp-lc-g { stroke: var(--sd-gray-20); stroke-width: 1; }
+.bpmp-lc-t { fill: var(--sd-gray-70); font-size: var(--sd-text-helper-size); }
+.bpmp-lc polyline { fill: none; stroke: var(--sd-gray-40); stroke-width: 1.5; stroke-linejoin: round; }
+.bpmp-lc circle { fill: var(--sd-white); stroke: var(--sd-gray-40); stroke-width: 1.5; }
+.bpmp-lc.is-top polyline { stroke: var(--sd-blue-60); stroke-width: 2.5; }
+.bpmp-lc.is-top circle { fill: var(--sd-blue-60); stroke: var(--sd-blue-60); }
+.bpmp-lc-e { fill: var(--sd-gray-70); font-size: var(--sd-text-helper-size); }
+.bpmp-lc-e.is-top { fill: var(--sd-gray-90); font-weight: 600; }
+.bpmp-lc-ev { font-weight: 600; fill: var(--sd-gray-90); }
+.bpmp-db-r { grid-template-columns: 76px minmax(0, 1fr) 52px; gap: 8px; }
+.bpmp-db-l { line-height: 1.25; }
+
+/* Keadaan memuat: filter dinonaktifkan, tidak disembunyikan */
+.bpmp-data-loading .bpmp-sbar, .bpmp-data-loading .bpmp-fbar { opacity: .5; pointer-events: none; }
+/* Tabel tahap di layar sempit: nama, batang, lalu dua angka berlabel */
+.bpmp-cell-l { display: none; }
+/* Kegiatan: empat angka ringkas dalam kisi 2 x 2 agar kolom kiri tidak lebih tinggi dari rincian di kanan */
+.bpmp-side-nav ~ .bpmp-content .bpmp-kg-l .bpmp-statrow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-kg-l .bpmp-statrow > div { padding: 0; border: 0; }
+.bpmp-num-0 { color: var(--sd-gray-70); padding: 0 8px; }
+
+.bpmp-kg-top { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--sd-gray-20); }
+.bpmp-kg-toplist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bpmp-kg-toplist li { display: grid; gap: 4px; min-width: 0; }
+.bpmp-kg-topn { font-weight: 600; }
+@media (max-width: 767px) { .bpmp-kg-toplist { grid-template-columns: 1fr; } }
+.bpmp-hero-more { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+
+.bpmp-rinci-pick { margin-top: 12px; max-width: 320px; }
+/* Layar ponsel: nama di atas, batang dan jumlah di bawahnya, agar batang tidak terjepit */
+
+/* Temuan utama kartu: kalimat pertama jadi judul pesan, sisanya pendukung */
+.bpmp-side-nav ~ .bpmp-content .bpmp-main { margin: 0 0 12px; font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-main b { font-weight: 600; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-main + .sd-banner.bpmp-find { margin-top: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-attn-strip .sd-banner.bpmp-find { margin: 0 0 16px; }
+
+/* Tingkat 3: rincian dalam lipatan */
+.bpmp-more { margin-top: 16px; border: 0; border-top: 1px solid var(--sd-gray-20); border-radius: 0; background: transparent; box-shadow: none; }
+.bpmp-more > .sd-accordion-head { padding: 12px 0; min-height: 0; }
+.bpmp-more > .sd-accordion-head .sd-accordion-title { font-weight: 600; font-size: var(--sd-text-bodysmall-size); }
+.bpmp-more > .sd-accordion-body { padding: 4px 0 0; }
+
+/* Pesan utama kartu: angka besar, penjelasan, lalu kalimat pendukung abu-abu */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead { margin: 0 0 16px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p { margin: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-n { font-size: calc(var(--sd-text-headingmedium-size) * 2); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-w { font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); margin-top: 2px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-d { font-size: var(--sd-text-body-size); line-height: var(--sd-text-body-line); color: var(--sd-gray-70); margin-top: 8px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead + .sd-banner.bpmp-find { margin-top: 0; }
+
+/* Pesan utama dalam satu baris: angka dan penjelasan sama-sama besar */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-h { font-size: calc(var(--sd-text-headingmedium-size) * 1.5); line-height: 1.3; font-weight: 400; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-h b { font-weight: 600; }
+
+/* Jarak pesan utama lebih longgar */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead { margin: 4px 0 24px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-d { margin-top: 12px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead .bpmp-lead-d { margin-top: 12px; }
+
+/* Perbandingan tahun lalu sebagai teks biasa */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-t { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-t .sd-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead-t b { font-weight: 600; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t { margin-top: 8px; }
+/* Perbandingan tahun lalu: wadah seukuran isi, tidak selebar kartu */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t { display: inline-flex; align-items: center; max-width: 100%; margin-top: 16px; padding: 8px 12px; background: var(--sd-cyan-5); border: 1px solid var(--sd-cyan-10); border-radius: 8px; color: var(--sd-gray-90, inherit); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead p.bpmp-lead-t .sd-icon { margin-top: 0; color: var(--sd-blue-70); }
+
+/* Rincian Progres satdik: jarak mengikuti kelipatan 4 (24 atas, 12 judul, 20 antarbagian, 16 catatan) */
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci { margin: 24px 0 0; padding: 20px 0 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci-h { margin: 0 0 12px; }
+.bpmp-rinci-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
+.bpmp-rinci-bar .sd-select { flex: none; min-width: 200px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci + #bpmp-prpanel { padding-top: 20px; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-prog-two { margin-top: 0; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-prog-col .bpmp-prog-h { margin: 0 0 4px; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-prog-col .bpmp-refl-dsub { margin: 0 0 12px; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-jrows-more { margin-top: 12px; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-prog-note { margin: 12px 0 0; }
+
+/* Urutkan: label dan kolom sejajar, rata tengah dengan baris chip */
+.bpmp-rinci-bar { align-items: center; }
+.bpmp-sort { display: flex; align-items: center; gap: 8px; flex: none; }
+.bpmp-sort-l { color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); white-space: nowrap; }
+.bpmp-sort .sd-select { min-width: 220px; }
+.bpmp-side-nav ~ .bpmp-content #bpmp-prpanel .bpmp-prog-col .bpmp-prog-h { margin: 0 0 12px; }
+/* Semua batang berujung bulat penuh, mengikuti Progress Bar Seragam (radius pill) */
+.bpmp-side-nav ~ .bpmp-content .bpmp-stack { border-radius: var(--sd-radius-pill); }
+.bpmp-side-nav ~ .bpmp-content .bpmp-pbar,
+.bpmp-side-nav ~ .bpmp-content .bpmp-pbar u,
+.bpmp-top-btn > .bpmp-pbar,
+.bpmp-top-btn > .bpmp-pbar u,
+.bpmp-top-roots .bpmp-pbar,
+.bpmp-top-roots .bpmp-pbar u { border-radius: var(--sd-radius-pill); }
+
+/* Pesan utama kiri, grafik tren kanan */
+
+/* Tren tiga status */
+
+/* Progres satdik: angka tiga status ditumpuk di kiri sebagai legenda, tren di kanan sebagai visual utama */
+
+/* Batang bertumpuk per tahun + garis satdik selesai */
+
+/* Tiga batang sejajar per tahun: tanpa garis putih pemisah, label di atas batang */
+
+/* Grafik Progres satdik selebar kartu, sumbu jelas */
+
+/* Dua kolom: angka status di kiri (juga legenda warna), grafik di kanan */
+/* Empat blok sejajar: statistik | tren di atas, wilayah | jenjang di bawah, memakai dua kolom dan pemisah yang sama */
+
+/* Grafik garis status: seri utama menonjol, label langsung di ujung */
+.bpmp-fg { stroke: var(--sd-gray-10); stroke-width: 1; }
+.bpmp-fg.is-axis { stroke: var(--sd-gray-40); }
+.bpmp-fy, .bpmp-fn { fill: var(--sd-gray-70); font-size: var(--sd-text-helper-size); }
+.bpmp-fx { fill: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); }
+.bpmp-fx.is-sel { fill: var(--sd-gray-90); font-weight: 600; }
+.bpmp-fsel { stroke: var(--sd-gray-50); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.bpmp-fa.st8 { fill: var(--sd-green-60); opacity: .08; }
+.bpmp-fd { stroke: var(--sd-white); stroke-width: 2; }
+.bpmp-fd.st0 { fill: var(--sd-gray-40); }
+.bpmp-fd.st5 { fill: var(--sd-blue-60); }
+.bpmp-fd.st8 { fill: var(--sd-green-60); }
+.bpmp-fd.is-hollow { fill: var(--sd-white); stroke-width: 2.5; }
+.bpmp-fd.is-hollow.st0 { stroke: var(--sd-gray-40); }
+.bpmp-fd.is-hollow.st5 { stroke: var(--sd-blue-60); }
+.bpmp-fd.is-hollow.st8 { stroke: var(--sd-green-60); }
+.bpmp-fv { font-size: var(--sd-text-bodysmall-size); font-weight: 600; fill: var(--sd-gray-70); paint-order: stroke; stroke: var(--sd-white); stroke-width: 4px; stroke-linejoin: round; }
+.bpmp-fv.st5 { fill: var(--sd-blue-70); }
+.bpmp-fv.st8 { fill: var(--sd-green-60); }
+.bpmp-fv.is-end { font-size: var(--sd-text-subheading-size); }
+.bpmp-fy, .bpmp-fn { font-size: var(--sd-text-bodysmall-size); }
+
+/* Selisih per status dibanding tahun ajaran sebelumnya */
+
+/* Progres satdik: persen di atas, jumlah satdik di bawahnya */
+
+/* Batang di atas, keterangan status di bawahnya; angka tidak lagi mengulang judul dengan ukuran besar */
+
+/* Progres satdik: hanya dua status yang belum jadi judul; persen di atas, jumlah di bawahnya */
+
+/* Ringkasan status terpilih di atas rincian wilayah dan jenjang */
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci { margin-top: 0; }
+/* Jarak Progres satdik: sorotan ke garis 24, judul ke chip 12, chip ke ringkasan 16, ringkasan ke kolom 16 */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead:has(+ .bpmp-rinci) { margin-bottom: 16px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci + #bpmp-prpanel { padding-top: 8px; }
+
+/* Chip status di paling atas kartu; judul, sorotan, dan rincian mengikuti pilihannya */
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead { margin-top: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci + #bpmp-prpanel { padding-top: 16px; }
+
+/* Penanda warna di chip status berbentuk bulat */
+
+/* Tanpa garis pemisah ke sebaran; tombol info status di akhir deskripsi */
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci { border-top: 0; padding-top: 0; }
+.bpmp-lead-d .bpmp-tip { margin-left: 6px; vertical-align: middle; }
+/* Judul sebaran dekat ke kolom di bawahnya; sorotan ke judul 24px */
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci + #bpmp-prpanel { padding-top: 0; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-lead:has(+ .bpmp-rinci) { margin-bottom: 8px; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci .bpmp-rinci-bar { align-items: flex-end; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci .bpmp-rinci-h { margin-bottom: 8px; }
+/* "Belum mulai" memakai abu-abu tidak aktif (gray-30, sama dengan ikon nonaktif) di batang dan penanda chip; teks di batang gelap agar terbaca */
+
+/* "Belum mulai" memakai hitam (abu-abu 90), bukan abu-abu yang terbaca nonaktif */
+/* Garis rata-rata: selang-seling gelap dan putih agar terlihat di atas batang hitam maupun lintasan terang */
+
+/* Garis rata-rata menembus semua baris; label di atas garis. Di ponsel kembali ke penanda per baris. */
+.bpmp-jrows.has-ref { position: relative; padding-top: 26px; }
+@media (max-width: 480px) {
+  .bpmp-jrows.has-ref { padding-top: 0; }
+}
+/* Label rata-rata kembali ke catatan di bawah; garis menembus semua baris tanpa label di atasnya */
+.bpmp-jrows.has-ref { padding-top: 0; }
+
+/* Rincian "Sedang berlangsung": dua bagian yang masing-masing punya kartu */
+
+/* Empat bagian progres: Refleksi mutu memakai cyan */
+.bpmp-prog-comp .st6 { background: hsl(268 48% 42%); color: var(--sd-white); }
+.bpmp-prog-leg .bpmp-swatch.st6 { background: hsl(268 48% 42%); }
+
+/* Kolom "Cek satdik" di tabel Tahapan SPMI */
+
+/* Daftar angka untuk status yang bukan capaian: nama, jumlah, lalu persen sebagai teks */
+
+/* Progres satdik Opsi 2: batang komposisi, legenda angka, dan tabel per status */
+.bpmp-prog-comp { height: 16px; border-radius: 8px; overflow: hidden; margin: 4px 0 12px; }
+.bpmp-prog-comp .bpmp-seg { min-width: 4px; }
+.bpmp-prog-leg { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; }
+.bpmp-prog-leg li { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; align-items: baseline; }
+.bpmp-prog-leg-l { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); }
+.bpmp-prog-leg-l .bpmp-swatch { border-radius: 50%; flex: none; }
+.bpmp-prog-leg li > b { font-size: var(--sd-text-heading-sm-size, var(--sd-text-body-size)); font-weight: 600; color: var(--sd-gray-90); font-variant-numeric: tabular-nums; }
+.bpmp-prog-leg-p { color: var(--sd-gray-70); font-size: var(--sd-text-bodysmall-size); font-variant-numeric: tabular-nums; }
+.bpmp-prog-leg .bpmp-tip { margin-left: 2px; }
+.bpmp-prog-table .bpmp-num { font-variant-numeric: tabular-nums; }
+.bpmp-prog-table .bpmp-num.is-key { font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-prog-table .bpmp-num-0 { color: var(--sd-gray-50); font-variant-numeric: tabular-nums; }
+.bpmp-side-nav ~ .bpmp-content .bpmp-rinci .bpmp-rinci-bar { justify-content: space-between; }
+@media (max-width: 767px) { .bpmp-prog-leg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.bpmp-prog-leg li { display: block; }
+.bpmp-prog-leg-l { margin-bottom: 2px; }
+.bpmp-prog-leg li > b { margin-right: 6px; }
+.bpmp-prog-comp .bpmp-seg.st0, .bpmp-prog-leg .bpmp-swatch.st0 { background: var(--sd-gray-90); box-shadow: none; }
+.bpmp-prog-comp .bpmp-seg + .bpmp-seg { margin-left: 2px; }
+.bpmp-prog-table td, .bpmp-prog-table th { padding-top: 10px; padding-bottom: 10px; }
+.bpmp-drawer .bpmp-prog-table { table-layout: auto; width: 100%; }
+.bpmp-drawer .bpmp-prog-table th, .bpmp-drawer .bpmp-prog-table td { padding: 8px 6px; font-size: var(--sd-text-bodysmall-size); }
+.bpmp-drawer .bpmp-prog-table th { font-size: var(--sd-text-helper-size); }
+.bpmp-drawer .bpmp-prog-table td:first-child { white-space: nowrap; }
+.bpmp-drawer .bpmp-prog-table td:first-child b { font-weight: 600; }
+.bpmp-prog-table td:not(:first-child) { text-align: right; }
+.bpmp-prog-table td .bpmp-num, .bpmp-prog-table td .bpmp-num-0 { display: block; text-align: right; }
+.bpmp-prog-table td .bpmp-num-0 { padding: 0; margin: 0; width: auto; }
+
+/* Tabel Tahapan SPMI: bar dengan persen di dalam */
+
+/* Warna M1 sampai M6 sama dengan Analisis mutu dan bar Status SPMI: biru muda ke tua */
+
+/* Tabel Tahapan SPMI tinggal tiga kolom: tahap, sedang di tahap ini, tombol */
+
+/* Tahapan SPMI di Ringkasan: daftar angka, bukan bar progres */
+
+/* Sorotan tahap terpadat di kartu Progres satdik */
+.bpmp-lead-d .sd-btn-quiet.sd-btn-sm { vertical-align: baseline; margin-left: 2px; }
+
+.bpmp-lead-d .bpmp-peak-l { display: block; margin-top: 4px; }
+
+/* Sel tabel progres: jumlah di atas, persen kecil di bawah */
+.bpmp-prog-table td .bpmp-num small, .bpmp-prog-table td .bpmp-num-0 small { display: block; font-size: var(--sd-text-helper-size); line-height: var(--sd-text-helper-line); font-weight: 400; color: var(--sd-gray-70); }
+.bpmp-prog-table td .bpmp-num-0 small { color: var(--sd-gray-50); }
+/* Ponsel: tabel progres dirapatkan dan kolom Total disembunyikan agar empat status muat tanpa menggulir */
+@media (max-width: 600px) {
+  .bpmp-ov-card .bpmp-prog-table th, .bpmp-ov-card .bpmp-prog-table td { padding: 8px 4px; }
+  .bpmp-ov-card .bpmp-prog-table th { font-size: var(--sd-text-helper-size); letter-spacing: 0; }
+  .bpmp-ov-card .bpmp-prog-table th:last-child, .bpmp-ov-card .bpmp-prog-table td:last-child { display: none; }
+  .bpmp-ov-card .bpmp-prog-table td:first-child { min-width: 72px; }
+}
+@media (max-width: 600px) {
+  .bpmp-ov-card .bpmp-table.bpmp-prog-table { min-width: 0; width: 100%; }
+  .bpmp-ov-card .bpmp-prog-table th { white-space: normal; }
+}
+
+/* Tabel progres: jumlah dan persen sebaris */
+.bpmp-prog-table td .bpmp-num small, .bpmp-prog-table td .bpmp-num-0 small { display: inline; margin-left: 6px; }
+@media (max-width: 600px) { .bpmp-ov-card .bpmp-prog-table td .bpmp-num small, .bpmp-ov-card .bpmp-prog-table td .bpmp-num-0 small { display: block; margin-left: 0; } }
+/* Halaman topik (Opsi 2): tab diganti menu samping, tersisa tombol tren di kanan */
+.bpmp-tabs.is-topic { justify-content: flex-end; }
+/* Detail satdik: jejak halaman + nama satdik + konteks butuh ruang lebih agar kartu ringkasan tidak menimpa judul */
+.bpmp-content .page-title-banner.has-breadcrumb:has(+ .is-hang) .page-title-inner { padding-bottom: 112px; }
+/* Layar sempit: menu samping jadi satu baris yang bisa digeser agar konten tidak terdorong ke bawah */
+@media (max-width: 799px) {
+  .bpmp-side-nav .sd-vnav-list > li > .sd-vnav-row[aria-expanded] { display: none; }
+  .bpmp-side-nav .sd-vnav-list > li > .sd-vnav-sub { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px; overflow-x: auto; padding: 8px 12px; margin: 0; list-style: none; }
+  .bpmp-side-nav .sd-vnav-list > li > .sd-vnav-sub[hidden] { display: flex; }
+  .bpmp-side-nav .sd-vnav-sub .sd-vnav-row { white-space: nowrap; width: auto; padding-inline: 12px; }
+  .bpmp-side-nav .sd-vnav-extra { display: flex; flex-direction: row; flex-wrap: nowrap; padding: 0 12px 8px; }
+  .bpmp-side-nav .sd-vnav-extra .sd-vnav-row { width: auto; white-space: nowrap; }
+}
+.bpmp-hero-upd { align-self: center; color: var(--sd-white); font-size: var(--sd-text-helper-size); margin-left: 4px; }
