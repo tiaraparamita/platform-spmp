@@ -1409,9 +1409,9 @@
       if (n) any = true;
       rows.push([
         '<b>' + esc(a) + ' ke ' + esc(b) + '</b><span class="bpmp-sub">' + (n ? n + ' satdik punya refleksi di kedua tahun' : 'Belum ada satdik dengan refleksi di kedua tahun') + '</span>',
-        n ? barCell(up, n, 'Satdik naik kategori, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
-        n ? barCell(same, n, 'Satdik tetap di kategori yang sama, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
-        n ? barCell(down, n, 'Satdik turun kategori, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? shareCell(up, n, 'Satdik naik kategori, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? shareCell(same, n, 'Satdik tetap di kategori yang sama, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
+        n ? shareCell(down, n, 'Satdik turun kategori, ' + a + ' ke ' + b, 'satdik') : '<span class="bpmp-sub">Belum ada data</span>',
         n ? '<b>' + (dSum / n >= 0 ? '+' : '') + nf(Math.round(dSum / n * 10) / 10) + '</b><span class="bpmp-sub">poin skor</span>' : '<span class="bpmp-sub">Belum ada data</span>'
       ]);
     }
@@ -1486,7 +1486,7 @@
 
   function dimTable(cur, ys) {
     var rows = DIMS.slice().sort(function (a, b) { return cur.dim[b] - cur.dim[a]; }).map(function (d) {
-      return ['<b>' + esc(d) + '</b>', barCell(cur.dim[d], cur.started, 'Satdik yang memilih indikator di ' + d)].concat(yearCells(function (y) { return P(ys[y].dim[d], ys[y].started); }));
+      return ['<b>' + esc(d) + '</b>', shareCell(cur.dim[d], cur.started, 'Satdik yang memilih indikator di ' + d)].concat(yearCells(function (y) { return P(ys[y].dim[d], ys[y].started); }));
     });
     return sdTable({ caption: 'Dimensi mutu yang dipilih satdik, ' + S.year, columns: [{ label: 'Dimensi' }, { label: 'Satdik yang memilih, ' + S.year }].concat(yearCols(YEAR_HELP)), rows: rows, className: 'bpmp-table' });
   }
@@ -1497,7 +1497,7 @@
       var cells = [
         '<b>' + esc(m.name) + '</b>' + (i === 0 ? ' ' + sdBadge('Terbanyak', 'blue') : '') + '<span class="bpmp-sub">' + (m.free ? 'Tulis sendiri' : esc(m.code)) + '</span>',
         esc(m.dim),
-        barCell(m.n, cur.started, 'Satdik yang memilih ' + m.name, 'satdik'),
+        shareCell(m.n, cur.started, 'Satdik yang memilih ' + m.name, 'satdik'),
         '<span class="bpmp-num">' + nf(share) + '%</span>'
       ].concat(yearCells(function (y) { var t = ys[y].ind[m.id]; return t ? P(t.n, ys[y].started) : '0%'; })).concat([sdBtn('Cek satdik ' + m.name, { variant: 'quiet', size: 'sm', icon: 'chevron-right', onclick: "B.go('daftar',{indF:'" + m.id + "',inact:false,listTab:'progres'})", attrs: 'title="Cek satdik"' })]);
       return i === 0 ? { cells: cells, selected: true } : cells;
@@ -1523,7 +1523,7 @@
       return [
         '<b>' + esc(x.p.name) + '</b><span class="bpmp-sub">' + esc(x.p.code) + ', ' + esc(x.p.dim) + '</span><span class="bpmp-sub">' + esc(x.p.src === 'Sumber lainnya' ? 'Sumber lainnya: ' + x.p.origin : x.p.src) + '</span>',
         capCell,
-        x.p.cat ? barCell(x.kN, nn, 'Satdik berkategori Kurang untuk ' + x.p.name, 'satdik') : '<span class="bpmp-sub">Tidak berkategori</span>',
+        x.p.cat ? shareCell(x.kN, nn, 'Satdik berkategori Kurang untuk ' + x.p.name, 'satdik') : '<span class="bpmp-sub">Tidak berkategori</span>',
         shareCell(x.n, cur.started, 'Satdik yang memilih ' + x.p.name, 'satdik'),
         !x.p.cat ? '<span class="bpmp-sub">Tidak berlaku</span>' : x.gap ? sdBtn(x.gap + ' satdik', { variant: 'secondary', size: 'sm', onclick: "B.go('daftar',{gap:'" + x.p.id + "',inact:false,listTab:'progres'})", attrs: 'aria-label="Cek ' + x.gap + ' satdik Kurang yang tidak memilih ' + esc(x.p.name) + '"' }) : '<span class="bpmp-sub">0 satdik</span>',
         before == null ? '<span class="bpmp-sub">Tahun pertama data</span>' : before + ' menjadi ' + P(x.n, cur.started)
