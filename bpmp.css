@@ -2155,7 +2155,7 @@ button.bpmp-pitem.is-on .sd-icon {
   margin-right: 8px;
   border-radius: 50%;
   background: var(--sd-blue-60);
-  color: var(--sd-white, #fff);
+  color: var(--sd-white);
   font-style: normal;
   font-size: var(--sd-text-helper-size);
   font-weight: 600;
@@ -2408,7 +2408,7 @@ body.bpmp-lock {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(0, 0, 0, 0.4);
+  background: color-mix(in srgb, var(--sd-black) 40%, transparent);
 }
 .bpmp-drawer {
   position: fixed;
@@ -2419,7 +2419,7 @@ body.bpmp-lock {
   display: flex;
   flex-direction: column;
   width: min(560px, 100vw);
-  background: var(--sd-white, #fff);
+  background: var(--sd-white);
   box-shadow: var(--sd-elevation-06);
 }
 .bpmp-drawer-head {
@@ -2529,7 +2529,7 @@ body.bpmp-lock {
 .bpmp-prog-top .bpmp-swatch.st8,
 .bpmp-drawer-legend .bpmp-swatch.st8 {
   background: var(--sd-green-60);
-  color: var(--sd-white, #fff);
+  color: var(--sd-white);
 }
 /* Abu terang di atas putih kontrasnya rendah: beri garis tepi tipis */
 .bpmp-jrow-bar .bpmp-seg.st0 {
@@ -2704,7 +2704,7 @@ body.bpmp-lock {
 .bpmp-act-desc { margin: 14px 0 12px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-60); }
 .bpmp-act-row { display: flex; align-items: center; gap: 28px; }
 .bpmp-donut { flex: none; width: 152px; height: 152px; }
-.bpmp-pie-t { font-size: 12px; }
+.bpmp-pie-t { font-size: var(--sd-text-helper-size); }
 .bpmp-act-legend { display: flex; flex-direction: column; gap: 12px; flex: 1; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .bpmp-act-legend li {
   display: grid;
@@ -2746,15 +2746,15 @@ body.bpmp-lock {
 .bpmp-trend-title { margin: 0 0 4px; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); font-weight: 600; color: var(--sd-gray-90); }
 .bpmp-trend-svg { display: block; width: 100%; height: auto; }
 .bpmp-tr-grid { stroke: var(--sd-gray-20); stroke-width: 1; }
-.bpmp-tr-ax { font-size: 11px; fill: var(--sd-gray-60); }
+.bpmp-tr-ax { fill: var(--sd-gray-60); }
 .bpmp-tr-line { fill: none; stroke: var(--sd-blue-60); stroke-width: 2; stroke-linejoin: round; }
 .bpmp-tr-dot { fill: var(--sd-white); stroke: var(--sd-blue-60); stroke-width: 2; }
 .bpmp-tr-dot.is-cur { fill: var(--sd-blue-60); stroke: var(--sd-white); stroke-width: 2; }
-.bpmp-tr-val { font-size: 12px; font-weight: 600; fill: var(--sd-gray-70); text-anchor: middle; }
+.bpmp-tr-val { font-weight: 600; fill: var(--sd-gray-70); text-anchor: middle; }
 .bpmp-tr-val.is-cur { fill: var(--sd-gray-90); }
-.bpmp-tr-x { font-size: 12px; fill: var(--sd-gray-60); }
+.bpmp-tr-x { fill: var(--sd-gray-60); }
 .bpmp-tr-x.is-cur { fill: var(--sd-gray-90); font-weight: 600; }
-.bpmp-tr-none { font-size: 12px; fill: var(--sd-gray-60); }
+.bpmp-tr-none { fill: var(--sd-gray-60); }
 
 /* Refleksi mutu 8 kolom: skor dan kategori di kiri, tren di kanan dipisah garis */
 .bpmp-refl-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; align-items: stretch; margin-top: 12px; }
@@ -2768,7 +2768,7 @@ body.bpmp-lock {
 .bpmp-ov-card .bpmp-statrow { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; }
 .bpmp-ov-card .bpmp-statrow p { flex-direction: column; align-items: flex-start; gap: 0; }
 .bpmp-ov-card .bpmp-statrow b { white-space: nowrap; }
-.bpmp-tr-ax, .bpmp-tr-val, .bpmp-tr-x, .bpmp-tr-none { font-size: 13px; }
+.bpmp-tr-ax, .bpmp-tr-val, .bpmp-tr-x, .bpmp-tr-none { font-size: var(--sd-text-bodysmall-size); }
 .bpmp-refl-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 
 /* Refleksi mutu 7 kolom: tren (kiri) dan rincian tahun terpilih (kanan) sebagai satu rangkaian */
@@ -4029,3 +4029,44 @@ body.bpmp-lock {
 
 /* Perlu perhatian: baris "Terbanyak di ..." di bawah temuan menjawab di mana masalahnya */
 .bpmp-attn-rt .bpmp-attn-where { display: block; margin-top: 2px; color: var(--sd-gray-70); font-weight: 600; }
+
+/* Daftar satdik: unduhan di kanan baris pencarian, chip saringan di baris sendiri */
+.bpmp-tools-end { margin-left: auto; }
+.bpmp-list-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 16px; }
+.bpmp-list-chips-l, .bpmp-chips-l { font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); color: var(--sd-gray-70); margin-right: 4px; }
+/* Tabel daftar lebih rapat agar tombol "Cek detail" tidak terpotong */
+.bpmp-list-table th, .bpmp-list-table td { padding-left: 12px; padding-right: 12px; }
+.bpmp-list-table .bpmp-barcell { min-width: 120px; }
+
+/* Profil mutu: kolom "Memilih, tahun lalu" tidak patah per kata */
+.bpmp-chips-l { margin-right: 4px; }
+.bpmp-gap-table td:last-child, .bpmp-gap-table td:last-child * { white-space: nowrap; }
+.bpmp-chips:has(> .bpmp-chips-l) { align-items: center; }
+.bpmp-note-h { margin: 0 0 4px; font-weight: 600; color: var(--sd-gray-90); }
+.bpmp-note-list { margin: 0; padding-left: 20px; }
+.bpmp-note-list li { margin-bottom: 4px; }
+.bpmp-sub-year { margin-top: 0; }
+
+/* Saklar tren di header kartu: tidak mengecil dan tidak patah baris */
+.bpmp-panel-head .sd-switch { flex: none; white-space: nowrap; }
+
+/* Progres & tahapan SPMI: kalimat temuan, angka yang bisa diklik */
+.bpmp-stat-lead { margin: 0 0 16px; font-size: var(--sd-text-headingsmall-size); line-height: var(--sd-text-headingsmall-line); color: var(--sd-gray-90); }
+.bpmp-stat-lead b { font-weight: 600; }
+.bpmp-status-table .sd-btn.bpmp-numlink { min-height: 0; height: auto; padding: 0; justify-content: flex-start; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Kesenjangan dan target: baris pembanding capaian ("Sebelumnya", "Target") tidak terpecah di tengah angka */
+.bpmp-gap-table td:nth-child(2) .bpmp-sub { white-space: nowrap; }
+.bpmp-gap-table th:nth-child(1), .bpmp-gap-table td:nth-child(1) { min-width: 150px; }
+
+/* Kegiatan: semua tabel di empat kartu memakai lebar kolom pertama yang sama, sehingga kolom bar sejajar antar kartu */
+.bpmp-act-table { table-layout: fixed; width: 100%; }
+.bpmp-act-table th:nth-child(1), .bpmp-act-table td:nth-child(1) { width: 34%; }
+.bpmp-act-table th:nth-child(2), .bpmp-act-table td:nth-child(2) { width: 28%; }
+
+/* Refleksi budaya mutu: nama tahapan tidak terpecah, rentang skor di legenda tampil sebagai keterangan kecil */
+.bpmp-tahap-table th:nth-child(1), .bpmp-tahap-table td:nth-child(1) { min-width: 200px; white-space: nowrap; }
+.bpmp-legend .bpmp-sub { margin-left: 6px; }
+
+/* Daftar satdik: kolom nama punya lebar cukup sehingga nama dan wilayah tidak terpecah per kata */
+.bpmp-list-table th:nth-child(1), .bpmp-list-table td:nth-child(1) { min-width: 165px; }

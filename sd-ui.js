@@ -189,6 +189,14 @@
     return `<div class="sd-progress${inverse ? ' sd-progress-inverse' : ''}${v >= 100 ? ' is-full' : ''}" role="progressbar" aria-label="${e(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><span style="width:${v}%"></span></div>`;
   }
 
+  /**
+   * Tombol baris: tombol tanpa gaya tombol Seragam, isinya markup bebas (daftar pilihan, hasil pencarian).
+   * Gaya dipasang lewat className oleh pemanggil. children sudah berupa HTML aman.
+   */
+  function sdRowBtn({ children = '', className = '', id = '', onclick = '', attrs = '' }) {
+    return `<button type="button"${className ? ` class="${className}"` : ''}${id ? ` id="${e(id)}"` : ''}${attrs ? ' ' + attrs : ''}${onclick ? ` onclick="${onclick}"` : ''}>${children}</button>`;
+  }
+
   /** Chip pilihan (aria-pressed). count opsional ditampilkan di kanan label; leading berupa markup ikon. */
   function sdChip({ label, pressed = false, onclick = '', className = '', attrs = '', ariaLabel = '', leading = '', count = null }) {
     return `<button type="button" class="step1-chip ${className}" ${attrs} aria-pressed="${pressed}"${ariaLabel ? ` aria-label="${e(ariaLabel)}"` : ''} onclick="${onclick}">${leading}${e(label)}${count === null ? '' : `<span class="step1-chip-count">${count}</span>`}</button>`;
@@ -240,5 +248,5 @@
     const chev = btn.querySelector('.sd-vnav-chev'); if (chev) chev.innerHTML = sdIcon(open ? 'expand-less' : 'expand-more');
   }
 
-  Object.assign(window, { sdSwitch, sdVNav, sdVNavToggle, sdStatTile, sdChip, sdNavItem, sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
+  Object.assign(window, { sdRowBtn, sdSwitch, sdVNav, sdVNavToggle, sdStatTile, sdChip, sdNavItem, sdIcon, sdBtn, sdRadioGroup, sdSelect, sdTable, sdBadge, sdBanner, sdTabs, sdTabsKey, sdCheckbox, sdTextField, sdTextArea, sdAccordion, sdProgress });
 })();
