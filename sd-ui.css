@@ -757,16 +757,27 @@
   background: var(--sd-green-30);
 }
 
-/* Tombol di latar gelap (ekstensi): garis dan teks putih */
+/* Tombol di latar gelap (ekstensi Seragam: Button Color=Inverse). Hanya secondary dan quiet.
+   secondary inverse = garis dan teks putih; quiet inverse = teks putih tanpa garis. */
 .sd-btn.sd-btn-inverse {
   background: transparent;
   border-color: var(--sd-white);
   color: var(--sd-white);
 }
+.sd-btn.sd-btn-quiet.sd-btn-inverse { border-color: transparent; }
 .sd-btn.sd-btn-inverse:hover {
-  background: color-mix(in srgb, white 14%, transparent);
+  background: color-mix(in srgb, var(--sd-white) 16%, transparent);
   border-color: var(--sd-white);
   color: var(--sd-white);
+}
+.sd-btn.sd-btn-quiet.sd-btn-inverse:hover { border-color: transparent; }
+.sd-btn.sd-btn-inverse:active { background: color-mix(in srgb, var(--sd-white) 28%, transparent); }
+.sd-btn.sd-btn-inverse:focus-visible { outline: 2px solid var(--sd-white); outline-offset: 2px; }
+.sd-btn.sd-btn-inverse:disabled,
+.sd-btn.sd-btn-inverse[aria-disabled="true"] {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--sd-white) 40%, transparent);
+  color: color-mix(in srgb, var(--sd-white) 60%, transparent);
 }
 
 /* Baris kelompok dalam tabel (mis. per mutu) */

@@ -350,7 +350,7 @@
   function protoVisible() { try { return localStorage.getItem('proto-bar-visible') !== '0'; } catch (e) { return true; } }
   function navbar() {
     return '<header class="platform-navbar"><div class="navbar-identity"><div class="navbar-identity-row"><span class="emblem" aria-hidden="true"><img src="assets/nav/logo-kemendikbud.png" alt=""></span>' +
-      '<span class="navbar-brand-copy"><b>Dasbor SPMP</b><span>' + esc(orgName()) + '</span></span></div></div>' +
+      '<span class="navbar-brand-copy"><b>Sistem Informasi PMP</b><span>' + esc(orgName()) + '</span></span></div></div>' +
       (S.navSide ? '' : mainNav()) + globalSearch() +
       '<details class="navbar-account"><summary aria-label="Menu akun"><span class="avatar">' + (isPusat() ? 'AP' : 'BP') + '</span><img class="navbar-chevron" src="assets/nav/arrow-down.svg" width="24" height="24" alt="" aria-hidden="true"></summary>' +
       '<div class="navbar-dropdown"><b>' + (isPusat() ? 'Akun admin pusat' : 'Akun pemantau BPMP') + '</b><p>' + esc(orgName()) + '</p><span>Peran pemantau, hanya baca</span>' + sdBtn('Istilah', { variant: 'quiet', leadingIcon: 'help', onclick: "B.go('istilah')", className: 'bpmp-menu-link' }) + '<div class="bpmp-proto-toggle">' + sdSelect({ label: 'Peran (prototipe)', id: 'f-role', size: 'sm', options: [{ value: 'bpmp', label: 'BPMP Prov. Jawa Barat' }, { value: 'pusat', label: 'Admin pusat' }], value: S.role, onchange: 'B.setRole(this.value)' }) + '<div class="bpmp-proto-gap"></div>' + sdSwitch({ label: 'Tampilkan kontrol prototipe', id: 'f-proto', checked: protoVisible(), onchange: 'ProtoBar.set(this.checked)' }) + '</div></div></details></header>';
@@ -411,19 +411,22 @@
   /* Area aplikasi. Setiap area punya anak menu; saringan wilayah/jenjang/tahun hanya milik area Pemantauan.
      Area lain (Pengguna & akses, Konsol) ditambahkan di sini kelak, dengan pengecekan peran lewat `roles`, dan baru tampil kalau ada isinya. */
   var AREAS = [
-    { key: 'pemantauan', label: 'Pemantauan', icon: 'dashboard', roles: ['bpmp', 'pusat'] }
+    { key: 'pemantauan', label: 'Pemantauan', icon: 'dashboard', roles: ['bpmp', 'pusat'] },
+    { key: 'akses', label: 'Akses pengguna', icon: 'group', roles: ['bpmp', 'pusat'], view: 'akses' },
+    { key: 'peran', label: 'Peran dan hak akses', icon: 'security', roles: ['bpmp', 'pusat'], view: 'peran' }
   ];
   function navActive() {
     if (S.view === 'ringkasan') return 'ringkasan';
     if (S.view === 'analisis') return 'topik-' + (ANALISIS[S.tab] ? S.tab : 'status');
     if (S.view === 'daftar' || S.view === 'detail') return 'daftar';
     if (S.view === 'istilah') return 'istilah';
+    if (S.view === 'akses' || S.view === 'peran') return S.view;
     return '';
   }
   function sideNav() {
     var role = isPusat() ? 'pusat' : 'bpmp';
     var items = AREAS.filter(function (a) { return a.roles.indexOf(role) >= 0; }).map(function (a) {
-      if (a.key !== 'pemantauan') return null;
+      if (a.view) return { key: a.key, label: a.label, icon: a.icon, onclick: "B.go('" + a.view + "')" };
       var kids = [{ key: 'ringkasan', label: 'Ringkasan', onclick: "B.go('ringkasan')" }].concat(['status', 'profil', 'kegiatan', 'matang'].map(function (k) { return { key: 'topik-' + k, label: ANALISIS[k], onclick: "B.go('analisis',{tab:'" + k + "'})" }; })).concat([{ key: 'daftar', label: 'Daftar satdik', onclick: "B.go('daftar')" }]);
       return { key: a.key, label: a.label, icon: a.icon, children: kids };
     }).filter(Boolean);
@@ -449,18 +452,19 @@
   }
   /* Opsi 2: bilah filter tersembunyi sampai pengguna menekan tombol ini */
   function fbarToggle() {
-    return sdBtn('Cek wilayah lain', { variant: 'quiet', size: 'sm', trailingIcon: S.fbarOpen ? 'expand-less' : 'expand-more', onclick: 'B.toggleFbar()', id: 'bpmp-fbar-toggle', className: 'bpmp-hero-fbtn', attrs: 'aria-expanded="' + (S.fbarOpen ? 'true' : 'false') + '" aria-controls="bpmp-filters"' });
+    return sdBtn('Cek wilayah lain', { variant: 'secondary', trailingIcon: S.fbarOpen ? 'expand-less' : 'expand-more', onclick: 'B.toggleFbar()', id: 'bpmp-fbar-toggle', className: 'sd-btn-inverse bpmp-hero-fbtn', attrs: 'aria-expanded="' + (S.fbarOpen ? 'true' : 'false') + '" aria-controls="bpmp-filters"' });
   }
   /* Opsi 2: saklar tren ada di header kartu pertama yang berubah; keadaannya berlaku untuk semua kartu di halaman itu */
   function trendSw() { return S.navSide ? sdSwitch({ label: 'Bandingkan tiga tahun', checked: S.trend, onchange: 'B.toggleTrend()', id: 'f-trend' }) : ''; }
-  function titleBanner(title, desc, context, crumbs, noWil) {
+  function titleBanner(title, desc, context, crumbs, noWil, actions) {
     var hubPage = S.navSide && (S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar');
     var pills = hubPage ? (noWil ? [] : [wilLabel()]).concat([S.jenjang === 'all' ? 'Semua jenjang' : 'Jenjang ' + S.jenjang, 'Tahun ajaran ' + yLabel(S.year)]) : [];
-    var upd = hubPage ? '<span class="bpmp-hero-upd">Data diperbarui ' + DATA_UPDATED + '</span>' : '';
-    var art = hubPage ? '<span class="bpmp-hero-art" aria-hidden="true"><img src="assets/illustrations/' + ({ ringkasan: 'img-presentation-data-chart', analisis: 'img-magnifying-glass-identify', daftar: 'img-task-checklist' })[S.view] + '.svg" width="120" height="120" alt=""></span>' : '';
-    return '<section class="page-title-banner' + (crumbs ? ' has-breadcrumb' : '') + '" aria-label="Judul halaman"><div class="page-title-inner">' + art + (crumbs || '') +
+    var upd = hubPage ? '<span class="bpmp-hero-upd">Data diperbarui ' + DATA_UPDATED + '</span>' : (S.view === 'akses' ? '<span class="bpmp-hero-upd">Data diperbarui ' + window.BA.updated() + '</span>' : '');
+    var artFile = ({ ringkasan: 'img-presentation-data-chart', analisis: 'img-magnifying-glass-identify', daftar: 'img-task-checklist', akses: 'img-account-ID-card', peran: 'img-padlock-lock-access' })[S.view];
+    var art = (hubPage || S.view === 'akses' || S.view === 'peran') && artFile ? '<span class="bpmp-hero-art" aria-hidden="true"><img src="assets/illustrations/' + artFile + '.svg" width="120" height="120" alt=""></span>' : '';
+    return '<section class="page-title-banner' + (crumbs ? ' has-breadcrumb' : '') + (S.view === 'akses' || S.view === 'peran' ? ' bpmp-hero-min' : '') + '" aria-label="Judul halaman"><div class="page-title-inner">' + (art || upd ? '<div class="bpmp-hero-side">' + art + upd + '</div>' : '') + (crumbs || '') +
       (context ? '<p class="page-title-context">' + esc(context) + '</p>' : '') +
-      '<div class="page-title-row"><h1 id="bpmp-title" tabindex="-1">' + esc(title) + '</h1></div>' + (hubPage ? '<div class="bpmp-hero-pills">' + pills.map(function (t) { return sdBadge(t, 'blue'); }).join('') + '</div><p class="page-title-description bpmp-hero-desc">' + esc(desc) + '</p><div class="bpmp-hero-more">' + fbarToggle() + upd + '</div>' : hasFilters() ? activeChips(noWil) : '') + '</div></section>';
+      '<div class="page-title-row"><h1 id="bpmp-title" tabindex="-1">' + esc(title) + '</h1></div>' + (hubPage ? '<div class="bpmp-hero-pills">' + pills.map(function (t) { return sdBadge(t, 'blue'); }).join('') + '</div><p class="page-title-description bpmp-hero-desc">' + esc(desc) + '</p><div class="bpmp-hero-more">' + fbarToggle() + '</div>' : hasFilters() ? activeChips(noWil) : (S.view === 'akses' || S.view === 'peran') ? '<p class="page-title-description bpmp-hero-desc">' + esc(desc) + '</p>' + (actions ? '<div class="bpmp-hero-actions">' + actions + '</div>' : '') : '') + '</div></section>';
   }
   function opts(list, all) {
     return [{ value: 'all', label: all }].concat(list.map(function (v) { return { value: v, label: v }; }));
@@ -655,6 +659,10 @@
     ATTN_RAW = ATTN_RAW.map(function (a, i) { return { a: a, i: i }; }).sort(function (p, q) { return rank[p.a.tier] - rank[q.a.tier] || q.a.v - p.a.v || p.i - q.i; }).map(function (p) { return p.a; });
     var body = items.length ? '<div class="bpmp-attn">' + items.join('') + '</div>' : '<p class="bpmp-attn-empty">Belum ada satdik yang perlu perhatian khusus. Satdik yang belum memulai, berhenti di tengah siklus, atau belum menyelesaikan siklus akan muncul di sini.</p>';
     return panel('Perlu perhatian', 'Satdik yang sebaiknya didampingi lebih dahulu.', body);
+  }
+  /* Akses pengguna dan Peran dan hak akses: isi halaman datang dari akses.js */
+  function aksesPage(kind) {
+    return titleBanner(kind === 'akses' ? 'Akses pengguna' : 'Peran dan hak akses', kind === 'akses' ? 'Atur siapa yang boleh memakai Platform SPMI, perannya, dan cakupan satuan pendidikan atau wilayahnya.' : 'Cakupan dan hak akses untuk setiap peran.', '', '', true, window.BA.actions(kind)) + window.BA.body(kind);
   }
   function istilah() {
     var rows = [['Satdik', 'Satuan pendidikan, yaitu sekolah yang dipantau.'], ['Prioritas', 'Indikator yang dipilih satdik untuk dibenahi pada satu siklus.'], ['Kurang', 'Kategori capaian terendah sebuah indikator di Rapor Pendidikan.'],
@@ -1669,7 +1677,7 @@
     var gapBanner = S.gap ? sdBanner({ tone: 'info', title: 'Menampilkan satdik yang Kurang tapi tidak memilih ' + (POOL.filter(function (p) { return p.id === S.gap; })[0] || { name: '' }).name, children: '<p>Daftar ini untuk menentukan satdik yang perlu pendampingan, bukan untuk menilai satuan pendidikan.</p>', action: sdBtn('Hapus saringan', { variant: 'secondary', size: 'sm', onclick: 'B.clearGap()' }) }) : '';
     var note = S.listTab === 'peta' ? '<p class="bpmp-note">Angka di tiap kolom adalah jumlah indikator prioritas yang dipilih satdik pada dimensi itu di ' + esc(S.year) + '. Makin pekat warnanya, makin banyak indikatornya.</p>' : '';
     return titleBanner(S.navSide ? 'Daftar Satdik ' + ringkasanWil() : 'Daftar Satdik', 'Cek progres SPMI, budaya mutu, dan profil mutu tiap satdik.', '', '', S.navSide) +
-      '<main class="wrap page-bpmp">' + '<div class="bpmp-tabs">' + tabs + '</div>' + stBanner + indBanner + gapBanner + tools + note + '<div id="bpmp-list" role="tabpanel" aria-labelledby="ltab-' + S.listTab + '">' + listTable() + '</div></main>';
+      '<main class="wrap page-bpmp bpmp-daftar-page">' + '<div class="bpmp-tabs">' + tabs + '</div>' + stBanner + indBanner + gapBanner + tools + note + '<div id="bpmp-list" role="tabpanel" aria-labelledby="ltab-' + S.listTab + '">' + listTable() + '</div></main>';
   }
 
   /* ---------- Detail satdik ---------- */
@@ -1813,6 +1821,8 @@
     if (S.view === 'daftar') return 'daftar-satdik';
     if (S.view === 'detail') return 'satdik/' + encodeURIComponent(S.id || '');
     if (S.view === 'istilah') return 'istilah';
+    if (S.view === 'akses') return 'akses-pengguna';
+    if (S.view === 'peran') return 'peran-hak-akses';
     return 'ringkasan';
   }
   function buildHash() {
@@ -1820,7 +1830,7 @@
     if (S.year !== YEAR0) q.push('tahun=' + encodeURIComponent(S.year));
     if (S.jenjang && S.jenjang !== 'all') q.push('jenjang=' + encodeURIComponent(S.jenjang));
     if (S.kab && S.kab !== 'all') q.push('wilayah=' + encodeURIComponent(S.kab));
-    return '#/' + (S.view === 'istilah' ? '' : 'pemantauan/') + viewPath() + (q.length ? '?' + q.join('&') : '');
+    return '#/' + (S.view === 'istilah' || S.view === 'akses' || S.view === 'peran' ? '' : 'pemantauan/') + viewPath() + (q.length ? '?' + q.join('&') : '');
   }
   function syncUrl() {
     var h = buildHash();
@@ -1836,6 +1846,7 @@
     if (path === 'ringkasan') S.view = 'ringkasan';
     else if (path === 'daftar-satdik') S.view = 'daftar';
     else if (path === 'istilah') S.view = 'istilah';
+    else if (path === 'akses-pengguna' || path === 'peran-hak-akses') { S.view = path === 'akses-pengguna' ? 'akses' : 'peran'; S.navSide = true; }
     else if (path.indexOf('satdik/') === 0) { S.id = decodeURIComponent(path.slice(7)); S.view = 'detail'; S.dtab = S.dtab || 'profil'; }
     else { var k = Object.keys(TOPIC_SLUG).filter(function (x) { return TOPIC_SLUG[x] === path; })[0]; if (k) { S.view = 'analisis'; S.tab = k; } else ok = false; }
     var ty = qs.get('tahun'); S.year = ty && YEARS.indexOf(ty) >= 0 ? ty : YEAR0;
@@ -1847,7 +1858,7 @@
     var active = document.activeElement, activeId = active && active.id, caret = null;
     if (activeId === 'f-q' && active.selectionStart != null) caret = active.selectionStart;
     var noData = isNoData();
-    var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : ringkasan();
+    var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : S.view === 'akses' ? aksesPage('akses') : S.view === 'peran' ? aksesPage('peran') : ringkasan();
     if (S.navSide && hasFilters() && S.fbarOpen) { var cut = html.indexOf('</section><main'); if (cut >= 0) html = html.slice(0, cut + 10) + filterBar() + html.slice(cut + 10); }
     var drawerOn = S.drawer && (S.view === 'ringkasan' || (S.view === 'analisis' && typeof S.drawer === 'string' && S.drawer.indexOf('tahap:') === 0)) && !noData;
     document.getElementById('app').innerHTML = navbar() + '<div class="bpmp-shell">' + sidePanel() + '<div class="bpmp-content">' + ((S.view === 'ringkasan' || S.view === 'analisis' || S.view === 'daftar') && !noData ? (S.navSide ? stickyFilterBar() : ctxBar()) : '') + html + '</div></div>' + (drawerOn ? (typeof S.drawer === 'string' ? (S.drawer.indexOf('tahap:') === 0 ? tahapDrawer(parseInt(S.drawer.slice(6), 10)) : attnDrawer(parseInt(S.drawer.slice(5), 10))) : progDrawer()) : '');
@@ -1855,9 +1866,10 @@
     var busy = S.dataState === 'memuat' && S.view === 'ringkasan'; document.body.classList.toggle('bpmp-data-loading', busy);
     [].forEach.call(document.querySelectorAll('.bpmp-sbar, .bpmp-fbar'), function (el) { if (busy) { el.setAttribute('inert', ''); el.setAttribute('aria-disabled', 'true'); } else { el.removeAttribute('inert'); el.removeAttribute('aria-disabled'); } });
     watchCtxBar(); watchStickyBar(); watchJump(); watchAttnCar();
+    if ((S.view === 'akses' || S.view === 'peran') && window.BA) window.BA.after(S.view);
     syncUrl();
-    var tt = { ringkasan: 'Ringkasan', analisis: ANALISIS[S.tab] || 'Analisis mutu', daftar: 'Daftar satdik', detail: 'Detail satdik', istilah: 'Istilah' }[S.view];
-    document.title = (tt ? tt + ' · ' : '') + 'Pemantauan SPMP';
+    var tt = { ringkasan: 'Ringkasan', analisis: ANALISIS[S.tab] || 'Analisis mutu', daftar: 'Daftar satdik', detail: 'Detail satdik', istilah: 'Istilah', akses: 'Akses pengguna', peran: 'Peran dan hak akses' }[S.view];
+    document.title = (tt ? tt + ' · ' : '') + 'Sistem Informasi PMP';
     if (focusTitle) { var t = document.getElementById('bpmp-title'); if (t) t.focus({ preventScroll: true }); }
     else if (activeId) {
       var el = document.getElementById(activeId);
@@ -2012,7 +2024,8 @@
     downloadList: downloadList,
     downloadAttn: downloadAttn,
     demoId: demoId,
-    view: function () { return S.view === 'detail' ? 'bpmp-detail' : S.view === 'daftar' ? 'bpmp-daftar' : S.navSide && S.dataState ? 'bpmp-' + S.dataState : S.navSide ? 'bpmp-ringkasan-2' : 'bpmp-ringkasan'; },
+    view: function () { return S.view === 'akses' || S.view === 'peran' ? 'bpmp-' + S.view : S.view === 'detail' ? 'bpmp-detail' : S.view === 'daftar' ? 'bpmp-daftar' : S.navSide && S.dataState ? 'bpmp-' + S.dataState : S.navSide ? 'bpmp-ringkasan-2' : 'bpmp-ringkasan'; },
+    rerender: function () { render(false); },
     toggleNav: function () { try { localStorage.setItem('bpmp-nav-collapsed', navCollapsed() ? '0' : '1'); } catch (e) { /* abaikan */ } render(false); var t = document.querySelector('[data-nav-toggle], .sd-vnav-extra .sd-vnav-row'); if (t) t.focus(); },
     jump: function (k) { jumpKey = k; if (spyFn) spyFn(); var el = document.getElementById('ov-' + k); if (el) { var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } },
     dataState: function (v) { S.dataState = v || ''; S.navSide = true; S.view = 'ringkasan'; S.drawer = false; render(true); window.scrollTo(0, 0); },
@@ -2025,6 +2038,8 @@
     if (ty && YEARS.indexOf(ty) >= 0) S.year = ty;
     if (qs.get('tab')) { S.tab = qs.get('tab'); if (!q) S.view = 'analisis'; }
     if (q === 'ringkasan-2') S.navSide = true;
+    if (window.BA) window.BA.onChange = function () { render(false); };
+    if (q === 'akses' || q === 'peran') { S.navSide = true; S.view = q; }
     if (q === 'memuat' || q === 'gagal' || q === 'sebagian') { S.navSide = true; S.dataState = q; }
     if (q === 'ringkasan') S.navSide = false;
     if (q === 'daftar') S.view = 'daftar';
