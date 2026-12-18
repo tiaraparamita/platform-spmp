@@ -54,6 +54,8 @@
   color: var(--sd-text-subdued);
 }
 .bpmp-tile-value {
+  display: flex;
+  align-items: baseline;
   font-size: var(--sd-text-displaysmall-size);
   line-height: var(--sd-text-displaysmall-line);
   font-weight: 600;
@@ -3762,8 +3764,10 @@ body.bpmp-lock {
 @media (max-width: 600px) { .bpmp-ov-card .bpmp-prog-table td .bpmp-num small, .bpmp-ov-card .bpmp-prog-table td .bpmp-num-0 small { display: block; margin-left: 0; } }
 /* Halaman topik (Opsi 2): tab diganti menu samping, tersisa tombol tren di kanan */
 .bpmp-tabs.is-topic { justify-content: flex-end; }
-/* Detail satdik: jejak halaman + nama satdik + konteks butuh ruang lebih agar kartu ringkasan tidak menimpa judul */
-.bpmp-content .page-title-banner.has-breadcrumb:has(+ .is-hang) .page-title-inner { padding-bottom: 112px; }
+/* Detail satdik: jejak halaman, nama, lalu keterangan NPSN; kartu ringkasan berada di bawah banner, tidak menimpanya */
+.bpmp-content .page-title-banner.has-breadcrumb:has(+ .is-hang) .page-title-inner { padding-bottom: 32px; }
+.bpmp-content .page-title-banner.has-breadcrumb + .wrap.page-bpmp.is-hang { margin-top: -8px; }
+.bpmp-content .page-title-banner.has-breadcrumb .page-title-description { margin: 8px 0 0; font-size: var(--sd-text-bodysmall-size); line-height: var(--sd-text-bodysmall-line); }
 /* Layar sempit: menu samping jadi satu baris yang bisa digeser agar konten tidak terdorong ke bawah */
 @media (max-width: 799px) {
   .bpmp-side-nav .sd-vnav-list > li > .sd-vnav-row[aria-expanded] { display: none; }
@@ -4195,3 +4199,26 @@ body.ak-modal-open { overflow: hidden; }
 .bpmp-hero-side .bpmp-hero-art { position: static; transform: none; }
 .bpmp-hero-side .bpmp-hero-upd { text-align: right; white-space: nowrap; }
 @media (max-width: 899px) { .bpmp-hero-side { position: static; transform: none; align-items: flex-start; margin-bottom: 8px; } }
+
+/* Kartu ringkasan dengan ikon: ikon di kiri, teks di kanan */
+.bpmp-tile.has-icon {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: start;
+}
+.bpmp-tile.has-icon > :not(.bpmp-tile-icon) { grid-column: 2; }
+.bpmp-tile-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--sd-blue-5);
+  color: var(--sd-blue-70);
+}
+.bpmp-tile-icon .sd-icon { width: 24px; height: 24px; fill: currentColor; }

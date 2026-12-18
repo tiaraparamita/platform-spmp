@@ -186,6 +186,7 @@
       q.delete('kepsek'); window.history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q.toString() : ''));
       if (k === 'awal') window.demoEmptyCycle();
       else if (k === 'tinjau') window.demoPrincipalReview();
+      else if (k === 'akses' && typeof window.demoKelolaAkses === 'function') window.demoKelolaAkses();
       else if (k === 'ajuan-menunggu') window.demoApprovalPendingTeam();
       else if (k === 'ajuan-dikembalikan') window.demoApprovalReturned();
       else if (/^draf-[1-6]$/.test(k)) window.demoPrincipalDraftCycle(Number(k.slice(-1)));

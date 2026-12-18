@@ -25,7 +25,7 @@
     ['Sistem Informasi PMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
     ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
     ['Alur pengajuan rencana (sisi satdik)', [['ajuan-menunggu', 'Satdik: rencana menunggu persetujuan Kepala sekolah'], ['ajuan-dikembalikan', 'Satdik: rencana dikembalikan Kepala sekolah']], true],
-    ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
+    ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-akses', 'Kepala sekolah: kelola akses'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
     ['Siklus SPMI dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
@@ -47,6 +47,7 @@
         if (data.status === 'Perlu revisi' && data.principalReturn) return 'ajuan-dikembalikan';
       }
       if (window.__principalMode && typeof page !== 'undefined' && typeof data !== 'undefined') {
+        if (page === 'access-management') return 'kepsek-akses';
         if (page === 'cycle-empty') return 'kepsek-awal';
         if (page === 'review') return 'kepsek-tinjau';
         if (page === 'home' && typeof cycleStage === 'function') {
@@ -329,7 +330,8 @@
   function goKepsek(v) {
     var target = VER === 'bpmp' || VER === 'rapor' || VER === 'awal' ? '20-nov' : VER;
     if (target === VER && typeof window.demoPrincipalDraftCycle === 'function') {
-      if (v === 'kepsek-awal') window.demoEmptyCycle();
+      if (v === 'kepsek-akses') window.demoKelolaAkses();
+      else if (v === 'kepsek-awal') window.demoEmptyCycle();
       else if (v === 'kepsek-tinjau') window.demoPrincipalReview();
       else window.demoPrincipalDraftCycle(Number(v.slice(-1)));
       sync();
