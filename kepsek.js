@@ -59,7 +59,10 @@
     return '<section class="pv-cycle-section" aria-labelledby="pv-cycle-heading"><div class="pv-cycle-heading"><div><h2 id="pv-cycle-heading">Siklus Sekolah</h2><p>Satu perjalanan perbaikan untuk setiap tahun ajaran.</p></div></div><div class="pv-cycle-table-wrap">' +
       sdTable({ caption: 'Siklus sekolah', className: 'pv-cycle-table', columns: columns, rows: [cells] }) + '</div></section>';
   }
-  window.principalDashboard = function () { return principalCycleList() + (typeof activityLogSection === 'function' ? activityLogSection() : ''); };
+  window.principalDashboard = function () {
+    /* Siklus belum dimulai: tampilan awal yang sama dengan satdik. */
+    if (data.status === 'Draf' && !(data.priorities || []).length && !(data.activities || []).length && !history.length) return sixMIntroduction('start()');
+    return principalCycleList() + (typeof activityLogSection === 'function' ? activityLogSection() : ''); };
 
   window.principalContinueCycle = function () {
     var cur = typeof cycleStage === 'function' ? cycleStage(data).step : 0;
@@ -71,16 +74,7 @@
   };
 
   /* ---------- Siklus belum dimulai ---------- */
-  window.principalEmptyCycleView = function () {
-    var year = text(cycleYear());
-    var art = ['img-expectation-score-arrow-target.svg', 'img-magnifying-glass-identify.svg', 'img-document-pencil-fill.svg', 'img-task-checklist.svg', 'img-presentation-data-chart.svg', 'img-circulation-progress-chart-data-document.svg'];
-    var steps = [['Menetapkan', 'Pilih prioritas perbaikan sekolah'], ['Memetakan', 'Kenali akar masalahnya'], ['Merencanakan', 'Susun kegiatan dan anggaran'], ['Melaksanakan', 'Jalankan kegiatan yang direncanakan'], ['Mengevaluasi', 'Nilai efektivitas kegiatan sekolah'], ['Mengendalikan', 'Tentukan perbaikan dan tindak lanjut']];
-    return '<section class="sx-intro" aria-labelledby="sx-intro-title"><div class="sx-panel"><h2 id="sx-intro-title">Kenali Langkah Perbaikan Sekolah</h2><p class="sx-lede">Enam langkah mengubah data menjadi perbaikan yang berangkat dari kebutuhan murid, selama satu tahun ajaran.</p><ol class="sx-track">' +
-      steps.map(function (st, i) { return '<li><div class="sx-node"><img class="sx-art" src="assets/illustrations/' + art[i] + '" width="60" height="60" alt="" aria-hidden="true"><b>' + (i + 1) + '</b></div><h3>' + st[0] + '</h3><p>' + st[1] + '</p></li>'; }).join('') +
-      '</ol><div class="sx-loop" aria-hidden="true"><span>Hasil evaluasi menjadi bekal siklus berikutnya</span></div><p class="sr-only">Hasil evaluasi menjadi bekal siklus berikutnya.</p></div>' +
-      '<div class="sx-start"><div><div class="sx-start-title"><h2>Siklus ' + year + '</h2><span class="sd-badge sd-badge-gray">Belum dimulai</span></div><p>Mulai dengan memilih 2–3 prioritas yang paling dibutuhkan murid.</p></div>' +
-      '<div class="sx-actions">' + sdBtn('Pelajari Selengkapnya', { variant: 'secondary', size: 'lg', onclick: "go('help')" }) + sdBtn('Mulai Siklus ' + year, { variant: 'ultimate', size: 'lg', trailingIcon: 'arrow-right', onclick: 'principalStartEmptyCycle()' }) + '</div></div></section>';
-  };
+  window.principalEmptyCycleView = function () { return sixMIntroduction('principalStartEmptyCycle()'); };
   window.principalStartEmptyCycle = function () { simulate('empty'); start(); };
   window.demoEmptyCycle = function () {
     window.setPrincipalMode(true);

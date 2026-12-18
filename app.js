@@ -61,7 +61,7 @@ const REFLECTION_LABELS=['Belum berkembang','Mulai berkembang','Berkembang','Ber
 const MATURITY_BANDS=[['Belum berkembang',6],['Mulai berkembang',12],['Berkembang',18],['Berkembang optimal',24],['Membudaya dan berkelanjutan',30]],MATURITY_MIN=6,MATURITY_MAX=30;
 let reflectionYear='',reflectionStep=0,reflectionTried=false;
 let reflections;try{reflections=JSON.parse(localStorage.getItem('spmp-self-reflections-v2'))||{}}catch{reflections={}}
-function completedReflectionCycles(){const all=[data,...history,sampleArchive()].filter(r=>r.status==='Selesai');return all.filter((r,i)=>all.findIndex(x=>x.year===r.year)===i).sort((a,b)=>b.year.localeCompare(a.year))}
+function completedReflectionCycles(){const all=[data,...history].filter(r=>r.status==='Selesai');return all.filter((r,i)=>all.findIndex(x=>x.year===r.year)===i).sort((a,b)=>b.year.localeCompare(a.year))}
 function reflectionSave(){localStorage.setItem('spmp-self-reflections-v2',JSON.stringify(reflections))}
 function selectReflectionCycle(year){reflectionTried=false;if(!completedReflectionCycles().some(r=>r.year===year))return;reflectionYear=year;reflections[year]??={scores:{},notes:{},completed:false};const r=reflections[year];reflectionStep=r.completed?6:reflectionRubrics.findIndex((_,i)=>r.scores[i]===undefined);if(reflectionStep<0)reflectionStep=6;render()}
 function reflectionChoose(score){if(!completedReflectionCycles().some(r=>r.year===reflectionYear)||reflectionStep>5)return;const r=reflections[reflectionYear];if(r.completed)return;r.scores[reflectionStep]=score;r.completed=false;reflectionSave();const kb=document.activeElement?.matches?.('.sd-radio input');render();if(kb)document.querySelector('.sd-radio input:checked')?.focus()}
