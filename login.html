@@ -42,6 +42,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .lg-dlg-body{padding:8px 24px 24px;overflow:auto;max-height:calc(100vh - 140px)}
 .lg-dlg-body section{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--sd-gray-10,#d8d8d8) 55%,#fff)}
 .lg-dlg-body section:last-child{border-bottom:0}
+.lg-dlg-body .lg-note p{margin:0;padding:12px 16px;border-radius:8px;background:var(--sd-blue-5,#eef4ff);color:var(--sd-gray-90,#2f3031)}
 .lg-dlg-body h3{margin:0 0 4px;font-size:var(--sd-text-body-size,16px);line-height:22px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lg-dlg-body h3 .lg-role{margin-left:0}
 .lg-dlg-body p{margin:0 0 8px;font-size:var(--sd-text-bodysmall-size,14px);line-height:20px;color:var(--sd-gray-60,#65686c)}
@@ -70,6 +71,17 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 <dialog class="lg-dlg" id="lg-dlg" aria-labelledby="lg-dlg-title">
   <div class="lg-dlg-head"><h2 id="lg-dlg-title">Panduan Akun Demonstrasi</h2><button type="button" class="lg-close" id="lg-close">Tutup</button></div>
   <div class="lg-dlg-body">
+    <section class="lg-note"><p>Pilih alur yang ingin Anda tinjau lewat akun di halaman masuk. Prototipe ini memakai data simulasi, beberapa fitur belum berfungsi sepenuhnya, dan tampilan serta alurnya masih bisa berubah.</p></section>
+    <section><h3>Alur yang Dapat Ditinjau</h3><ul>
+      <li><strong>Guru dan TPMSP</strong> membahas kondisi sekolah dan menyusun rencana perbaikan dalam sesi bersama (akun Satuan Pendidikan).</li>
+      <li><strong>Kepala Sekolah</strong> memulai siklus SPMI, meninjau dan menyetujui rencana, serta memantau pelaksanaannya.</li>
+      <li><strong>Dinas Pendidikan</strong> memantau kemajuan setiap satuan pendidikan di wilayah kewenangannya (akun Pengawas).</li>
+      <li><strong>Admin Pusat</strong> mengelola data dan hak akses pengguna.</li></ul></section>
+    <section><h3>Persetujuan Rencana oleh Kepala Sekolah</h3><ul>
+      <li>Jika Anda membuat rencana dengan akun Satuan Pendidikan (Guru atau TPMSP), status rencana berubah menjadi “Menunggu persetujuan”.</li>
+      <li>Untuk menyetujui rencana, beralihlah ke akun Kepala Sekolah. Buka rencana yang diajukan, lalu tinjau dan setujui.</li>
+      <li>Setelah rencana disetujui, Anda dapat melanjutkan siklus dengan akun Kepala Sekolah atau kembali ke akun Satuan Pendidikan. Tombol Lanjutkan di tabel Siklus Sekolah membawa Anda ke langkah yang sedang berjalan.</li>
+      <li>Untuk berpindah akun, keluar lewat halaman masuk dan pilih akun lain. Data isian tetap tersimpan di peramban ini.</li></ul></section>
     <section><h3>Satuan Pendidikan <span class="lg-role">Sri Rahayu</span></h3><p>Tim mutu sekolah yang menjalankan Siklus SPMI.</p><ul>
       <li>Menjalankan enam langkah: Menetapkan, Memetakan, Merencanakan, Melaksanakan, Mengevaluasi, dan Mengendalikan.</li>
       <li>Mengajukan rencana ke Kepala sekolah setelah Langkah 3. Selama ditinjau, Langkah 1–3 terkunci.</li>
@@ -79,8 +91,9 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
       <li>Meninjau rencana yang diajukan, termasuk RKT dan RKAS.</li>
       <li>Menyetujui rencana, atau mengembalikannya dengan catatan perbaikan.</li>
       <li>Menyimpan draf tinjauan sebelum memutuskan.</li>
-      <li>Tidak punya akses ke dasbor pemantauan maupun akses pengguna.</li></ul></section>
-    <section><h3>Pengawas <span class="lg-role">Dewi Anggraini</span></h3><p>Memantau satuan pendidikan di wilayah BPMP Provinsi Jawa Barat. Hanya baca.</p><ul>
+      <li>Mengelola akses guru dan pembina sekolah lewat menu Kelola Akses di menu akun.</li>
+      <li>Tidak punya akses ke dasbor pemantauan.</li></ul></section>
+    <section><h3>Pengawas <span class="lg-role">Dewi Anggraini</span></h3><p>Mewakili Dinas Pendidikan. Memantau satuan pendidikan di wilayah BPMP Provinsi Jawa Barat. Hanya baca.</p><ul>
       <li>Memantau ringkasan, progres, profil mutu, kegiatan, dan refleksi budaya mutu.</li>
       <li>Mencari dan membuka daftar serta detail satuan pendidikan di wilayahnya.</li>
       <li>Tidak punya menu Akses pengguna dan Peran dan hak akses.</li></ul></section>
@@ -95,6 +108,11 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
       <li>Tidak bisa dibatalkan, jadi Anda akan diminta konfirmasi lebih dulu.</li>
       <li>Akun dan tampilan yang sedang dipakai tetap, jadi Anda tidak perlu masuk lagi.</li>
       <li>Tidak tersedia di dasbor pemantauan karena tidak ada isian untuk dihapus.</li></ul></section>
+    <section><h3>Masukan yang Kami Harapkan</h3><p>Kami mengundang Anda menyoroti bagian yang perlu disesuaikan. Jika ada kendala, mohon sertakan contoh dari lapangan.</p><ul>
+      <li>Tahapan atau istilah mana yang perlu disesuaikan dengan pedoman SPMI?</li>
+      <li>Apakah tugas dan hak akses setiap pengguna sudah sesuai dengan kewenangannya?</li>
+      <li>Informasi apa yang masih dibutuhkan untuk mengambil keputusan?</li>
+      <li>Dalam situasi apa alur yang diusulkan sulit diterapkan di sekolah?</li></ul></section>
   </div>
 </dialog>
 <script>
