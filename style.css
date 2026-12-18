@@ -13417,3 +13417,89 @@ body:has(.sx-next) .page-title-banner .page-title-inner {
 .navbar-account-menu .nam-proto{margin-top:8px;padding:12px;border-top:1px solid var(--sd-gray-10)}
 .diagnosis-overview-banner > h2:has(+ .diagnosis-overview-source){margin-bottom:4px}
 .diagnosis-overview-banner .diagnosis-overview-source{margin:0 0 24px;font-size:var(--sd-text-bodysmall-size);line-height:20px;color:white;opacity:.85}
+
+/* Kelola Akses (Kepala sekolah) */
+/* Kelola Akses — mengikuti komponen dan token desain platform */
+.kak-page{display:grid;gap:24px;padding-bottom:48px}
+.kak-intro{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(150px,190px));gap:16px;align-items:center;padding:20px 24px;border:1px solid var(--sd-gray-20);border-radius:var(--sd-radius-md);background:var(--sd-blue-0)}
+.kak-intro h2,.kak-section-heading h2{margin:0 0 4px;color:var(--sd-gray-90);font-size:var(--sd-text-headingmedium-size);line-height:var(--sd-text-headingmedium-line);font-weight:var(--sd-text-headingmedium-weight)}
+.kak-intro p{margin:0;color:var(--sd-text-subdued);font-size:var(--sd-text-body-size);line-height:var(--sd-text-body-line);font-weight:var(--sd-text-body-weight)}
+.kak-kpi{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:1px solid var(--sd-gray-20)}
+.kak-kpi span{font-size:var(--sd-text-bodysmall-size);color:var(--sd-text-subdued)}
+.kak-kpi strong{font-size:var(--sd-text-displaysmall-size);line-height:var(--sd-text-displaysmall-line);font-weight:var(--sd-text-displaysmall-weight);color:var(--sd-gray-90)}
+.kak-section-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.kak-section-heading p{margin:0}
+.kak-intro{grid-template-columns:minmax(0,1fr) repeat(3,minmax(110px,150px))}
+.kak-intro-action{margin-top:12px}
+.kak-panel{display:flex;flex-direction:column;gap:16px}
+.kak-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kak-toolbar .sd-field{width:min(360px,100%)}
+.kak-table td{vertical-align:middle}
+.kak-table .sd-select{min-width:180px}
+.kak-table .kak-actions-cell{width:72px;min-width:72px;text-align:right}
+.kak-action-fixed{display:inline-block;min-width:40px;text-align:center;color:var(--sd-gray-40)}
+.kak-action-menu{display:inline-flex;position:relative;justify-content:flex-end}
+.kak-menu-trigger.sd-btn{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:var(--sd-radius-sm);color:var(--sd-gray-70)}
+.kak-menu-trigger.sd-btn:hover{background:var(--sd-gray-5);color:var(--sd-gray-90)}
+.kak-menu{position:fixed;z-index:100;min-width:184px;max-width:min(280px,calc(100vw - 16px));padding:4px;border:1px solid var(--sd-gray-20);border-radius:var(--sd-radius-md);background:var(--sd-white);box-shadow:var(--sd-elevation-04)}
+.kak-menu[hidden]{display:none}
+.kak-menu .kak-menu-item.sd-btn{display:flex;width:100%;min-height:40px;justify-content:flex-start;padding:8px 12px;border:1px solid transparent;border-radius:var(--sd-radius-sm);background:transparent;color:var(--sd-gray-90);font-weight:500;text-align:left;white-space:normal}
+.kak-menu .kak-menu-item.sd-btn:hover{border-color:transparent;background:var(--sd-gray-5);color:var(--sd-gray-100)}
+.kak-menu .kak-menu-item.sd-btn:active{background:var(--sd-gray-10)}
+.kak-menu .kak-menu-item.sd-btn.kak-menu-item-danger{color:var(--sd-red-60)}
+.kak-menu .kak-menu-item.sd-btn.kak-menu-item-danger:hover{background:var(--sd-red-5);color:var(--sd-red-70)}
+.kak-menu .kak-menu-item.sd-btn:focus-visible{outline:2px solid var(--sd-interactive-focused);outline-offset:-2px}
+.kak-email{color:var(--sd-text-subdued);word-break:break-all}
+.kak-new{margin-top:6px}
+.kak-keys{display:inline-flex;gap:4px;flex-wrap:nowrap}
+.kak-k{min-width:24px;justify-content:center}
+.kak-none{color:var(--sd-gray-40)}
+.kak-matrix th,.kak-matrix td{white-space:nowrap}
+.kak-matrix td:nth-child(n+3):not(:last-child),.kak-matrix th:nth-child(n+3):not(:last-child){text-align:center}
+.kak-nowrap{white-space:nowrap}
+.kak-akreditasi{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kak-akreditasi h3{margin:0 0 4px}.kak-akreditasi p{margin:0}
+.kak-form{display:flex;flex-direction:column;gap:16px}.kak-form>p{margin:0}
+.kak-found{margin:-8px 0 0;padding:8px 12px;border-radius:var(--sd-radius-sm);background:var(--sd-green-0);font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);font-weight:var(--sd-text-bodysmall-weight)}
+.kak-page,.kak-page>*,.kak-panel>*{min-width:0}
+.kak-panel .sd-table-wrap{overflow-x:auto}
+@media(max-width:800px){.kak-intro{grid-template-columns:repeat(3,1fr)}.kak-intro>div:first-child{grid-column:1/-1}.kak-kpi{border-left:0;padding-left:0}}
+@media(max-width:520px){.kak-page{gap:18px}.kak-intro,.kak-intro{grid-template-columns:1fr;padding:16px}.kak-intro>div:first-child{grid-column:auto}.kak-kpi{padding-top:10px;border-top:1px solid var(--sd-gray-20)}.kak-akreditasi{flex-direction:column}}
+
+
+.kak-menu .kak-menu-item.sd-btn{font-weight:400}
+/* Kelola Akses: ukuran teks mengikuti skala Seragam (helper 12/16, body-small 14/20, heading-small) */
+.kak-page .muted,.kak-page .sd-cell-sub,.kak-page .kak-form .muted{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-text-subdued)}
+.kak-page .source-text{font-size:var(--sd-text-helper-size);line-height:var(--sd-text-helper-line);color:var(--sd-text-subdued)}
+.kak-page .kak-akreditasi h3{font-size:var(--sd-text-headingsmall-size);line-height:var(--sd-text-headingsmall-line);font-weight:600;color:var(--sd-gray-90)}
+.kak-page .kak-matrix .sd-cell-sub{font-size:var(--sd-text-helper-size);line-height:var(--sd-text-helper-line)}
+/* Kelola Akses: tabel berlatar putih, dibingkai seperti kartu */
+.kak-page .sd-table-wrap{background:var(--sd-white);border:1px solid var(--sd-gray-10);border-radius:var(--sd-radius-md);overflow-x:auto}
+.kak-page .sd-table-wrap .sd-table{background:var(--sd-white)}
+.kak-page .sd-table thead th:first-child{border-top-left-radius:calc(var(--sd-radius-md) - 1px)}
+.kak-page .sd-table thead th:last-child{border-top-right-radius:calc(var(--sd-radius-md) - 1px)}
+/* Kelola Akses: tidak ada teks di bawah 14px */
+.kak-page .source-text,.kak-page .kak-matrix .sd-cell-sub,.kak-form .sd-field-hint,.kak-form .sd-radio-help{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line)}
+/* Kelola Akses: jarak mengikuti kelipatan 8 (judul ke keterangan 8, antar blok 16 atau 24) */
+.kak-page .kak-intro h2,.kak-page .kak-section-heading h2{margin:0 0 8px}
+.kak-page .kak-intro-action{margin-top:16px}
+.kak-page .kak-kpi{gap:8px}
+.kak-page .kak-section-heading{margin-bottom:0}
+.kak-page .kak-akreditasi{padding:16px 24px;gap:24px}
+.kak-page .kak-akreditasi h3{margin:0 0 8px}
+.kak-page .sd-cell-sub{display:block;margin-top:4px}
+.kak-form{gap:24px}
+.kak-found{margin:-16px 0 0}
+/* Kelola Akses: judul bagian lebih lega (judul ke keterangan 12, keterangan ke isi 24) */
+.kak-page .kak-section-heading h2{margin-bottom:12px}
+.kak-page .kak-section-heading{margin-bottom:8px}
+.kak-page .kak-akreditasi{margin-top:8px}
+.kak-page .kak-section-heading{margin-bottom:4px}
+.kak-page .kak-akreditasi{margin-top:4px}
+.kak-page .kak-section-heading h2{margin-bottom:8px}
+.kak-page .kak-kpi span{font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line)}
+.kak-page .sd-banner + .kak-section-heading{margin-top:8px}
+/* Kelola Akses: legenda C, R, A dengan jarak lega */
+.kak-page .kak-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;list-style:none}
+.kak-page .kak-legend li{display:inline-flex;align-items:center;gap:8px;font-size:var(--sd-text-bodysmall-size);line-height:var(--sd-text-bodysmall-line);color:var(--sd-text-subdued)}
+.kak-page .kak-matriks-heading h2,.kak-page .kak-section-heading:has(.kak-legend) h2{margin-bottom:12px}
