@@ -5,6 +5,21 @@
 (function () {
   'use strict';
 
+  /* SAKELAR KONTROL PROTOTIPE: satu pengaturan untuk semua branch.
+   * Bilah hanya muncul di host pada daftar ini. Hapus satu host untuk menyembunyikannya di sana.
+   * Untuk mencoba sementara di peramban sendiri: tambah ?kontrol=on atau ?kontrol=off di alamat
+   * (?kontrol=reset mengembalikan ke pengaturan daftar). */
+  var SHOW_ON_HOSTS = ['localhost', '127.0.0.1', 'platform-spmp-working.vercel.app'];
+  var FORCE_KEY = 'proto-bar-force';
+  try {
+    var qk = new URLSearchParams(location.search).get('kontrol');
+    if (qk === 'on' || qk === 'off') localStorage.setItem(FORCE_KEY, qk);
+    else if (qk === 'reset') localStorage.removeItem(FORCE_KEY);
+  } catch (e) { /* abaikan */ }
+  var forced = null;
+  try { forced = localStorage.getItem(FORCE_KEY); } catch (e) { /* abaikan */ }
+  if (forced ? forced !== 'on' : SHOW_ON_HOSTS.indexOf(location.hostname) < 0) return;
+
   var path = location.pathname;
   var m = /\/versi\/(awal)\//.exec(path);
   var VER = m ? m[1] : /bpmp\.html$/.test(path) ? 'bpmp' : /spmp\.html$/.test(path) ? '20-nov' : 'rapor';
