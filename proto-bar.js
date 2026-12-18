@@ -21,7 +21,7 @@
   function appTarget() { return VER === 'rapor' || VER === 'bpmp' ? '20-nov' : VER; }
 
   var GROUPS = [
-    ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
+    ['Sistem Informasi PMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
     ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
     ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
     ['Siklus SPMI dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
@@ -91,13 +91,13 @@
 
   var bar, select, badge, entrySelect, akreSelect;
 
-  /* Halaman Rapor punya pilihan titik masuk ke Platform SPMP (ENTRY_OPTIONS di app.js). */
+  /* Halaman Rapor punya pilihan titik masuk ke Sistem Informasi PMP (ENTRY_OPTIONS di app.js). */
   function hasEntry() {
     try { return typeof RAPOR !== 'undefined' && RAPOR && typeof ENTRY_OPTIONS !== 'undefined' && typeof setEntryOption === 'function'; } catch (e) { return false; }
   }
   function entryHtml() {
     if (!hasEntry()) return '';
-    return '<span class="spmp-ctl-note">Titik masuk ke Platform SPMP</span><select class="spmp-ctl-entry" aria-label="Titik masuk ke Platform SPMP">' +
+    return '<span class="spmp-ctl-note">Titik masuk ke Sistem Informasi PMP</span><select class="spmp-ctl-entry" aria-label="Titik masuk ke Sistem Informasi PMP">' +
       ENTRY_OPTIONS.map(function (o, i) { return '<option value="' + esc(o[0]) + '">' + (i + 1) + '. ' + esc(o[1]) + '</option>'; }).join('') + '</select>';
   }
 
