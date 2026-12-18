@@ -414,8 +414,8 @@
      Area lain (Pengguna & akses, Konsol) ditambahkan di sini kelak, dengan pengecekan peran lewat `roles`, dan baru tampil kalau ada isinya. */
   var AREAS = [
     { key: 'pemantauan', label: 'Pemantauan', icon: 'dashboard', roles: ['bpmp', 'pusat'] },
-    { key: 'akses', label: 'Akses pengguna', icon: 'group', roles: ['bpmp', 'pusat'], view: 'akses' },
-    { key: 'peran', label: 'Peran dan hak akses', icon: 'security', roles: ['bpmp', 'pusat'], view: 'peran' }
+    { key: 'akses', label: 'Akses pengguna', icon: 'group', roles: ['pusat'], view: 'akses' },
+    { key: 'peran', label: 'Peran dan hak akses', icon: 'security', roles: ['pusat'], view: 'peran' }
   ];
   function navActive() {
     if (S.view === 'ringkasan') return 'ringkasan';
@@ -1859,6 +1859,7 @@
   function render(focusTitle) {
     var active = document.activeElement, activeId = active && active.id, caret = null;
     if (activeId === 'f-q' && active.selectionStart != null) caret = active.selectionStart;
+    if (!isPusat() && (S.view === 'akses' || S.view === 'peran')) S.view = 'ringkasan'; /* menu ini hanya untuk admin pusat */
     var noData = isNoData();
     var html = noData ? noDataPage() : S.view === 'daftar' ? daftar() : S.view === 'detail' ? detail() : S.view === 'analisis' ? analisis() : S.view === 'istilah' ? istilah() : S.view === 'akses' ? aksesPage('akses') : S.view === 'peran' ? aksesPage('peran') : ringkasan();
     if (S.navSide && hasFilters() && S.fbarOpen) { var cut = html.indexOf('</section><main'); if (cut >= 0) html = html.slice(0, cut + 10) + filterBar() + html.slice(cut + 10); }

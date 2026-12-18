@@ -271,7 +271,7 @@
     var w = whereText();
     if (F.edit !== undefined) {
       var email = F.emails[0], ed = F.edit;
-      if (users.some(function (u, i) { return i !== ed && u.e === email; })) { toast('Gagal menyimpan. Alamat email ini sudah dipakai, gunakan alamat lain.'); return; }
+      if (users.some(function (u, i) { return i !== ed && u.e === email; })) { toast('Gagal menyimpan. Email ini sudah dipakai.'); return; }
       Object.assign(users[ed], { e: email, r: F.role, w: w, u: TODAY.s, us: TODAY.n, b: ME });
       closeLayer(); BA.onChange(); toast('Berhasil menyimpan perubahan!'); return;
     }

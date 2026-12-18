@@ -13415,3 +13415,5 @@ body:has(.sx-next) .page-title-banner .page-title-inner {
 .navbar-account-menu .nam-item.nam-danger{color:var(--sd-red-70,#c9332c)}
 .navbar-account-menu .nam-item.nam-danger:hover{background:var(--sd-red-5,#fdecea)}
 .navbar-account-menu .nam-proto{margin-top:8px;padding:12px;border-top:1px solid var(--sd-gray-10)}
+.diagnosis-overview-banner > h2:has(+ .diagnosis-overview-source){margin-bottom:4px}
+.diagnosis-overview-banner .diagnosis-overview-source{margin:0 0 24px;font-size:var(--sd-text-bodysmall-size);line-height:20px;color:white;opacity:.85}
