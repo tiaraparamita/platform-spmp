@@ -43,21 +43,22 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
       <li><button type="button" class="lg-acc" data-role="satdik"><span class="lg-av" style="background:#1a6b4b" aria-hidden="true">S</span><span><span class="lg-name">Sri Rahayu</span><span class="lg-mail">sri.rahayu@sman3rakyat.sch.id</span></span><span class="lg-role">Satuan pendidikan</span></button></li>
       <li><button type="button" class="lg-acc" data-role="kepsek"><span class="lg-av" style="background:#7b3fa0" aria-hidden="true">R</span><span><span class="lg-name">Ratna Kusuma, M.Pd.</span><span class="lg-mail">ratna.kusuma@guru.sma.belajar.id</span></span><span class="lg-role">Kepala sekolah</span></button></li>
       <li><button type="button" class="lg-acc" data-role="pengawas"><span class="lg-av" style="background:#c2562b" aria-hidden="true">D</span><span><span class="lg-name">Dewi Anggraini</span><span class="lg-mail">dewi.anggraini@pengawas.belajar.id</span></span><span class="lg-role">Pengawas</span></button></li>
+      <li><button type="button" class="lg-acc" data-role="pusat"><span class="lg-av" style="background:#2d5b8a" aria-hidden="true">A</span><span><span class="lg-name">Admin pusat</span><span class="lg-mail">admin.pusat@kemendikdasmen.go.id</span></span><span class="lg-role">Admin pusat</span></button></li>
     </ul>
   </div>
 </main>
 <p class="lg-foot">Akun di atas hanya untuk demonstrasi. Pilih salah satu untuk melihat halaman sesuai perannya.</p>
 <script>
 (function(){
-  var DEST={satdik:'spmp.html',kepsek:'spmp.html',pengawas:'bpmp.html'};
+  var DEST={satdik:'spmp.html',kepsek:'spmp.html',pengawas:'bpmp.html',pusat:'bpmp.html'};
   document.querySelectorAll('.lg-acc').forEach(function(b){
     b.addEventListener('click',function(){
       var r=b.getAttribute('data-role');
       try{
         localStorage.setItem('spmp-session-role',r);
         localStorage.setItem('spmp-principal-mode-v1',r==='kepsek'?'principal':'team');
-        localStorage.setItem('spmp-nav-mode',r==='pengawas'?'lengkap':'ringkas');
-        if(r==='pengawas')localStorage.setItem('bpmp-role','bpmp');
+        localStorage.setItem('spmp-nav-mode',(r==='pengawas'||r==='pusat')?'lengkap':'ringkas');
+        if(r==='pengawas'||r==='pusat')localStorage.setItem('bpmp-role',r==='pusat'?'pusat':'bpmp');
       }catch(e){}
       location.href=DEST[r];
     });

@@ -13397,3 +13397,21 @@ body:has(.sx-next) .page-title-banner .page-title-inner {
 @media(max-width:820px){.pv-welcome{align-items:flex-start;flex-direction:column;gap:18px}.pv-summary-grid,.pv-decision-grid,.pv-bottom-grid{grid-template-columns:1fr}.pv-journey-list{grid-template-columns:1fr}.pv-journey-item:nth-child(odd):after{display:none}.pv-stage-list{flex-wrap:wrap}.pv-trace-chain{display:grid;grid-template-columns:1fr 1fr}.pv-trace-chain>i{display:none}.pv-tabbar{gap:16px}.pv-section-heading{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.pv-shell{padding-bottom:32px}.pv-welcome{padding-top:16px}.pv-welcome h1{font-size:var(--sd-text-displaymedium-size)}.pv-school{width:100%;box-sizing:border-box}.pv-card,.pv-main-status{padding:17px}.pv-card-top{flex-wrap:wrap}.pv-stage-list span{font-size:var(--sd-text-helper-size)}.pv-trace-chain{grid-template-columns:1fr}.pv-journey-list{padding:4px 14px}.pv-modal-head,.pv-modal-body{padding-right:18px;padding-left:18px}.pv-modal-actions{flex-direction:column-reverse;align-items:stretch;padding:14px 18px 18px}.pv-modal-actions .sd-btn{width:100%;justify-content:center}.pv-decision-header{align-items:flex-start;flex-wrap:wrap}}
 .navbar-profile-menu > .navbar-logout{cursor:pointer;color:var(--sd-blue-70);font-weight:600}
+/* Identitas di navbar satdik: hanya nama dan sekolah, tanpa panah dan garis pemisah */
+.platform-navbar .navbar-identity-plain{border-right:0;padding-right:0}
+.platform-navbar .navbar-identity-static{display:flex;align-items:center;gap:13px;height:100%;padding:0}
+/* Menu akun satdik dan kepala sekolah */
+.navbar-account-menu{width:320px;padding:8px}
+.navbar-account-menu .nam-head{display:flex;align-items:flex-start;gap:12px;padding:12px 12px 14px;border-bottom:1px solid var(--sd-gray-10)}
+.navbar-account-menu .nam-avatar{flex:none;width:40px;height:40px;font-size:14px}
+.navbar-account-menu .nam-who{display:flex;flex-direction:column;min-width:0}
+.navbar-account-menu .nam-who b{font-size:var(--sd-text-body-size);line-height:22px;font-weight:600;color:var(--sd-gray-90)}
+.navbar-account-menu .nam-who .nam-school{font-size:var(--sd-text-bodysmall-size);line-height:20px;color:var(--sd-gray-60)}
+.navbar-account-menu .nam-actions{display:flex;flex-direction:column;padding-top:8px}
+.navbar-account-menu .nam-item{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:var(--sd-radius-sm);font-size:var(--sd-text-body-size);line-height:22px;color:var(--sd-gray-90);cursor:pointer}
+.navbar-account-menu .nam-item:hover{background:var(--sd-gray-5)}
+.navbar-account-menu .nam-item:focus-visible{outline:2px solid var(--sd-blue-60);outline-offset:-2px}
+.navbar-account-menu .nam-who .sd-badge{align-self:flex-start;margin-top:6px}
+.navbar-account-menu .nam-item.nam-danger{color:var(--sd-red-70,#c9332c)}
+.navbar-account-menu .nam-item.nam-danger:hover{background:var(--sd-red-5,#fdecea)}
+.navbar-account-menu .nam-proto{margin-top:8px;padding:12px;border-top:1px solid var(--sd-gray-10)}
