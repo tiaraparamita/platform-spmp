@@ -87,15 +87,16 @@
     '.spmp-ctl-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:min(1216px,100% - 32px);margin:0 auto;min-height:60px;padding:8px 0}' +
     '.spmp-ctl b{font-weight:600;font-size:14px}' +
     '.spmp-ctl-note{color:#c4c7ca;font-size:14px}' +
-    '.spmp-ctl select{appearance:none;-webkit-appearance:none;width:300px;max-width:100%;height:44px;padding:0 40px 0 16px;border:1px solid #8b9096;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23333\'%3E%3Cpath d=\'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z\'/%3E%3C/svg%3E") no-repeat right 12px center/20px;color:#1f2123;font:inherit;font-size:16px;cursor:pointer}' +
+    '.spmp-ctl select{appearance:none;-webkit-appearance:none;width:260px;max-width:100%;height:44px;padding:0 40px 0 16px;border:1px solid #8b9096;border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23333\'%3E%3Cpath d=\'M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z\'/%3E%3C/svg%3E") no-repeat right 12px center/20px;color:#1f2123;font:inherit;font-size:16px;cursor:pointer}' +
+    '.spmp-ctl select.spmp-ctl-group{width:270px}.spmp-ctl select.spmp-ctl-main{width:340px}.spmp-ctl select.spmp-ctl-nav{width:170px}.spmp-ctl-inner{flex-wrap:nowrap;gap:12px;min-height:56px}.spmp-ctl select{text-overflow:ellipsis}.spmp-ctl-note{display:none}' +
     '.spmp-ctl select:focus-visible,.spmp-ctl button:focus-visible{outline:2px solid #6ea8ff;outline-offset:2px}' +
     '.spmp-ctl-inner.has-entry .spmp-ctl-lead{display:none}' +
     '.spmp-ctl-ver{margin-left:auto;display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:#33373b;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}' +
     '.spmp-ctl button{height:36px;padding:0 16px;border-radius:6px;border:1px solid #8b9096;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
     '.spmp-ctl button.spmp-ctl-danger{background:#c9332c;border-color:#c9332c}' +
-    '@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
+    '@media(max-width:1100px){.spmp-ctl-inner{flex-wrap:wrap}}@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
 
-  var bar, select, badge, entrySelect, akreSelect, navSelect;
+  var bar, select, groupSelect, badge, entrySelect, akreSelect, navSelect;
 
   /* Menu satdik: lengkap (Beranda dan Profil Mutu) atau ringkas (langsung ke Siklus SPMI). NAV mode di app.js. */
   function hasNav() {
@@ -103,8 +104,8 @@
   }
   function navHtml() {
     if (!hasNav()) return '';
-    return '<span class="spmp-ctl-note">Menu satdik</span><select class="spmp-ctl-nav" aria-label="Menu navigasi satdik">' +
-      '<option value="lengkap">Lengkap: Beranda dan Profil Mutu</option><option value="ringkas">Ringkas: tanpa Beranda dan Profil Mutu</option></select>';
+    return '<select class="spmp-ctl-nav" aria-label="Menu navigasi satdik">' +
+      '<option value="lengkap">Menu lengkap</option><option value="ringkas">Menu ringkas</option></select>';
   }
 
   /* Halaman Rapor punya pilihan titik masuk ke Sistem Informasi PMP (ENTRY_OPTIONS di app.js). */
@@ -127,28 +128,66 @@
       '<option value="satu">1 indikator Akreditasi</option><option value="belum">Belum terakreditasi</option></select></span>';
   }
 
-  function optionsHtml() {
-    var n = 0;
-    return GROUPS.map(function (g) {
-      var evalOff = typeof EVALUATION_WINDOW === 'undefined' || !EVALUATION_WINDOW; /* masa evaluasi dimatikan: sembunyikan simulasinya */
-      var bpmpOnly = false; try { bpmpOnly = localStorage.getItem('bpmp-role') !== 'pusat'; } catch (e) { /* abaikan */ }
-      var opts = g[1].filter(function (o) { return !(evalOff && (o[0] === 'beranda-belum-evaluasi' || o[0] === 'beranda-evaluasi')) && !(bpmpOnly && (o[0] === 'bpmp-akses' || o[0] === 'bpmp-peran')); }).map(function (o) {
-        if (g[2]) return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; /* g[2]: tanpa nomor */
-        n += 1;
-        return '<option value="' + o[0] + '">' + n + '. ' + esc(o[1]) + '</option>';
-      }).join('');
-      return g[0] ? '<optgroup label="' + esc(g[0]) + '">' + opts + '</optgroup>' : opts;
+  /* Dua pilihan bertingkat agar daftar tidak panjang: Bagian (peran/area), lalu Skenario di dalam bagian itu. */
+  var GROUP_META = {
+    'Halaman masuk': ['Akun dan Versi', 'Halaman Masuk'],
+    'Sistem Informasi PMP': ['Akun dan Versi', 'Versi Tampilan'],
+    'Atur ulang': ['Akun dan Versi', 'Atur Ulang'],
+    'Alur end to end (Step 1 sampai Ringkasan)': ['Satdik', 'Alur Step 1 sampai Ringkasan'],
+    'Alur pengajuan rencana (sisi satdik)': ['Satdik', 'Pengajuan Rencana'],
+    'Siklus SPMI dengan banyak siklus': ['Satdik', 'Banyak Siklus'],
+    'Sesi bersama': ['Satdik', 'Sesi Bersama'],
+    'Log aktivitas': ['Satdik', 'Log Aktivitas'],
+    'Profil Mutu': ['Satdik', 'Profil Mutu'],
+    'Refleksi Mutu': ['Satdik', 'Refleksi Mutu'],
+    'Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)': ['Kepala Sekolah', 'Alur dan Persetujuan'],
+    'Dasbor BPMP (peran pemantau)': ['Dasbor BPMP', 'Pemantauan']
+  };
+  function visibleGroups() {
+    var evalOff = typeof EVALUATION_WINDOW === 'undefined' || !EVALUATION_WINDOW; /* masa evaluasi dimatikan: sembunyikan simulasinya */
+    var bpmpOnly = false; try { bpmpOnly = localStorage.getItem('bpmp-role') !== 'pusat'; } catch (e) { /* abaikan */ }
+    var role = ''; try { role = localStorage.getItem('spmp-session-role') || ''; } catch (e) { /* abaikan */ }
+    /* Bilah hanya menampilkan skenario milik peran yang sedang masuk. */
+    var AREAS = { satdik: ['Satdik'], kepsek: ['Kepala Sekolah'], pengawas: ['Dasbor BPMP'], pusat: ['Dasbor BPMP'] };
+    var allowed = AREAS[role];
+    var out = [];
+    GROUPS.forEach(function (g, gi) {
+      var opts = g[1].filter(function (o) { return !(evalOff && (o[0] === 'beranda-belum-evaluasi' || o[0] === 'beranda-evaluasi')) && !(bpmpOnly && (o[0] === 'bpmp-akses' || o[0] === 'bpmp-peran')); });
+      if (!opts.length) return;
+      var meta = GROUP_META[g[0]] || ['Lainnya', g[0] || 'Umum'];
+      if (allowed && meta[0] !== 'Akun dan Versi' && allowed.indexOf(meta[0]) < 0) return;
+      if (allowed && (role === 'pengawas' || role === 'pusat') && g[0] === 'Sistem Informasi PMP') return; /* pilihan versi hanya untuk sekolah */
+      out.push({ idx: out.length, area: meta[0], label: meta[1], numbered: !g[2], opts: opts });
+    });
+    return out;
+  }
+  function groupOptionsHtml() {
+    var areas = [], map = {};
+    visibleGroups().forEach(function (g) { if (!map[g.area]) { map[g.area] = []; areas.push(g.area); } map[g.area].push(g); });
+    return areas.map(function (a) {
+      return '<optgroup label="' + esc(a) + '">' + map[a].map(function (g) { return '<option value="' + g.idx + '">' + esc(g.label) + '</option>'; }).join('') + '</optgroup>';
     }).join('');
+  }
+  function scenarioOptionsHtml(gi) {
+    var g = visibleGroups()[gi]; if (!g) return '';
+    return g.opts.map(function (o, k) { return '<option value="' + o[0] + '">' + (g.numbered ? (k + 1) + '. ' : '') + esc(o[1]) + '</option>'; }).join('');
+  }
+  function groupOfValue(v) {
+    var gs = visibleGroups();
+    for (var i = 0; i < gs.length; i++) { if (gs[i].opts.some(function (o) { return o[0] === v; })) return i; }
+    return -1;
   }
 
   function renderBar() {
     bar.innerHTML =
       '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() || hasNav() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
       '<span class="spmp-ctl-note spmp-ctl-lead">Jelajahi tampilan dan skenario. Data contoh, tidak ada yang dikirim.</span>' +
-      '<select class="spmp-ctl-main" aria-label="Pilih tampilan atau skenario">' + optionsHtml() + '</select>' +
+      '<select class="spmp-ctl-group" aria-label="Pilih bagian atau peran">' + groupOptionsHtml() + '</select>' +
+      '<select class="spmp-ctl-main" aria-label="Pilih skenario di bagian ini">' + scenarioOptionsHtml(0) + '</select>' +
       entryHtml() + akreHtml() + navHtml() +
       '<span class="spmp-ctl-ver" aria-live="polite"></span></div>';
     select = bar.querySelector('.spmp-ctl-main');
+    groupSelect = bar.querySelector('.spmp-ctl-group');
     entrySelect = bar.querySelector('.spmp-ctl-entry');
     if (entrySelect) entrySelect.addEventListener('change', function () { setEntryOption(entrySelect.value); });
     navSelect = bar.querySelector('.spmp-ctl-nav');
@@ -157,12 +196,21 @@
     if (akreSelect) akreSelect.addEventListener('change', function () { setAkreditasiMode(akreSelect.value); });
     badge = bar.querySelector('.spmp-ctl-ver');
     select.addEventListener('change', onChange);
+    groupSelect.addEventListener('change', function () {
+      select.innerHTML = scenarioOptionsHtml(Number(groupSelect.value));
+      /* Halaman mengikuti pilihan: skenario pertama di bagian itu langsung dibuka (reset tetap minta konfirmasi). */
+      onChange();
+    });
     sync();
   }
 
   function sync() {
     if (!select) return;
-    select.value = currentValue();
+    var cv = currentValue(), gi = groupOfValue(cv);
+    if (gi >= 0) {
+      if (String(gi) !== groupSelect.value) { groupSelect.value = String(gi); select.innerHTML = scenarioOptionsHtml(gi); }
+      select.value = cv;
+    }
     if (entrySelect && typeof entryOption !== 'undefined') entrySelect.value = entryOption;
     if (akreSelect) {
       var onStep1 = false;
