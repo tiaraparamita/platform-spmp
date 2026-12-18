@@ -7,18 +7,32 @@
 
   var path = location.pathname;
   var m = /\/versi\/(awal)\//.exec(path);
-  var VER = m ? m[1] : /spmp\.html$/.test(path) ? '20-nov' : 'rapor';
+  var VER = m ? m[1] : /bpmp\.html$/.test(path) ? 'bpmp' : /spmp\.html$/.test(path) ? '20-nov' : 'rapor';
   var ROOT = m ? '../../' : '';
 
   var PAGES = {
     rapor: ROOT + 'index.html',
     awal: ROOT + 'versi/awal/index.html',
-    '20-nov': ROOT + 'spmp.html'
+    '20-nov': ROOT + 'spmp.html',
+    bpmp: ROOT + 'bpmp.html'
   };
-  var VER_LABEL = { rapor: 'Entry Point dari Rapor', awal: 'Di dalam rapor', '20-nov': 'Entry Point dari Rapor' };
+  var VER_LABEL = { rapor: 'Di luar rapor', awal: 'Di dalam rapor', '20-nov': 'Di luar rapor', bpmp: 'Dasbor BPMP' };
+  /* Halaman Dasbor BPMP bukan salinan aplikasi sekolah: tampilan sekolah selalu dibuka di Opsi 20 Nov. */
+  function appTarget() { return VER === 'rapor' || VER === 'bpmp' ? '20-nov' : VER; }
 
   var GROUPS = [
-    [null, [['rapor', 'Entry Point dari Rapor'], ['beranda-awal', 'Beranda Awal'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['step-4', 'Step 4'], ['step-5', 'Step 5'], ['step-6', 'Step 6'], ['ed-mulai', 'Evaluasi Diri: Mulai']], true]
+    ['Halaman masuk', [['login', 'Halaman login (pilih peran)']], true],
+    ['Sistem Informasi PMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
+    ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
+    ['Alur pengajuan rencana (sisi satdik)', [['ajuan-menunggu', 'Satdik: rencana menunggu persetujuan Kepala sekolah'], ['ajuan-dikembalikan', 'Satdik: rencana dikembalikan Kepala sekolah']], true],
+    ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
+    ['Siklus SPMI dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
+    ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
+    ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
+    ['Profil Mutu', [['pm-awal', 'Profil Mutu: kondisi awal'], ['pm-rekomendasi', 'Profil Mutu: ada rekomendasi dari siklus terakhir']], true],
+    ['Refleksi Mutu', [['ed-mulai', 'Refleksi Mutu: mulai'], ['ed-tinjau', 'Refleksi Mutu: tinjau perbedaan'], ['ed-tersimpan', 'Refleksi Mutu: hasil tersimpan']], true],
+    ['Dasbor BPMP (peran pemantau)', [['bpmp-ringkasan', 'BPMP: ringkasan wilayah, Opsi 1 (kartu)'], ['bpmp-ringkasan-2', 'BPMP: ringkasan wilayah, Opsi 2 (semua menu di sidebar)'], ['bpmp-memuat', 'BPMP: Opsi 2, data sedang dimuat'], ['bpmp-gagal', 'BPMP: Opsi 2, data gagal dimuat'], ['bpmp-sebagian', 'BPMP: Opsi 2, sebagian data gagal dimuat'], ['bpmp-akses', 'BPMP: Opsi 2, akses pengguna'], ['bpmp-peran', 'BPMP: Opsi 2, peran dan hak akses'], ['bpmp-daftar', 'BPMP: daftar satdik'], ['bpmp-detail', 'BPMP: detail sekolah']], true],
+    ['Atur ulang', [['reset', 'Reset seluruh data']], true]
   ];
 
   function esc(s) {
@@ -26,7 +40,20 @@
   }
 
   function currentValue() {
+    if (VER === 'bpmp') { try { return window.B.view(); } catch (e) { return 'bpmp-ringkasan'; } }
     try {
+      if (!window.__principalMode && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined') {
+        if (data.status === 'Menunggu persetujuan') return 'ajuan-menunggu';
+        if (data.status === 'Perlu revisi' && data.principalReturn) return 'ajuan-dikembalikan';
+      }
+      if (window.__principalMode && typeof page !== 'undefined' && typeof data !== 'undefined') {
+        if (page === 'cycle-empty') return 'kepsek-awal';
+        if (page === 'review') return 'kepsek-tinjau';
+        if (page === 'home' && typeof cycleStage === 'function') {
+          if (data.status === 'Menunggu persetujuan') return 'kepsek-draf-3';
+          return 'kepsek-draf-' + Math.max(1, Math.min(6, cycleStage(data).step + 1));
+        }
+      }
       if (typeof page !== 'undefined' && page === 'detail' && typeof docView !== 'undefined' && docView && document.querySelector('.doc-page') && recordFor(docView.kind, docView.index).status === 'Selesai') return 'ringkasan';
       if (typeof page !== 'undefined' && page === 'self-evaluation' && typeof reflectionStep === 'number') {
         if (reflectionYear && reflectionStep === 6) return 'ed-tinjau';
@@ -34,6 +61,7 @@
         var done = typeof reflections !== 'undefined' && Object.keys(reflections).some(function (k) { return reflections[k] && reflections[k].completed; });
         if (done) return 'ed-tersimpan';
       }
+      if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'profil-mutu') return typeof pmTab !== 'undefined' && pmTab === 'rec' ? 'pm-rekomendasi' : 'pm-awal';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'review') return 'tinjau';
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && data.priorities.length) return 'beranda-draf-' + (Math.min(2, Math.max(0, Number.isInteger(data.lastStep) ? data.lastStep : 2)) + 1);
       if (VER !== 'rapor' && typeof page !== 'undefined' && page === 'home' && typeof data !== 'undefined' && data.status === 'Draf' && !data.priorities.length && !data.activities.length && !(typeof history !== 'undefined' && Array.isArray(history) && history.length)) return 'beranda-awal';
@@ -54,6 +82,7 @@
   }
 
   var CSS = '' +
+    '.spmp-ctl[hidden]{display:none}' +
     '.spmp-ctl{position:relative;z-index:60;background:var(--sd-gray-100,#1f2123);color:#fff;font-family:Inter,system-ui,sans-serif}' +
     '.spmp-ctl-inner{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:min(1216px,100% - 32px);margin:0 auto;min-height:60px;padding:8px 0}' +
     '.spmp-ctl b{font-weight:600;font-size:14px}' +
@@ -66,15 +95,25 @@
     '.spmp-ctl button.spmp-ctl-danger{background:#c9332c;border-color:#c9332c}' +
     '@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
 
-  var bar, select, badge, entrySelect, akreSelect;
+  var bar, select, badge, entrySelect, akreSelect, navSelect;
 
-  /* Halaman Rapor punya pilihan titik masuk ke Platform SPMP (ENTRY_OPTIONS di app.js). */
+  /* Menu satdik: lengkap (Beranda dan Profil Mutu) atau ringkas (langsung ke Siklus SPMI). NAV mode di app.js. */
+  function hasNav() {
+    try { return typeof RAPOR !== 'undefined' && !RAPOR && VER !== 'bpmp' && typeof navMode !== 'undefined' && typeof setNavMode === 'function'; } catch (e) { return false; }
+  }
+  function navHtml() {
+    if (!hasNav()) return '';
+    return '<span class="spmp-ctl-note">Menu satdik</span><select class="spmp-ctl-nav" aria-label="Menu navigasi satdik">' +
+      '<option value="lengkap">Lengkap: Beranda dan Profil Mutu</option><option value="ringkas">Ringkas: tanpa Beranda dan Profil Mutu</option></select>';
+  }
+
+  /* Halaman Rapor punya pilihan titik masuk ke Sistem Informasi PMP (ENTRY_OPTIONS di app.js). */
   function hasEntry() {
     try { return typeof RAPOR !== 'undefined' && RAPOR && typeof ENTRY_OPTIONS !== 'undefined' && typeof setEntryOption === 'function'; } catch (e) { return false; }
   }
   function entryHtml() {
     if (!hasEntry()) return '';
-    return '<span class="spmp-ctl-note">Titik masuk ke Platform SPMP</span><select class="spmp-ctl-entry" aria-label="Titik masuk ke Platform SPMP">' +
+    return '<span class="spmp-ctl-note">Titik masuk ke Sistem Informasi PMP</span><select class="spmp-ctl-entry" aria-label="Titik masuk ke Sistem Informasi PMP">' +
       ENTRY_OPTIONS.map(function (o, i) { return '<option value="' + esc(o[0]) + '">' + (i + 1) + '. ' + esc(o[1]) + '</option>'; }).join('') + '</select>';
   }
 
@@ -91,25 +130,29 @@
   function optionsHtml() {
     var n = 0;
     return GROUPS.map(function (g) {
-      var opts = g[1].map(function (o) {
+      var evalOff = typeof EVALUATION_WINDOW === 'undefined' || !EVALUATION_WINDOW; /* masa evaluasi dimatikan: sembunyikan simulasinya */
+      var bpmpOnly = false; try { bpmpOnly = localStorage.getItem('bpmp-role') !== 'pusat'; } catch (e) { /* abaikan */ }
+      var opts = g[1].filter(function (o) { return !(evalOff && (o[0] === 'beranda-belum-evaluasi' || o[0] === 'beranda-evaluasi')) && !(bpmpOnly && (o[0] === 'bpmp-akses' || o[0] === 'bpmp-peran')); }).map(function (o) {
         if (g[2]) return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; /* g[2]: tanpa nomor */
         n += 1;
         return '<option value="' + o[0] + '">' + n + '. ' + esc(o[1]) + '</option>';
       }).join('');
       return g[0] ? '<optgroup label="' + esc(g[0]) + '">' + opts + '</optgroup>' : opts;
-    }).join('') + '<option value="" disabled hidden>Tampilan lain</option>';
+    }).join('');
   }
 
   function renderBar() {
     bar.innerHTML =
-      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
+      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() || hasNav() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
       '<span class="spmp-ctl-note spmp-ctl-lead">Jelajahi tampilan dan skenario. Data contoh, tidak ada yang dikirim.</span>' +
       '<select class="spmp-ctl-main" aria-label="Pilih tampilan atau skenario">' + optionsHtml() + '</select>' +
-      entryHtml() + akreHtml() +
+      entryHtml() + akreHtml() + navHtml() +
       '<span class="spmp-ctl-ver" aria-live="polite"></span></div>';
     select = bar.querySelector('.spmp-ctl-main');
     entrySelect = bar.querySelector('.spmp-ctl-entry');
     if (entrySelect) entrySelect.addEventListener('change', function () { setEntryOption(entrySelect.value); });
+    navSelect = bar.querySelector('.spmp-ctl-nav');
+    if (navSelect) { navSelect.value = navMode; navSelect.addEventListener('change', function () { setNavMode(navSelect.value); sync(); }); }
     akreSelect = bar.querySelector('.spmp-ctl-akre');
     if (akreSelect) akreSelect.addEventListener('change', function () { setAkreditasiMode(akreSelect.value); });
     badge = bar.querySelector('.spmp-ctl-ver');
@@ -120,7 +163,6 @@
   function sync() {
     if (!select) return;
     select.value = currentValue();
-    if (select.selectedIndex < 0) select.value = '';
     if (entrySelect && typeof entryOption !== 'undefined') entrySelect.value = entryOption;
     if (akreSelect) {
       var onStep1 = false;
@@ -132,7 +174,7 @@
   }
 
   function goStep(n) {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = '20-nov'; /* Step 1 sampai 6 selalu memakai versi terbaru; versi Di dalam rapor adalah salinan beku Opsi Awal */
     if (target === VER && typeof window.jump === 'function') {
       window.jump(n - 1);
       sync();
@@ -142,7 +184,7 @@
   }
 
   function goReview() {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoReview === 'function') {
       window.demoReview();
       sync();
@@ -152,7 +194,7 @@
   }
 
   function goSaved() {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoSavedPlan === 'function') {
       window.demoSavedPlan();
       sync();
@@ -162,7 +204,7 @@
   }
 
   function goHome(state) {
-    var target = VER === 'rapor' || state.indexOf('siklus') === 0 ? '20-nov' : VER; /* Contoh banyak siklus hanya ada di versi Di luar rapor */
+    var target = VER === 'rapor' || VER === 'bpmp' || state.indexOf('siklus') === 0 ? '20-nov' : VER; /* Contoh banyak siklus hanya ada di versi Di luar rapor */
     var fn = state.indexOf('draft') === 0 ? window.demoDraft : state === 'evaluation-open' ? window.demoOpenEvaluation : state === 'evaluation-closed' ? window.demoEvaluationClosed : state === 'log-lengkap' ? window.demoFullLog : state === 'locked' ? window.demoLocked : state === 'idle-warn' ? window.demoIdleWarning : state === 'idle-ended' ? window.demoSessionEnded : state === 'lock-expired' ? window.demoLockExpired : state === 'taken-over' ? window.demoTakenOver : state === 'siklus' ? window.demoCycles : state === 'siklus-selesai' ? window.demoCyclesDone : window.simulate;
     if (target === VER && typeof fn === 'function') {
       fn(state);
@@ -187,7 +229,7 @@
   }
 
   function goReflection(mode) {
-    var target = VER === 'rapor' ? '20-nov' : VER;
+    var target = appTarget();
     if (target === VER && typeof window.demoReflection === 'function') {
       window.demoReflection(mode);
       sync();
@@ -196,10 +238,19 @@
     location.assign(PAGES[target] + '?evaluasidiri=' + mode);
   }
 
+  function goBpmp(view) {
+    if (VER === 'bpmp' && window.B) {
+      if (view === 'detail') { window.B.open(window.B.demoId()); } else if (view === 'memuat' || view === 'gagal' || view === 'sebagian') { window.B.dataState(view); } else if (view === 'akses' || view === 'peran') { window.B.go(view); } else if (view === 'ringkasan' || view === 'ringkasan-2') { window.B.layout(view === 'ringkasan-2' ? 'menu' : 'kartu'); } else { window.B.go(view); }
+      sync();
+      return;
+    }
+    location.assign(PAGES.bpmp + '?tampilan=' + view);
+  }
+
   function askReset() {
     bar.innerHTML =
       '<div class="spmp-ctl-inner" role="alertdialog" aria-label="Konfirmasi reset"><b>Reset seluruh data?</b>' +
-      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan evaluasi diri demo di semua versi akan dihapus dari peramban ini.</span>' +
+      '<span class="spmp-ctl-note">Semua isian siklus, riwayat, dan Refleksi Mutu demo di semua versi akan dihapus dari peramban ini.</span>' +
       '<button type="button" class="spmp-ctl-danger" data-act="ok">Ya, hapus</button>' +
       '<button type="button" data-act="cancel">Batal</button></div>';
     bar.querySelector('[data-act=ok]').focus();
@@ -220,9 +271,39 @@
     });
   }
 
+  function goAjuan(v) {
+    var target = VER === 'bpmp' || VER === 'rapor' || VER === 'awal' ? '20-nov' : VER;
+    var fn = v === 'ajuan-menunggu' ? window.demoApprovalPendingTeam : window.demoApprovalReturned;
+    if (target === VER && typeof fn === 'function') { fn(); sync(); return; }
+    location.assign(PAGES[target] + '?kepsek=' + v);
+  }
+
+  function goKepsek(v) {
+    var target = VER === 'bpmp' || VER === 'rapor' || VER === 'awal' ? '20-nov' : VER;
+    if (target === VER && typeof window.demoPrincipalDraftCycle === 'function') {
+      if (v === 'kepsek-awal') window.demoEmptyCycle();
+      else if (v === 'kepsek-tinjau') window.demoPrincipalReview();
+      else window.demoPrincipalDraftCycle(Number(v.slice(-1)));
+      sync();
+      return;
+    }
+    location.assign(PAGES[target] + '?kepsek=' + v.slice(7));
+  }
+
   function onChange() {
     var v = select.value;
     if (v === 'reset') { askReset(); return; }
+    if (v === 'login') { try { localStorage.removeItem('spmp-session-role'); } catch (e) { /* abaikan */ } location.assign((VER === 'awal' ? '../../' : '') + 'login.html'); return; }
+    if (v === 'ajuan-menunggu' || v === 'ajuan-dikembalikan') { goAjuan(v); return; }
+    if (v.indexOf('kepsek-') === 0) { goKepsek(v); return; }
+    /* Pilihan lain kembali ke tampilan TPMSP (tim mutu). */
+    if (typeof window.setPrincipalMode === 'function') window.setPrincipalMode(false);
+    if (v.indexOf('bpmp-') === 0) { goBpmp(v.slice(5)); return; }
+    if (v === 'pm-awal' || v === 'pm-rekomendasi') {
+      if (typeof window.demoProfilMutu === 'function') { window.demoProfilMutu(v === 'pm-rekomendasi'); sync(); }
+      else location.assign(PAGES[appTarget()] + '?profilmutu=' + (v === 'pm-rekomendasi' ? 'rekomendasi' : 'awal'));
+      return;
+    }
     if (v === 'tinjau') { goReview(); return; }
     if (v === 'tersimpan') { goSaved(); return; }
     if (v.indexOf('beranda-draf-') === 0) { goHome('draft-' + v.slice(13)); return; }
@@ -246,6 +327,16 @@
     if (PAGES[v]) location.assign(PAGES[v]);
   }
 
+  /* Tampil atau sembunyikan bar. Pilihan disimpan di peramban (bukan kunci "spmp-", agar tidak terhapus saat reset)
+   * dan hanya berlaku di Dasbor BPMP, tempat tombolnya ada (menu akun). */
+  var VIS_KEY = 'proto-bar-visible';
+  function barVisible() { try { return localStorage.getItem(VIS_KEY) !== '0'; } catch (e) { return true; } }
+  function applyVisibility() { if (bar) bar.hidden = VER === 'bpmp' && !barVisible(); }
+  window.ProtoBar = {
+    visible: barVisible,
+    set: function (v) { try { localStorage.setItem(VIS_KEY, v ? '1' : '0'); } catch (e) { /* abaikan */ } applyVisibility(); }
+  };
+
   function mount() {
     var style = document.createElement('style');
     style.textContent = CSS;
@@ -255,6 +346,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Kontrol Prototipe');
     document.body.insertBefore(bar, document.body.firstChild);
+    applyVisibility();
     renderBar();
     var app = document.getElementById('app');
     if (app && window.MutationObserver) new MutationObserver(sync).observe(app, { childList: true });
