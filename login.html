@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id" data-sd-platform="desktop">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk | Sistem Informasi PMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tokens/seragam.css?v=20260101">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:color-mix(in srgb,var(--sd-blue-5,#eef3fd) 45%,#fff);font-family:Inter,system-ui,sans-serif;color:var(--sd-gray-90,#2f3031)}
+.lg-card{width:100%;max-width:1000px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06)}
+.lg-head{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid color-mix(in srgb,var(--sd-gray-10,#d8d8d8) 55%,#fff);font-size:var(--sd-text-body-size,16px);font-weight:600}
+.lg-head img{width:28px;height:28px;object-fit:contain}
+.lg-body{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:48px 32px 56px}
+.lg-intro h1{margin:0 0 20px;font-size:36px;line-height:44px;font-weight:400}
+.lg-intro p{margin:0;font-size:var(--sd-text-body-size,16px);line-height:24px}
+.lg-intro b{color:var(--sd-blue-60,#2f6fe0);font-weight:600}
+.lg-list{list-style:none;margin:0;padding:0}
+.lg-list li{border-bottom:1px solid color-mix(in srgb,var(--sd-gray-10,#d8d8d8) 55%,#fff)}
+.lg-list li:last-child{border-bottom:0}
+.lg-acc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:14px 8px;cursor:pointer;border-radius:4px}
+.lg-acc:hover{background:var(--sd-gray-5,#f5f5f5)}
+.lg-acc:focus-visible{outline:2px solid var(--sd-blue-70,#0b5fef);outline-offset:-2px}
+.lg-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:16px}
+.lg-name{display:block;font-size:var(--sd-text-body-size,16px);line-height:22px;font-weight:600}
+.lg-mail{display:block;font-size:var(--sd-text-bodysmall-size,14px);line-height:20px;color:var(--sd-gray-60,#65686c)}
+.lg-role{margin-left:auto;flex:none;font-size:13px;line-height:16px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--sd-blue-5,#eef3fd) 60%,#fff);color:var(--sd-blue-70,#0b5fef)}
+.lg-foot{width:100%;max-width:1000px;padding:0 24px;font-size:var(--sd-text-bodysmall-size,14px);line-height:20px;color:var(--sd-gray-60,#65686c)}
+@media (max-width:820px){.lg-body{grid-template-columns:1fr;gap:24px;padding:28px 16px 32px}.lg-intro h1{font-size:28px;line-height:36px}.lg-role{display:none}}
+</style>
+</head>
+<body>
+<main class="lg-card" aria-labelledby="lg-title">
+  <div class="lg-head"><img src="assets/nav/logo-kemendikbud.png" alt="">Masuk ke Sistem Informasi PMP</div>
+  <div class="lg-body">
+    <div class="lg-intro">
+      <h1 id="lg-title">Pilih akun</h1>
+      <p>untuk melanjutkan ke <b>Sistem Informasi PMP</b></p>
+    </div>
+    <ul class="lg-list" aria-label="Akun demonstrasi">
+      <li><button type="button" class="lg-acc" data-role="satdik"><span class="lg-av" style="background:#1a6b4b" aria-hidden="true">S</span><span><span class="lg-name">Sri Rahayu</span><span class="lg-mail">sri.rahayu@sman3rakyat.sch.id</span></span><span class="lg-role">Satuan pendidikan</span></button></li>
+      <li><button type="button" class="lg-acc" data-role="kepsek"><span class="lg-av" style="background:#7b3fa0" aria-hidden="true">R</span><span><span class="lg-name">Ratna Kusuma, M.Pd.</span><span class="lg-mail">ratna.kusuma@guru.sma.belajar.id</span></span><span class="lg-role">Kepala sekolah</span></button></li>
+      <li><button type="button" class="lg-acc" data-role="pengawas"><span class="lg-av" style="background:#c2562b" aria-hidden="true">D</span><span><span class="lg-name">Dewi Anggraini</span><span class="lg-mail">dewi.anggraini@pengawas.belajar.id</span></span><span class="lg-role">Pengawas</span></button></li>
+    </ul>
+  </div>
+</main>
+<p class="lg-foot">Akun di atas hanya untuk demonstrasi. Pilih salah satu untuk melihat halaman sesuai perannya.</p>
+<script>
+(function(){
+  var DEST={satdik:'spmp.html',kepsek:'spmp.html',pengawas:'bpmp.html'};
+  document.querySelectorAll('.lg-acc').forEach(function(b){
+    b.addEventListener('click',function(){
+      var r=b.getAttribute('data-role');
+      try{
+        localStorage.setItem('spmp-session-role',r);
+        localStorage.setItem('spmp-principal-mode-v1',r==='kepsek'?'principal':'team');
+        localStorage.setItem('spmp-nav-mode',r==='pengawas'?'lengkap':'ringkas');
+        if(r==='pengawas')localStorage.setItem('bpmp-role','bpmp');
+      }catch(e){}
+      location.href=DEST[r];
+    });
+  });
+})();
+</script>
+</body>
+</html>

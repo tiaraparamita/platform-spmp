@@ -21,6 +21,7 @@
   function appTarget() { return VER === 'rapor' || VER === 'bpmp' ? '20-nov' : VER; }
 
   var GROUPS = [
+    ['Halaman masuk', [['login', 'Halaman login (pilih peran)']], true],
     ['Sistem Informasi PMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
     ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
     ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
@@ -89,7 +90,17 @@
     '.spmp-ctl button.spmp-ctl-danger{background:#c9332c;border-color:#c9332c}' +
     '@media(max-width:700px){.spmp-ctl select{width:100%}.spmp-ctl-ver{margin-left:0}}';
 
-  var bar, select, badge, entrySelect, akreSelect;
+  var bar, select, badge, entrySelect, akreSelect, navSelect;
+
+  /* Menu satdik: lengkap (Beranda dan Profil Mutu) atau ringkas (langsung ke Siklus SPMI). NAV mode di app.js. */
+  function hasNav() {
+    try { return typeof RAPOR !== 'undefined' && !RAPOR && VER !== 'bpmp' && typeof navMode !== 'undefined' && typeof setNavMode === 'function'; } catch (e) { return false; }
+  }
+  function navHtml() {
+    if (!hasNav()) return '';
+    return '<span class="spmp-ctl-note">Menu satdik</span><select class="spmp-ctl-nav" aria-label="Menu navigasi satdik">' +
+      '<option value="lengkap">Lengkap: Beranda dan Profil Mutu</option><option value="ringkas">Ringkas: tanpa Beranda dan Profil Mutu</option></select>';
+  }
 
   /* Halaman Rapor punya pilihan titik masuk ke Sistem Informasi PMP (ENTRY_OPTIONS di app.js). */
   function hasEntry() {
@@ -126,14 +137,16 @@
 
   function renderBar() {
     bar.innerHTML =
-      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
+      '<div class="spmp-ctl-inner' + (hasEntry() || hasAkre() || hasNav() ? ' has-entry' : '') + '"><b>Kontrol Prototipe</b>' +
       '<span class="spmp-ctl-note spmp-ctl-lead">Jelajahi tampilan dan skenario. Data contoh, tidak ada yang dikirim.</span>' +
       '<select class="spmp-ctl-main" aria-label="Pilih tampilan atau skenario">' + optionsHtml() + '</select>' +
-      entryHtml() + akreHtml() +
+      entryHtml() + akreHtml() + navHtml() +
       '<span class="spmp-ctl-ver" aria-live="polite"></span></div>';
     select = bar.querySelector('.spmp-ctl-main');
     entrySelect = bar.querySelector('.spmp-ctl-entry');
     if (entrySelect) entrySelect.addEventListener('change', function () { setEntryOption(entrySelect.value); });
+    navSelect = bar.querySelector('.spmp-ctl-nav');
+    if (navSelect) { navSelect.value = navMode; navSelect.addEventListener('change', function () { setNavMode(navSelect.value); sync(); }); }
     akreSelect = bar.querySelector('.spmp-ctl-akre');
     if (akreSelect) akreSelect.addEventListener('change', function () { setAkreditasiMode(akreSelect.value); });
     badge = bar.querySelector('.spmp-ctl-ver');
@@ -267,6 +280,7 @@
   function onChange() {
     var v = select.value;
     if (v === 'reset') { askReset(); return; }
+    if (v === 'login') { try { localStorage.removeItem('spmp-session-role'); } catch (e) { /* abaikan */ } location.assign((VER === 'awal' ? '../../' : '') + 'login.html'); return; }
     if (v.indexOf('kepsek-') === 0) { goKepsek(v); return; }
     /* Pilihan lain kembali ke tampilan TPMSP (tim mutu). */
     if (typeof window.setPrincipalMode === 'function') window.setPrincipalMode(false);
