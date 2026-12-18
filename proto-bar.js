@@ -23,6 +23,7 @@
   var GROUPS = [
     ['Platform SPMP', [['rapor', 'Di luar rapor'], ['awal', 'Di dalam rapor']], true],
     ['Alur end to end (Step 1 sampai Ringkasan)', [['beranda-awal', 'Siklus SPMI awal: belum ada siklus'], ['step-1', 'Step 1'], ['step-2', 'Step 2'], ['step-3', 'Step 3'], ['beranda-draf-1', 'Siklus SPMI: draft di Langkah 1 (Menetapkan)'], ['beranda-draf-2', 'Siklus SPMI: draft di Langkah 2 (Memetakan)'], ['beranda-draf-3', 'Siklus SPMI: draft di Langkah 3 (Merencanakan)'], ['tinjau', 'Tinjau rencana'], ['tersimpan', 'Siklus SPMI: rencana tersimpan'], ['step-4', 'Step 4'], ['beranda-belum-evaluasi', 'Simulasi: belum masa evaluasi'], ['beranda-evaluasi', 'Simulasi: buka masa evaluasi'], ['step-5', 'Step 5'], ['beranda-tindaklanjut', 'Siklus SPMI: setelah Step 5 (tindak lanjut)'], ['step-6', 'Step 6'], ['ringkasan', 'Ringkasan']], true],
+    ['Peran Kepala sekolah (menjalankan siklus dan menyetujui rencana)', [['kepsek-awal', 'Kepala sekolah: siklus belum dimulai'], ['kepsek-draf-1', 'Kepala sekolah: siklus di Langkah 1 (Menetapkan)'], ['kepsek-draf-2', 'Kepala sekolah: siklus di Langkah 2 (Memetakan)'], ['kepsek-draf-3', 'Kepala sekolah: rencana menunggu persetujuan'], ['kepsek-tinjau', 'Kepala sekolah: tinjau dan setujui rencana'], ['kepsek-draf-4', 'Kepala sekolah: siklus di Langkah 4 (Melaksanakan)'], ['kepsek-draf-5', 'Kepala sekolah: siklus di Langkah 5 (Mengevaluasi)'], ['kepsek-draf-6', 'Kepala sekolah: siklus di Langkah 6 (Mengendalikan)']], true],
     ['Siklus SPMI dengan banyak siklus', [['beranda-siklus', 'Banyak siklus, ada siklus aktif'], ['beranda-siklus-selesai', 'Banyak siklus, belum ada siklus baru']], true],
     ['Sesi bersama', [['sesi-terkunci', 'Sesi: siklus sedang dipakai pengguna lain'], ['sesi-diambil-alih', 'Sesi: sesi Anda diambil alih'], ['sesi-kedaluwarsa', 'Sesi: sesi pengguna lain berakhir (tidak aktif)'], ['sesi-peringatan', 'Sesi: peringatan Anda tidak aktif'], ['sesi-berakhir', 'Sesi: sesi Anda berakhir (tidak aktif)']], true],
     ['Log aktivitas', [['beranda-log-lengkap', 'Siklus SPMI: log aktivitas lengkap']], true],
@@ -39,6 +40,14 @@
   function currentValue() {
     if (VER === 'bpmp') { try { return window.B.view(); } catch (e) { return 'bpmp-ringkasan'; } }
     try {
+      if (window.__principalMode && typeof page !== 'undefined' && typeof data !== 'undefined') {
+        if (page === 'cycle-empty') return 'kepsek-awal';
+        if (page === 'review') return 'kepsek-tinjau';
+        if (page === 'home' && typeof cycleStage === 'function') {
+          if (data.principalApprovalPending && data.status === 'Draf') return 'kepsek-draf-3';
+          return 'kepsek-draf-' + Math.max(1, Math.min(6, cycleStage(data).step + 1));
+        }
+      }
       if (typeof page !== 'undefined' && page === 'detail' && typeof docView !== 'undefined' && docView && document.querySelector('.doc-page') && recordFor(docView.kind, docView.index).status === 'Selesai') return 'ringkasan';
       if (typeof page !== 'undefined' && page === 'self-evaluation' && typeof reflectionStep === 'number') {
         if (reflectionYear && reflectionStep === 6) return 'ed-tinjau';
@@ -105,7 +114,8 @@
   function optionsHtml() {
     var n = 0;
     return GROUPS.map(function (g) {
-      var opts = g[1].map(function (o) {
+      var evalOff = typeof EVALUATION_WINDOW === 'undefined' || !EVALUATION_WINDOW; /* masa evaluasi dimatikan: sembunyikan simulasinya */
+      var opts = g[1].filter(function (o) { return !(evalOff && (o[0] === 'beranda-belum-evaluasi' || o[0] === 'beranda-evaluasi')); }).map(function (o) {
         if (g[2]) return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; /* g[2]: tanpa nomor */
         n += 1;
         return '<option value="' + o[0] + '">' + n + '. ' + esc(o[1]) + '</option>';
@@ -242,9 +252,24 @@
     });
   }
 
+  function goKepsek(v) {
+    var target = VER === 'bpmp' || VER === 'rapor' || VER === 'awal' ? '20-nov' : VER;
+    if (target === VER && typeof window.demoPrincipalDraftCycle === 'function') {
+      if (v === 'kepsek-awal') window.demoEmptyCycle();
+      else if (v === 'kepsek-tinjau') window.demoPrincipalReview();
+      else window.demoPrincipalDraftCycle(Number(v.slice(-1)));
+      sync();
+      return;
+    }
+    location.assign(PAGES[target] + '?kepsek=' + v.slice(7));
+  }
+
   function onChange() {
     var v = select.value;
     if (v === 'reset') { askReset(); return; }
+    if (v.indexOf('kepsek-') === 0) { goKepsek(v); return; }
+    /* Pilihan lain kembali ke tampilan TPMSP (tim mutu). */
+    if (typeof window.setPrincipalMode === 'function') window.setPrincipalMode(false);
     if (v.indexOf('bpmp-') === 0) { goBpmp(v.slice(5)); return; }
     if (v === 'pm-awal' || v === 'pm-rekomendasi') {
       if (typeof window.demoProfilMutu === 'function') { window.demoProfilMutu(v === 'pm-rekomendasi'); sync(); }
