@@ -12,7 +12,7 @@ function syncOwnIndicators(){for(let k=indicators.length-1;k>=0;k--)if(indicator
 data.ownIndicators=data.ownIndicators||[];syncOwnIndicators();
 data.priorities=(data.priorities||[]).filter(id=>indicators.some(i=>i.id===id));
 let history;try{history=JSON.parse(localStorage.getItem('spmp-history-spreadsheet-v3'))||[]}catch{history=[]}
-function migrateCycleStatus(cycle){if(!cycle)return;const wasActive=['Aktif','Sudah ada rencana','Disetujui','Menunggu persetujuan'].includes(cycle.status);if(cycle.status!=='Selesai')cycle.status=wasActive||Object.values(cycle.planSaved||{}).some(Boolean)?'Sudah ada rencana':'Draf';delete cycle.revisionKind;}
+function migrateCycleStatus(cycle){if(!cycle)return;if(cycle.status==='Menunggu persetujuan'||(cycle.status==='Perlu revisi'&&cycle.principalReturn))return;const wasActive=['Aktif','Sudah ada rencana','Disetujui'].includes(cycle.status);if(cycle.status!=='Selesai')cycle.status=wasActive||Object.values(cycle.planSaved||{}).some(Boolean)?'Sudah ada rencana':'Draf';delete cycle.revisionKind;}
 migrateCycleStatus(data);history.forEach(migrateCycleStatus);data.targets=Object.fromEntries(Object.entries(data.targets||{}).filter(([k])=>(data.priorities||[]).includes(k)));localStorage.setItem('spmp-rkt-spreadsheet-v3',JSON.stringify(data));localStorage.setItem('spmp-history-spreadsheet-v3',JSON.stringify(history));
 if(['Draf','Perlu revisi'].includes(data.status)){const legacy=data.activities.filter(a=>a.id==='sample-'+a.indicator&&!a.recommendationKey);if(legacy.length){data.activities=data.activities.filter(a=>!legacy.includes(a));data.planSaved={};localStorage.setItem('spmp-rkt-spreadsheet-v3',JSON.stringify(data))}}
 const period=()=>{let y=Number(data.year.split('/')[0]);return `Juli ${y} – Juni ${y+1}`};
