@@ -1243,7 +1243,7 @@
       '<main class="wrap page-bpmp is-hang bpmp-ov-page"><div class="bpmp-ov">' +
       ovProfil(cur) + '<div class="bpmp-compact bpmp-span-4">' + attentionPanel(cur, set) + '</div>' + ovSatdik(cur, set) + (S.navSide ? '' : ovTahap(cur, prev)) + ovKegiatan(cur) + ovRefleksi(cur, prev, ys) + '</div></main>';
   }
-  var ANALISIS = { status: 'Progres & tahapan SPMI', kegiatan: 'Kegiatan', matang: 'Refleksi budaya mutu', profil: 'Profil mutu' };
+  var ANALISIS = { status: 'Progres dan tahapan SPMI', kegiatan: 'Kegiatan', matang: 'Refleksi budaya mutu', profil: 'Profil mutu' };
   /* Satu nama baku per topik: dipakai sama di menu, judul kartu Ringkasan, dan judul halaman topik */
   var TOPIC_SLUG = { status: 'progres-tahapan', kegiatan: 'kegiatan', matang: 'budaya-mutu', profil: 'profil-mutu' };
   function analisis() {

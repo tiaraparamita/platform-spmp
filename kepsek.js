@@ -67,6 +67,7 @@
   window.principalContinueCycle = function () {
     var cur = typeof cycleStage === 'function' ? cycleStage(data).step : 0;
     if (data.status === 'Draf') { start(); return; }
+    if (data.evaluationOpen && !data.evaluationSubmitted && cur <= 4 && typeof openEvaluation === 'function') { openEvaluation(); return; }
     if (cur <= 3 && typeof openExecution === 'function') { openExecution(); return; }
     if (cur === 4 && typeof openEvaluation === 'function') { openEvaluation(); return; }
     if (cur >= 5 && typeof openFollowup === 'function') { openFollowup(); return; }
